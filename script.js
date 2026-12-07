@@ -582,7 +582,8 @@ if (activePage === "kontakt") {
     item("Motion & Visuals", "portfolio/motion-visuals.html", "▣"),
     item("Print Medien", "portfolio/print-medien.html", "▤"),
     item("Webdesign & Digital Ads", "portfolio/webdesign-digital-ads.html", "▱"),
-    item("Fotografie", "portfolio/fotografie.html", "◎")
+    item("Fotografie", "portfolio/fotografie.html", "◎"),
+    item("KI", "portfolio/ki.html", "✦")
   ].join("");
 
 
