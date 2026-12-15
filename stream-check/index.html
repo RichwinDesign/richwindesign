@@ -54,6 +54,11 @@ table{width:100%;border-collapse:collapse;font-size:.93rem}td,th{text-align:left
 [hidden]{display:none!important}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 html{min-height:100%;background:var(--bg)}body{min-height:100vh;background-attachment:fixed}main{max-width:1060px}.topline{display:flex;justify-content:space-between;align-items:center;gap:12px}.device-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin:16px 0}.device-grid label{display:grid;gap:5px}select{font:inherit;color:var(--ink);background:var(--c2);border:1px solid var(--line);border-radius:10px;padding:9px;width:100%}.meter{background:linear-gradient(90deg,var(--track) 0 30%,var(--ok) 30% 75%,var(--warn) 75% 90%,var(--bad) 90%);height:14px}.meter i{background:var(--ink);opacity:.85;border-right:3px solid var(--ink)}video{width:min(100%,360px);margin-top:12px}.recording{color:var(--bad);font-weight:700}.recording:before{content:"● ";animation:pulse 1.4s infinite}@keyframes pulse{50%{opacity:.35}}.progress{width:100%;accent-color:var(--acc);margin:12px 0}.sc-footer{border-top:1px solid var(--line);padding:24px 0;margin-top:30px;text-align:center}.sc-footer a{color:var(--ink);margin:0 10px}.sc-footer p{margin-top:12px}.result-actions{margin-top:18px}.tabs button{min-width:max-content}@media(max-width:480px){.box{padding:16px}.tabs button{padding:10px}.topline{flex-wrap:wrap}}@media(prefers-reduced-motion:reduce){.recording:before{animation:none}}
+/* Contrast improvements: preserve original accent hues. */
+:root{--mute:#d0cde4;--vio:#c1afff;--ok:#79efb8;--warn:#ffd77c;--bad:#ff9da8;--line:#827e9e}
+:root[data-theme="light"]{--mute:#41365b;--vio:#4720ad;--acc:#4720ad;--ok:#00563b;--warn:#694200;--bad:#9b1230;--line:#716587}
+@media(prefers-color-scheme:light){:root:not([data-theme="dark"]){--mute:#41365b;--vio:#4720ad;--acc:#4720ad;--ok:#00563b;--warn:#694200;--bad:#9b1230;--line:#716587}}
+.lead,.mute,.m .t,.chk .d{color:var(--mute)}.lead{background:var(--bg);border-radius:8px;padding:4px 8px}.tabs button:focus-visible,button:focus-visible,a:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid var(--vio);outline-offset:3px}.probe-preview{margin:16px 0;padding:16px;background:var(--c2);border-radius:16px}.probe-preview video{display:block;width:min(100%,480px);aspect-ratio:16/9;object-fit:contain;transform:scaleX(-1)}.probe-preview progress{width:100%;accent-color:var(--acc)}
 </style>
 </head>
 <body>
@@ -90,7 +95,7 @@ html{min-height:100%;background:var(--bg)}body{min-height:100vh;background-attac
 <h2>Stream-Generalprobe</h2>
 <p class="mute">Zehn Punkte, von Technik bis Setup. Die Seite testet, was ein Browser testen kann. Den Rest hakst du selbst ab.</p>
 <div class="row"><button class="main" id="all">Alles Automatische testen</button></div>
-<div id="list"></div>
+<div class="probe-preview" id="probePreview" hidden><h3>Live-Vorschau</h3><video id="probeCam" muted playsinline hidden></video><p id="probeLive" role="status">Bereit.</p><progress id="probeMeter" max="60" value="0" aria-label="Mikrofonpegel" hidden></progress><button class="sub" id="closePreview" type="button">Vorschau beenden</button></div><div id="list"></div>
 <div class="row" style="margin-top:14px"><button class="main" id="eval">Bin ich bereit?</button></div>
 </div>
 <div class="box" id="verdictBox" hidden></div>
@@ -263,15 +268,16 @@ function draw(){var h="";ITEMS.forEach(function(it){var s=ST[it.id];
   $("#list").querySelectorAll("[data-m]").forEach(function(c){c.addEventListener("change",function(){var it=ITEMS.filter(function(i){return i.id===c.dataset.m})[0];ST[it.id]={lv:c.checked?"ok":"open",d:it.d};draw()})});
   $("#list").querySelectorAll("[data-t]").forEach(function(b){b.addEventListener("click",function(){test(b.dataset.t)})});
   $("#list").querySelectorAll("[data-a]").forEach(function(b){b.addEventListener("click",function(){ST.snd=b.dataset.a==="1"?{lv:"ok",d:"Ton kommt an."}:{lv:"bad",d:"Kein Ton. Prüf Ausgabegerät und Lautstärke in Windows/macOS und im Browser."};draw()})});}
+var probeStream=null,probeTimer=null,probeGeneration=0;function closeProbe(){probeGeneration++;clearInterval(probeTimer);stop(probeStream);probeStream=null;$("#probeCam").srcObject=null;$("#probePreview").hidden=true}$("#closePreview").onclick=closeProbe;document.querySelectorAll(".tabs button").forEach(function(b){b.addEventListener("click",function(){if(b.dataset.tab!=="probe")closeProbe()})});window.addEventListener("pagehide",closeProbe);
 async function test(id){
   try{
     if(id==="mic"){ST.mic={lv:"open",d:"Sprich jetzt 4 Sekunden normal in dein Mikro …"};draw();
-      var st=await mic(),ctx=new (window.AudioContext||window.webkitAudioContext)(),an=ctx.createAnalyser();an.fftSize=2048;ctx.createMediaStreamSource(st).connect(an);
-      var b=new Float32Array(2048),v=[],c=0;await new Promise(function(r){var n=0,iv=setInterval(function(){var m=meas(an,b);v.push(m[0]);if(m[1]>=.98)c++;if(++n>=40){clearInterval(iv);r()}},100)});
+      $("#probePreview").hidden=false;$("#probeMeter").hidden=false;$("#probeLive").textContent="Mikrofonmessung läuft …";var st=await mic(),ctx=new (window.AudioContext||window.webkitAudioContext)(),an=ctx.createAnalyser();an.fftSize=2048;ctx.createMediaStreamSource(st).connect(an);
+      var b=new Float32Array(2048),v=[],c=0;await new Promise(function(r){var n=0,iv=setInterval(function(){var m=meas(an,b);v.push(m[0]);$("#probeMeter").value=Math.max(0,Math.min(60,m[0]+60));$("#probeLive").textContent="Mikrofon: "+Math.round(m[0])+" dBFS";if(m[1]>=.98)c++;if(++n>=40){clearInterval(iv);r()}},100)});
       stop(st);ctx.close();var q=micVerdict(pct(v,.9),pct(v,.1),c);ST.mic={lv:q.lv,d:q.v.charAt(0).toUpperCase()+q.v.slice(1)+". "+q.t}}
     else if(id==="cam"){ST.cam={lv:"open",d:"Kamera startet …"};draw();
-      var cs=await camera(),vd=document.createElement("video");vd.muted=true;vd.playsInline=true;vd.srcObject=cs;await vd.play();await new Promise(function(r){setTimeout(r,900)});
-      var q2=lv(light(vd)),se=cs.getVideoTracks()[0].getSettings(),res=(se.width||0)+"×"+(se.height||0)+(se.frameRate?" bei "+Math.round(se.frameRate)+" FPS":"");stop(cs);
+      closeProbe();var gen=probeGeneration;var cs=await camera();if(gen!==probeGeneration){stop(cs);return}probeStream=cs;var vd=$("#probeCam");$("#probePreview").hidden=false;vd.hidden=false;vd.muted=true;vd.playsInline=true;vd.srcObject=cs;await vd.play();await new Promise(function(r){setTimeout(r,900)});if(gen!==probeGeneration)return;
+      var q2=lv(light(vd)),se=cs.getVideoTracks()[0].getSettings(),res=(se.width||0)+"×"+(se.height||0)+(se.frameRate?" bei "+Math.round(se.frameRate)+" FPS":"");probeTimer=setInterval(function(){try{var q=lv(light(vd));$("#probeLive").textContent="Licht: "+q.v+" · "+res+" · "+q.t}catch(e){}},500);
       var low=(se.height&&se.height<720)||(se.frameRate&&se.frameRate<24),k=q2.lv==="ok"&&low?"warn":q2.lv;
       ST.cam={lv:k,d:q2.v.charAt(0).toUpperCase()+q2.v.slice(1)+". "+q2.t+" Bild: "+res+"."+(low?" Das ist wenig, ab 720p und 30 FPS sieht es sauber aus.":"")}}
     else if(id==="net"){var c2=navigator.connection;
@@ -279,7 +285,7 @@ async function test(id){
       else{var bad=c2.downlink<5||(c2.rtt&&c2.rtt>250);ST.net={lv:bad?"warn":"ok",d:"Download etwa "+c2.downlink+" Mbit/s, Antwortzeit "+(c2.rtt||"?")+" ms (Schätzung des Browsers). "+(bad?"Das ist knapp, nutz am besten ein LAN-Kabel. ":"")+"Upload bitte mit einem Speedtest gegenprüfen (mind. 8 Mbit/s)."}}}
     else if(id==="snd"){var ac=new (window.AudioContext||window.webkitAudioContext)(),o=ac.createOscillator(),g=ac.createGain();o.frequency.value=440;g.gain.value=.15;o.connect(g);g.connect(ac.destination);o.start();setTimeout(function(){o.stop();ac.close()},900);
       ST.snd={lv:"open",d:"Hast du einen Ton gehört?",ask:1}}
-  }catch(e){ST[id]={lv:"bad",d:"Kein Zugriff. Erlaube Mikrofon und Kamera in der Adressleiste und versuch es nochmal."}}
+  }catch(e){if(id==="cam")closeProbe();ST[id]={lv:"bad",d:"Kein Zugriff. Erlaube Mikrofon und Kamera in der Adressleiste und versuch es nochmal."}}
   draw();
 }
 $("#all").addEventListener("click",async function(){this.disabled=true;await test("mic");await test("cam");await test("net");this.disabled=false});
