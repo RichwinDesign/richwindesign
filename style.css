@@ -149,9 +149,9 @@ body[data-page="genealogie"] {
   color: #d9eaf2;
   text-decoration: none;
   font-family: Georgia, "Times New Roman", serif;
-  font-size: 34px;
+  font-size: clamp(16px, 2vw, 23px);
   line-height: 1;
-  letter-spacing: -2px;
+  letter-spacing: -0.6px;
   text-shadow: 0 0 18px rgba(111, 182, 217, 0.22);
 }
 
@@ -5588,3 +5588,8 @@ body[data-page="portfolio"][data-theme="light"] .site-header #richwin-mega-menu 
 body[data-page="portfolio"][data-theme="light"] .site-header #richwin-mega-menu a:focus-visible {
   color: #21688c;
 }
+
+/* Wordmark: keep the existing header and navigation intact. */
+.site-header .header-logo{white-space:nowrap;letter-spacing:-.6px;font-size:clamp(16px,2vw,23px)}
+@media(min-width:951px){.header-inner{grid-template-columns:minmax(155px,max-content) 1fr 180px}}
+@media(max-width:480px){.site-header .header-logo{font-size:18px}}
