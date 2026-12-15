@@ -13,7 +13,7 @@
     <section class="studio-intro" aria-labelledby="studio-title">
       <div>
         <h1 id="studio-title">Emote <span>Studio</span></h1>
-        <p>Gestalte dein eigenes Chibi-Emote für Twitch oder YouTube. Kombiniere Hautfarbe, Haare, Mimik und Accessoires.</p>
+        <p>Gestalte einen Chibi-Charakter für deinen Stream und exportiere ihn als einzelnes Emote oder als Reaktionsset.</p>
       </div>
       <div class="studio-art" aria-hidden="true">
         <div class="studio-sticker studio-sticker--portal"><canvas width="128" height="128" data-sticker="wave"></canvas></div>
@@ -108,6 +108,14 @@
               <button type="button" data-platform="twitch" aria-pressed="true">Twitch</button>
               <button type="button" data-platform="youtube" aria-pressed="false">YouTube</button>
             </div>
+          </div>
+          <div class="studio-switch studio-export-kind" id="studio-export-kind" role="group" aria-label="Exportumfang">
+            <button type="button" data-export="single" aria-pressed="true">Einzelnes Emote</button>
+            <button type="button" data-export="set" aria-pressed="false">Emote-Set</button>
+          </div>
+          <div class="studio-set" id="studio-set" hidden>
+            <p id="studio-set-hint">Wähle die Reaktionen aus, die ins Set sollen.</p>
+            <div class="studio-set-gallery" id="studio-set-gallery" role="group" aria-label="Reaktionen für das Emote-Set" aria-describedby="studio-set-hint"></div>
           </div>
           <p id="studio-export-format">ZIP mit 3 PNGs · 28, 56 und 112 px</p>
           <button type="button" class="studio-download" id="studio-download"><span class="studio-download-icon" aria-hidden="true"></span><span id="studio-download-label">Twitch-Paket herunterladen</span></button>

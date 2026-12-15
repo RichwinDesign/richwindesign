@@ -490,7 +490,7 @@ export function paint(canvas, template, design = presetDesign(template)) {
   }
   if (template.person) {
     const fit = personFit(design);
-    drawPerson(ctx, template, design, drawMouth);
+    drawPerson(ctx, template, design);
     drawEffects(ctx, design.effects, design.main, design.accent, fit);
     drawAccessory(ctx, template.face, fit, design.accessory, design.accent);
     drawPersonGesture(ctx, design.gesture, design.main);

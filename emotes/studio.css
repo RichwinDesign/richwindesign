@@ -619,6 +619,41 @@
   padding: 4px 11px;
 }
 
+.studio-export-kind {
+  margin-top: 12px;
+}
+
+.studio-export-kind[hidden],
+.studio-set[hidden] {
+  display: none;
+}
+
+.studio-export-kind button {
+  flex: 1;
+  min-height: 36px;
+  padding: 5px 8px;
+}
+
+.studio-set-gallery {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 7px;
+  margin-bottom: 12px;
+}
+
+.studio-set-gallery .studio-template {
+  min-height: 65px;
+}
+
+.studio-set-gallery canvas {
+  width: 43px;
+  max-width: 90%;
+}
+
+.studio-set-gallery span {
+  font-size: .8125rem;
+}
+
 .studio-export p {
   margin: 9px 0;
   color: var(--studio-muted);
