@@ -1,0 +1,49 @@
+<!doctype html><html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Datenschutz · Stream-Check</title><style>
+:root{--bg:#0d0c14;--card:#17161f;--c2:#201e2d;--ink:#f3f2fa;--mute:#a4a1bb;--line:#2d2b42;--acc:#c8f542;--accfg:#14170a;--vio:#9b7bff;--ok:#5be3a8;--warn:#ffc857;--bad:#ff6b7a;--track:#2a2840;color-scheme:dark;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:light){:root:not([data-theme="dark"]){--bg:#f1eefb;--card:#fff;--c2:#f6f3ff;--ink:#17142b;--mute:#5f5b7c;--line:#dcd7f0;--acc:#5b2de0;--accfg:#fff;--vio:#5b2de0;--ok:#0d7a55;--warn:#946000;--bad:#c4263a;--track:#e6e1f6;color-scheme:light}}
+:root[data-theme="light"]{--bg:#f1eefb;--card:#fff;--c2:#f6f3ff;--ink:#17142b;--mute:#5f5b7c;--line:#dcd7f0;--acc:#5b2de0;--accfg:#fff;--vio:#5b2de0;--ok:#0d7a55;--warn:#946000;--bad:#c4263a;--track:#e6e1f6;color-scheme:light}
+*{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;color:var(--ink);font:16px/1.55 "Avenir Next","Segoe UI Variable","Segoe UI",system-ui,-apple-system,sans-serif;background:radial-gradient(60rem 30rem at 85% -10%,color-mix(in srgb,var(--vio) 28%,transparent),transparent),radial-gradient(40rem 24rem at -10% 10%,color-mix(in srgb,var(--acc) 14%,transparent),transparent),var(--bg)}
+main{max-width:860px;margin:0 auto;padding:28px 16px 64px}
+h1{font-size:clamp(2.4rem,9vw,4.2rem);line-height:.98;margin:10px 0 10px;font-weight:800;letter-spacing:-.035em}
+h2{font-size:1.3rem;margin:0 0 6px;letter-spacing:-.01em}
+p{margin:0 0 12px}
+.lead{color:var(--mute);max-width:52ch;font-size:1.1rem}
+.pills{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0 0}
+.pills span{font-size:.85rem;border:1px solid var(--line);background:color-mix(in srgb,var(--card) 70%,transparent);border-radius:99px;padding:4px 12px}
+.tabs{display:flex;gap:6px;margin:26px 0 16px;padding:5px;background:var(--card);border:1px solid var(--line);border-radius:16px;overflow-x:auto}
+.tabs button{flex:1;white-space:nowrap;font:inherit;font-weight:600;background:none;border:0;color:var(--mute);padding:10px 16px;border-radius:12px;cursor:pointer}
+.tabs button[aria-selected="true"]{background:var(--acc);color:var(--accfg)}
+.box{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:22px;margin-bottom:14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
+.cell{background:var(--c2);border-radius:18px;padding:16px}
+button.main{font:inherit;font-weight:700;background:var(--acc);color:var(--accfg);border:0;border-radius:14px;padding:12px 22px;cursor:pointer}
+button.sub{font:inherit;font-weight:600;background:transparent;color:var(--ink);border:1.5px solid var(--line);border-radius:12px;padding:9px 16px;cursor:pointer}
+button:disabled{opacity:.45;cursor:default}
+:focus-visible{outline:3px solid var(--vio);outline-offset:2px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.meter{height:20px;border-radius:10px;background:var(--track);overflow:hidden;margin:16px 0 8px}
+.meter i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--vio),var(--acc));transition:width .08s}
+.clock{font-size:3rem;font-weight:800;font-variant-numeric:tabular-nums;letter-spacing:-.03em;line-height:1}
+.mute{color:var(--mute);font-size:.93rem}
+video{width:150px;border-radius:14px;background:#000;display:none}
+.ring{--p:0;width:130px;aspect-ratio:1;border-radius:50%;flex:none;display:grid;place-items:center;background:conic-gradient(var(--acc) calc(var(--p)*1%),var(--track) 0)}
+.ring b{width:80%;aspect-ratio:1;border-radius:50%;background:var(--card);display:grid;place-items:center;font-size:2.2rem;font-weight:800}
+.m{display:grid;grid-template-columns:1fr auto;gap:2px 12px;padding:13px 0;border-top:1px solid var(--line)}
+.m .v{font-weight:800;font-size:1.1rem;text-align:right}
+.m .t{grid-column:1/-1;color:var(--mute);font-size:.93rem}
+.ok{color:var(--ok)}.warn{color:var(--warn)}.bad{color:var(--bad)}
+.chk{display:grid;grid-template-columns:auto 1fr auto;gap:2px 12px;align-items:center;padding:13px 0;border-top:1px solid var(--line)}
+.chk .st{font-weight:800;width:1.5em;text-align:center}
+.chk .d{grid-column:2/-1;color:var(--mute);font-size:.9rem}
+.chk input{width:24px;height:24px;accent-color:var(--acc)}
+.verdict{font-size:1.7rem;font-weight:800;letter-spacing:-.02em;margin:0 0 8px}
+ul{margin:6px 0 10px;padding-left:20px}li{margin-bottom:4px}
+textarea{width:100%;font:inherit;background:var(--c2);color:var(--ink);border:1px solid var(--line);border-radius:14px;padding:12px;resize:none}
+table{width:100%;border-collapse:collapse;font-size:.93rem}td,th{text-align:left;padding:8px 6px;border-top:1px solid var(--line)}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+html{min-height:100%;background:var(--bg)}body{min-height:100vh;background-attachment:fixed}main{max-width:1060px}.topline{display:flex;justify-content:space-between;align-items:center;gap:12px}.device-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin:16px 0}.device-grid label{display:grid;gap:5px}select{font:inherit;color:var(--ink);background:var(--c2);border:1px solid var(--line);border-radius:10px;padding:9px;width:100%}.meter{background:linear-gradient(90deg,var(--track) 0 30%,var(--ok) 30% 75%,var(--warn) 75% 90%,var(--bad) 90%);height:14px}.meter i{background:var(--ink);opacity:.85;border-right:3px solid var(--ink)}video{width:min(100%,360px);margin-top:12px}.recording{color:var(--bad);font-weight:700}.recording:before{content:"● ";animation:pulse 1.4s infinite}@keyframes pulse{50%{opacity:.35}}.progress{width:100%;accent-color:var(--acc);margin:12px 0}.sc-footer{border-top:1px solid var(--line);padding:24px 0;margin-top:30px;text-align:center}.sc-footer a{color:var(--ink);margin:0 10px}.sc-footer p{margin-top:12px}.result-actions{margin-top:18px}.tabs button{min-width:max-content}@media(max-width:480px){.box{padding:16px}.tabs button{padding:10px}.topline{flex-wrap:wrap}}@media(prefers-reduced-motion:reduce){.recording:before{animation:none}}
+</style></head><body><main><p><a href="./" style="color:var(--ink)">← Stream-Check</a></p><h1 style="font-size:clamp(2rem,7vw,3rem)">Datenschutz</h1><p class="lead">Informationen zur Verarbeitung beim Stream-Check.</p><section class="box"><h2>Verantwortliche und Hosting</h2><p>Angaben zur Verantwortlichen, Kontaktmöglichkeiten, Hosting, Betroffenenrechten und Beschwerdemöglichkeiten findest du in der <a style="color:var(--ink)" href="/kontakt/datenschutz.html">allgemeinen Datenschutzerklärung von RichwinDesign</a>.</p></section><section class="box"><h2>Mikrofon und Kamera</h2><p>Nach deiner Browserfreigabe werden Mikrofon- und Kamerasignale für die Messung lokal verarbeitet. Das Tool speichert keine Audio- oder Videoaufnahmen. Die Geräteerkennung fragt die Mikrofonfreigabe ab, um verfügbare Geräte anzuzeigen. Rechtsgrundlage für den optionalen Zugriff ist deine Einwilligung (Art. 6 Abs. 1 lit. a DSGVO). Du kannst die Berechtigungen jederzeit in den Browsereinstellungen widerrufen.</p></section><section class="box"><h2>Optionale Spracherkennung</h2><p>Nur wenn du die Spracherkennung aktivierst, wird die entsprechende Browserfunktion verwendet. Je nach Browser kann Audio an den Anbieter, etwa Google oder Microsoft, übertragen werden. Die Verarbeitung dort richtet sich nach dessen Datenschutzbedingungen. Ohne Spracherkennung bleiben die übrigen Messungen verfügbar.</p></section><section class="box"><h2>Lokaler Speicher</h2><p>Nutzungszähler und Zeitpunkt der letzten Nutzung sowie das gewählte Farbschema werden lokal gespeichert. Nur auf deinen ausdrücklichen Wunsch wird auch der letzte Score gespeichert. Die Daten werden vom Tool auf dieser Website nicht an einen Server übertragen. Du kannst Zähler und Score im Tab Transparenz löschen; sämtliche lokalen Daten kannst du in den Browsereinstellungen entfernen. Für die Speicherung gelten die Anforderungen des § 25 TDDDG; eine rechtliche Prüfung der konkreten Ausgestaltung steht noch aus.</p><p>Beim PNG-Export wird die Grafik lokal erzeugt.</p></section><footer class="sc-footer"><a href="./">Stream-Check</a><a href="/kontakt/impressum.html">Impressum</a><a href="/kontakt/datenschutz.html">Allgemeiner Datenschutz</a></footer></main></body></html>
