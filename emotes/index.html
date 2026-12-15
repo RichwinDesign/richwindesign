@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Erstelle Chat-Emotes für Twitch und YouTube mit anpassbaren Vorlagen. Exportiere dein Motiv als transparentes PNG.">
+  <meta name="description" content="Baue Chat-Emotes für Twitch und YouTube aus Motiven, Gesichtern, Accessoires und Effekten. Exportiere dein Emote als transparentes PNG.">
   <title>Emote Studio | RichwinDesign</title>
   <link rel="stylesheet" href="../style.css">
   <link rel="stylesheet" href="studio.css">
@@ -17,7 +17,7 @@
     <section class="studio-intro" aria-labelledby="studio-title">
       <div>
         <h1 id="studio-title">Emote <span>Studio</span></h1>
-        <p>Gestalte eigene Chat-Emotes für Twitch und YouTube. Wähle eine Vorlage, passe sie an und lade dein Emote direkt herunter.</p>
+        <p>Kombiniere Motive, Gesichter und Extras zu deinem eigenen Chat-Emote für Twitch oder YouTube.</p>
       </div>
       <div class="studio-art" aria-hidden="true">
         <div class="studio-sticker studio-sticker--portal"><canvas width="128" height="128" data-sticker="portal"></canvas></div>
@@ -29,14 +29,31 @@
     <noscript><p class="studio-error">Aktiviere JavaScript, um die Emotes zu bearbeiten und herunterzuladen.</p></noscript>
     <div class="studio-workspace" hidden>
       <div class="studio-tools studio-panel">
-        <section aria-labelledby="template-heading">
-          <h2 id="template-heading">Vorlage wählen</h2>
-          <div class="studio-templates" id="studio-templates" role="group" aria-labelledby="template-heading"></div>
+        <section aria-labelledby="builder-heading">
+          <div class="studio-heading-row studio-builder-heading">
+            <h2 id="builder-heading">Baukasten</h2>
+            <div class="studio-mobile-preview">
+              <span>Vorschau</span>
+              <canvas id="studio-mini" width="56" height="56" aria-hidden="true"></canvas>
+            </div>
+          </div>
+          <div class="studio-layers" role="tablist" aria-label="Emote-Ebenen">
+            <button type="button" id="studio-layer-presets" data-layer="presets" role="tab" aria-selected="false" aria-controls="studio-options" tabindex="-1">Vorlagen</button>
+            <button type="button" id="studio-layer-motif" data-layer="motif" role="tab" aria-selected="true" aria-controls="studio-options">Motiv</button>
+            <button type="button" id="studio-layer-eyes" data-layer="eyes" role="tab" aria-selected="false" aria-controls="studio-options" tabindex="-1">Augen</button>
+            <button type="button" id="studio-layer-mouth" data-layer="mouth" role="tab" aria-selected="false" aria-controls="studio-options" tabindex="-1">Mund</button>
+            <button type="button" id="studio-layer-accessory" data-layer="accessory" role="tab" aria-selected="false" aria-controls="studio-options" tabindex="-1">Accessoire</button>
+            <button type="button" id="studio-layer-effect" data-layer="effect" role="tab" aria-selected="false" aria-controls="studio-options" tabindex="-1">Effekte</button>
+          </div>
+          <div class="studio-options" id="studio-options" role="tabpanel" aria-labelledby="studio-layer-motif">
+            <p class="studio-option-note" id="studio-option-note"></p>
+            <div class="studio-templates" id="studio-templates"></div>
+          </div>
         </section>
 
         <section class="studio-customize" aria-labelledby="customize-heading">
           <div class="studio-heading-row">
-            <h2 id="customize-heading">Emote anpassen</h2>
+            <h2 id="customize-heading">Farben &amp; Text</h2>
             <button type="button" class="studio-reset" id="studio-reset">Zurücksetzen</button>
           </div>
           <div class="studio-colors">

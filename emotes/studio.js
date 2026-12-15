@@ -1,4 +1,4 @@
-import { paint, templates } from "./artwork.js";
+import { layerOptions, paint, paintLayerSample, presetDesign, templates } from "./artwork.js";
 
 const platforms = {
   twitch: {
@@ -17,6 +17,10 @@ const platforms = {
 
 const workspace = document.querySelector(".studio-workspace");
 const gallery = document.querySelector("#studio-templates");
+const layers = Array.from(document.querySelectorAll(".studio-layers [role=tab]"));
+const optionsPanel = document.querySelector("#studio-options");
+const optionNote = document.querySelector("#studio-option-note");
+const mobilePreview = document.querySelector("#studio-mini");
 const preview = document.querySelector("#studio-preview");
 const stage = preview.closest(".studio-stage");
 const chat = document.querySelector("#studio-chat");
@@ -36,12 +40,11 @@ const textLimit = 8;
 const segmenter = typeof Intl.Segmenter === "function" ? new Intl.Segmenter("de") : null;
 
 let selected = templates[0];
+let resetTemplate = selected;
+let design = presetDesign(selected);
+let activeLayer = "motif";
+let activeChoices = [];
 let platform = "twitch";
-const designs = new Map(templates.map((template) => [template.id, defaultDesign(template)]));
-
-function defaultDesign(template) {
-  return { main: template.main, accent: template.accent, text: template.text || "" };
-}
 
 function graphemes(text) {
   return segmenter ? Array.from(segmenter.segment(text), (part) => part.segment) : Array.from(text);
@@ -56,7 +59,6 @@ function drawScaled(source, target, size) {
 }
 
 function refreshPreview() {
-  const design = designs.get(selected.id);
   for (const { hex, key } of colors) {
     hex.textContent = design[key].toUpperCase();
   }
@@ -66,40 +68,126 @@ function refreshPreview() {
   preview.setAttribute("aria-label", "Emote-Vorschau · " + label);
   paint(preview, selected, design);
   drawScaled(preview, chat, platforms[platform].chatSize);
+  drawScaled(preview, mobilePreview, 56);
   status.textContent = "";
 }
 
-function selectTemplate(template) {
-  selected = template;
-  for (const button of gallery.querySelectorAll("button")) {
-    button.setAttribute("aria-pressed", String(button.dataset.template === selected.id));
-  }
-  const design = designs.get(selected.id);
+function syncInputs() {
   for (const { input, key } of colors) {
     input.value = design[key];
   }
   textInput.value = design.text;
   textInput.placeholder = selected.text ? selected.text : "z. B. HYPE";
+}
+
+function isTemplateLayer(layer) {
+  return layer === "presets" || layer === "motif";
+}
+
+function getLayerChoices() {
+  if (isTemplateLayer(activeLayer)) {
+    return templates.map((template) => ({ value: template.id, label: template.name, template }));
+  }
+  if (!selected.face && activeLayer !== "effect") {
+    return [];
+  }
+  return layerOptions[activeLayer].map(([value, label]) => ({ value, label }));
+}
+
+function applyPreset(template) {
+  selected = template;
+  resetTemplate = template;
+  design = presetDesign(template);
+  syncInputs();
+}
+
+function updateChoices() {
+  for (const { value, template, button, thumbnail } of activeChoices) {
+    let pressed;
+    if (activeLayer === "presets") {
+      const preset = presetDesign(template);
+      pressed = selected === template && Object.keys(preset).every((key) => preset[key] === design[key]);
+      paint(thumbnail, template, preset);
+    } else if (activeLayer === "motif") {
+      pressed = selected === template;
+      paint(thumbnail, template, { ...design, text: template.draw ? "" : design.text });
+    } else {
+      pressed = design[activeLayer] === value;
+      paintLayerSample(thumbnail, activeLayer, value, design);
+    }
+    button.setAttribute("aria-pressed", String(pressed));
+  }
+}
+
+function chooseOption(choice) {
+  if (activeLayer === "presets") {
+    applyPreset(choice.template);
+  } else if (activeLayer === "motif") {
+    selected = choice.template;
+    syncInputs();
+  } else {
+    design[activeLayer] = choice.value;
+  }
+  updateChoices();
   refreshPreview();
 }
 
-for (const template of templates) {
-  const button = document.createElement("button");
-  button.type = "button";
-  button.className = "studio-template";
-  button.dataset.template = template.id;
+function renderChoices() {
+  const choices = getLayerChoices();
+  optionNote.textContent = activeLayer === "presets"
+    ? "Eine Vorlage ersetzt alle deine aktuellen Einstellungen."
+    : "";
+  if (choices.length === 0) {
+    optionNote.textContent = "Wähle unter Motiv eine Figur oder ein Symbol, um diese Ebene zu verwenden.";
+  }
 
-  const thumbnail = document.createElement("canvas");
-  thumbnail.width = 124;
-  thumbnail.height = 124;
-  thumbnail.setAttribute("aria-hidden", "true");
-  paint(thumbnail, template);
+  activeChoices = choices.map((choice) => {
+    const button = document.createElement("button");
+    button.type = "button";
+    button.className = "studio-template";
+    button.dataset.option = choice.value;
 
-  const label = document.createElement("span");
-  label.textContent = template.name;
-  button.append(thumbnail, label);
-  button.addEventListener("click", () => selectTemplate(template));
-  gallery.append(button);
+    const thumbnail = document.createElement("canvas");
+    thumbnail.width = 124;
+    thumbnail.height = 124;
+    thumbnail.setAttribute("aria-hidden", "true");
+
+    const label = document.createElement("span");
+    label.textContent = choice.label;
+    button.append(thumbnail, label);
+    button.addEventListener("click", () => chooseOption(choice));
+    return { ...choice, button, thumbnail };
+  });
+  gallery.replaceChildren(...activeChoices.map(({ button }) => button));
+  updateChoices();
+}
+
+function openLayer(tab) {
+  activeLayer = tab.dataset.layer;
+  for (const layer of layers) {
+    const isActive = layer === tab;
+    layer.setAttribute("aria-selected", String(isActive));
+    layer.tabIndex = isActive ? 0 : -1;
+  }
+  optionsPanel.setAttribute("aria-labelledby", tab.id);
+  renderChoices();
+}
+
+for (const [index, layer] of layers.entries()) {
+  layer.addEventListener("click", () => openLayer(layer));
+  layer.addEventListener("keydown", (event) => {
+    const destinations = {
+      ArrowLeft: (index + layers.length - 1) % layers.length,
+      ArrowRight: (index + 1) % layers.length,
+      Home: 0,
+      End: layers.length - 1,
+    };
+    if (!Object.hasOwn(destinations, event.key)) return;
+    event.preventDefault();
+    const destination = layers[destinations[event.key]];
+    openLayer(destination);
+    destination.focus();
+  });
 }
 
 for (const sticker of document.querySelectorAll("[data-sticker]")) {
@@ -109,7 +197,8 @@ for (const sticker of document.querySelectorAll("[data-sticker]")) {
 
 for (const { input, key } of colors) {
   input.addEventListener("input", () => {
-    designs.get(selected.id)[key] = input.value;
+    design[key] = input.value;
+    updateChoices();
     refreshPreview();
   });
 }
@@ -119,7 +208,8 @@ function updateText(event) {
   if (!event.isComposing && textInput.value !== limited) {
     textInput.value = limited;
   }
-  designs.get(selected.id).text = limited;
+  design.text = limited;
+  updateChoices();
   refreshPreview();
 }
 
@@ -127,8 +217,9 @@ textInput.addEventListener("input", updateText);
 textInput.addEventListener("compositionend", updateText);
 
 document.querySelector("#studio-reset").addEventListener("click", () => {
-  designs.set(selected.id, defaultDesign(selected));
-  selectTemplate(selected);
+  applyPreset(resetTemplate);
+  renderChoices();
+  refreshPreview();
 });
 
 const backgroundButtons = document.querySelectorAll(".studio-background button");
@@ -261,5 +352,7 @@ download.addEventListener("click", async () => {
   }
 });
 
-selectTemplate(selected);
+syncInputs();
+renderChoices();
+refreshPreview();
 workspace.hidden = false;

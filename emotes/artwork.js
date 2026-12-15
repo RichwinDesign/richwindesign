@@ -3,16 +3,55 @@ const cream = "#fff4fb";
 const artworkSize = 256;
 
 export const templates = [
-  { id: "cat", name: "Katze", main: "#C9A6FF", accent: "#FF9EBB", draw: drawCat },
-  { id: "fox", name: "Fuchs", main: "#FF9864", accent: "#FFF0CE", draw: drawFox },
-  { id: "ghost", name: "Geist", main: "#CDE9FF", accent: "#B799F2", draw: drawGhost },
-  { id: "dragon", name: "Drache", main: "#72E5CD", accent: "#FFC078", draw: drawDragon },
-  { id: "portal", name: "Portal", main: "#AE86FF", accent: "#8CFAF2", draw: drawPortal },
-  { id: "mushroom", name: "Pilz", main: "#F982AF", accent: "#FFF2C8", draw: drawMushroom },
-  { id: "heart", name: "Herz", main: "#FF88A5", accent: "#FFD4E3", draw: drawHeart },
-  { id: "star", name: "Stern", main: "#FFD471", accent: "#FFF0AD", draw: drawStar },
+  { id: "cat", name: "Katze", main: "#C9A6FF", accent: "#FF9EBB", draw: drawCat,
+    face: { eyeY: 136, spread: 37, mouthY: 167, top: 65 }, eyes: "open", mouth: "cat", effect: "sparkles" },
+  { id: "fox", name: "Fuchs", main: "#FF9864", accent: "#FFF0CE", draw: drawFox,
+    face: { eyeY: 133, spread: 42, mouthY: 184, top: 69 }, eyes: "laugh", mouth: "smile" },
+  { id: "ghost", name: "Geist", main: "#CDE9FF", accent: "#B799F2", draw: drawGhost,
+    face: { eyeY: 124, spread: 27, mouthY: 155, top: 51 }, eyes: "open", mouth: "wow", effect: "sparkles" },
+  { id: "dragon", name: "Drache", main: "#72E5CD", accent: "#FFC078", draw: drawDragon,
+    face: { eyeY: 133, spread: 42, mouthY: 186, top: 67 }, eyes: "open", mouth: "smile", effect: "sparkles" },
+  { id: "portal", name: "Portal", main: "#AE86FF", accent: "#8CFAF2", draw: drawPortal,
+    face: { eyeY: 124, spread: 28, mouthY: 157, top: 49, scale: .85 }, effect: "sparkles" },
+  { id: "mushroom", name: "Pilz", main: "#F982AF", accent: "#FFF2C8", draw: drawMushroom,
+    face: { eyeY: 183, spread: 21, mouthY: 201, top: 48, scale: .6 }, eyes: "open", mouth: "smile", effect: "sparkles" },
+  { id: "heart", name: "Herz", main: "#FF88A5", accent: "#FFD4E3", draw: drawHeart,
+    face: { eyeY: 118, spread: 29, mouthY: 149, top: 55 }, eyes: "open", mouth: "smile", effect: "sparkles" },
+  { id: "star", name: "Stern", main: "#FFD471", accent: "#FFF0AD", draw: drawStar,
+    face: { eyeY: 124, spread: 29, mouthY: 152, top: 51 }, eyes: "open", mouth: "smile", effect: "sparkles" },
   { id: "text", name: "Schrift", main: "#BFA0FF", accent: "#F5DCF9", text: "GG" },
 ];
+
+export const layerOptions = {
+  eyes: [
+    ["none", "Ohne"], ["open", "Offen"], ["laugh", "Lachend"],
+    ["love", "Verliebt"], ["wide", "Überrascht"], ["wink", "Zwinkernd"],
+  ],
+  mouth: [
+    ["none", "Ohne"], ["smile", "Lächeln"], ["wow", "Staunen"],
+    ["grin", "Grinsen"], ["cat", "Katzenmund"], ["tongue", "Zunge"],
+  ],
+  accessory: [
+    ["none", "Ohne"], ["crown", "Krone"], ["glasses", "Brille"],
+    ["bow", "Schleife"], ["flower", "Blume"], ["headphones", "Kopfhörer"],
+  ],
+  effect: [
+    ["none", "Ohne"], ["sparkles", "Funkeln"], ["hearts", "Herzen"],
+    ["bolts", "Blitze"], ["confetti", "Konfetti"], ["sweat", "Tropfen"],
+  ],
+};
+
+export function presetDesign(template) {
+  return {
+    main: template.main,
+    accent: template.accent,
+    text: template.text || "",
+    eyes: template.eyes || "none",
+    mouth: template.mouth || "none",
+    accessory: "none",
+    effect: template.effect || "none",
+  };
+}
 
 function shape(ctx, commands, fill, stroke = ink, width = 8) {
   const path = new Path2D(commands);
@@ -66,38 +105,20 @@ function sparkle(ctx, x, y, radius, fill) {
   ctx.restore();
 }
 
-function eyes(ctx, y, left = 91, right = 165) {
-  for (const x of [left, right]) {
-    ellipse(ctx, x, y, 13, 19, ink);
-    ellipse(ctx, x - 3, y - 6, 4.5, 6, cream);
-  }
-}
-
-function smile(ctx, y) {
-  shape(ctx, `M116 ${y} Q128 ${y + 13} 140 ${y}`, null, ink, 6.5);
-}
-
 function drawCat(ctx, main, accent) {
   shape(ctx, "M48 109 L40 44 Q39 29 52 33 Q78 44 97 76 Q127 65 159 76 Q181 43 206 34 Q218 31 216 46 L209 111 Q225 132 223 160 Q219 219 128 222 Q37 220 33 161 Q30 134 48 109Z", gradient(ctx, main));
   shape(ctx, "M56 96 L50 49 Q66 56 85 81 Q67 86 56 96Z M200 96 L206 49 Q189 56 171 81 Q189 86 200 96Z", accent, null);
   shape(ctx, "M69 114 Q85 96 114 94", null, "#ffffff75", 6);
   ellipse(ctx, 71, 165, 16, 9, accent);
   ellipse(ctx, 185, 165, 16, 9, accent);
-  eyes(ctx, 136);
-  shape(ctx, "M120 159 Q128 154 136 159 Q135 165 128 170 Q121 165 120 159Z", ink, null);
-  shape(ctx, "M128 169 Q121 182 111 173 M128 169 Q135 182 145 173", null, ink, 5);
   shape(ctx, "M44 151 L61 155 M43 171 L58 169 M212 151 L195 155 M213 171 L198 169", null, ink, 4);
-  sparkle(ctx, 222, 84, 15, "#fff5d5");
 }
 
 function drawFox(ctx, main, accent) {
   shape(ctx, "M37 134 L28 47 Q26 28 44 32 Q80 41 102 82 Q128 76 154 82 Q176 41 212 32 Q230 28 228 47 L219 134 Q233 151 228 165 Q210 212 128 224 Q46 212 28 165 Q23 151 37 134Z", gradient(ctx, main));
   shape(ctx, "M46 111 L40 48 Q65 58 86 88 Q64 94 46 111Z M210 111 L216 48 Q191 58 170 88 Q192 94 210 111Z", tint(main, "#27163c", 0.38), null);
   shape(ctx, "M36 153 Q59 137 84 145 Q112 151 128 184 Q144 151 172 145 Q197 137 220 153 Q207 199 128 216 Q49 199 36 153Z", accent, null);
-  shape(ctx, "M70 137 Q87 120 104 138 M152 138 Q169 120 186 137", null, ink, 8);
   shape(ctx, "M118 165 Q128 160 138 165 Q137 173 128 177 Q119 173 118 165Z", ink, null);
-  smile(ctx, 185);
-  sparkle(ctx, 121, 55, 10, cream);
 }
 
 function drawGhost(ctx, main, accent) {
@@ -105,11 +126,6 @@ function drawGhost(ctx, main, accent) {
   shape(ctx, "M77 98 Q87 70 115 63", null, "#ffffffa8", 8);
   ellipse(ctx, 84, 149, 13, 8, accent);
   ellipse(ctx, 172, 149, 13, 8, accent);
-  eyes(ctx, 124, 101, 155);
-  ellipse(ctx, 128, 155, 11, 14, ink);
-  ellipse(ctx, 130, 160, 5, 5, accent);
-  sparkle(ctx, 206, 58, 18, accent);
-  sparkle(ctx, 37, 89, 11, accent);
 }
 
 function drawDragon(ctx, main, accent) {
@@ -118,22 +134,18 @@ function drawDragon(ctx, main, accent) {
   shape(ctx, "M79 93 Q87 75 84 59 Q99 61 113 76 Q128 71 143 76 Q157 61 172 59 Q169 75 177 93 Q200 106 207 138 Q231 172 208 198 Q190 219 128 220 Q66 219 48 198 Q25 172 49 138 Q56 106 79 93Z", gradient(ctx, main));
   shape(ctx, "M73 125 Q85 106 110 101", null, "#ffffff81", 6);
   shape(ctx, "M92 165 Q108 150 128 158 Q148 150 164 165 Q190 184 168 202 Q152 211 128 211 Q104 211 88 202 Q66 184 92 165Z", tint(main, "#ffffff", 0.51), null);
-  eyes(ctx, 133, 87, 169);
   ellipse(ctx, 114, 173, 5, 4, ink);
   ellipse(ctx, 142, 173, 5, 4, ink);
-  smile(ctx, 185);
-  sparkle(ctx, 221, 80, 14, accent);
 }
 
-function drawPortal(ctx, main, accent) {
+function drawPortal(ctx, main, accent, design) {
   ellipse(ctx, 128, 129, 83, 91, gradient(ctx, main), ink, 9);
   ellipse(ctx, 128, 129, 61, 69, tint(main, "#140b30", 0.84), ink, 5);
+  ctx.save();
+  if (design.eyes !== "none" || design.mouth !== "none") ctx.globalAlpha = .3;
   shape(ctx, "M114 176 Q156 181 171 141 Q181 106 147 91 Q112 75 93 105 Q79 132 105 145 Q120 154 137 141 Q151 128 137 117 Q129 111 118 118", null, accent, 10);
+  ctx.restore();
   shape(ctx, "M57 110 Q66 68 101 53 M165 195 Q194 177 201 142", null, "#ffffff91", 5.5);
-  sparkle(ctx, 206, 65, 26, accent);
-  sparkle(ctx, 52, 185, 21, accent);
-  sparkle(ctx, 213, 192, 12, main);
-  sparkle(ctx, 50, 60, 10, main);
 }
 
 function drawMushroom(ctx, main, accent) {
@@ -144,10 +156,6 @@ function drawMushroom(ctx, main, accent) {
   ellipse(ctx, 177, 115, 13, 11, accent);
   ellipse(ctx, 118, 112, 7, 7, tint(accent, "#ffffff", .42));
   shape(ctx, "M65 91 Q79 67 96 57", null, "#ffffff90", 6);
-  ellipse(ctx, 107, 184, 6, 9, ink);
-  ellipse(ctx, 149, 184, 6, 9, ink);
-  smile(ctx, 196);
-  sparkle(ctx, 218, 59, 14, accent);
 }
 
 function drawHeart(ctx, main, accent) {
@@ -155,10 +163,6 @@ function drawHeart(ctx, main, accent) {
   shape(ctx, "M45 94 Q50 68 72 65 Q87 63 98 72", null, "#fff4fa9c", 7);
   ellipse(ctx, 81, 145, 15, 8, accent);
   ellipse(ctx, 175, 145, 15, 8, accent);
-  eyes(ctx, 118, 99, 157);
-  smile(ctx, 145);
-  sparkle(ctx, 207, 63, 24, accent);
-  sparkle(ctx, 43, 180, 15, accent);
 }
 
 function drawStar(ctx, main, accent) {
@@ -166,10 +170,6 @@ function drawStar(ctx, main, accent) {
   shape(ctx, "M54 98 L100 91 L125 46", null, "#fff8dda0", 6);
   ellipse(ctx, 86, 145, 13, 7, accent);
   ellipse(ctx, 170, 145, 13, 7, accent);
-  eyes(ctx, 124, 99, 157);
-  smile(ctx, 148);
-  sparkle(ctx, 221, 58, 16, accent);
-  sparkle(ctx, 40, 181, 13, accent);
 }
 
 function drawText(ctx, text, main, accent, isCaption) {
@@ -198,16 +198,176 @@ function drawText(ctx, text, main, accent, isCaption) {
   ctx.strokeText(text, 128, baseline);
 }
 
-export function paint(canvas, template, design = template) {
+function drawEyes(ctx, face, variant, accent) {
+  if (variant === "none") return;
+  const scale = face.scale || 1;
+  for (const side of [-1, 1]) {
+    ctx.save();
+    ctx.translate(128 + side * face.spread, face.eyeY);
+    ctx.scale(scale, scale);
+
+    if (variant === "laugh" || (variant === "wink" && side === 1)) {
+      shape(ctx, "M-14 3 Q0 -13 14 3", null, ink, 7);
+    } else if (variant === "love") {
+      shape(ctx, "M0 15 Q-23 1 -18 -9 Q-11 -20 0 -8 Q11 -20 18 -9 Q23 1 0 15Z", accent, ink, 5);
+    } else if (variant === "wide") {
+      ellipse(ctx, 0, 0, 18, 19, cream, ink, 5);
+      ellipse(ctx, 3, 1, 6, 8, ink);
+    } else {
+      ellipse(ctx, 0, 0, 13, 19, ink);
+      ellipse(ctx, -3, -6, 4.5, 6, cream);
+    }
+    ctx.restore();
+  }
+}
+
+function drawMouth(ctx, face, variant, accent) {
+  if (variant === "none") return;
+  ctx.save();
+  ctx.translate(128, face.mouthY);
+  ctx.scale(face.scale || 1, face.scale || 1);
+
+  switch (variant) {
+    case "smile":
+      shape(ctx, "M-12 -3 Q0 11 12 -3", null, ink, 6.5);
+      break;
+    case "wow":
+      ellipse(ctx, 0, 0, 11, 14, ink);
+      ellipse(ctx, 1, 5, 5, 4, accent);
+      break;
+    case "grin":
+      shape(ctx, "M-19 -8 Q0 -4 19 -8 Q17 13 0 13 Q-17 13 -19 -8Z", ink, ink, 4);
+      shape(ctx, "M-15 -6 Q0 -2 15 -6 L12 1 Q0 4 -12 1Z", cream, null);
+      break;
+    case "cat":
+      shape(ctx, "M-8 -8 Q0 -13 8 -8 Q7 -3 0 1 Q-7 -3 -8 -8Z", ink, null);
+      shape(ctx, "M0 0 Q-7 12 -17 5 M0 0 Q7 12 17 5", null, ink, 5);
+      break;
+    case "tongue":
+      shape(ctx, "M-16 -7 Q0 -3 16 -7 Q14 11 0 11 Q-14 11 -16 -7Z", ink, ink, 4);
+      shape(ctx, "M-5 5 Q4 1 12 5 L11 13 Q9 22 2 20 Q-4 20 -5 13Z", accent, ink, 4);
+      break;
+  }
+  ctx.restore();
+}
+
+function drawAccessory(ctx, face, variant, accent) {
+  if (variant === "none") return;
+  ctx.save();
+  if (variant === "glasses") {
+    const radius = Math.min(20, face.spread - 4);
+    for (const side of [-1, 1]) {
+      const x = 128 + side * face.spread;
+      ellipse(ctx, x, face.eyeY, radius, radius, "#ffffff23", ink, 7);
+      ellipse(ctx, x, face.eyeY, radius, radius, "#ffffff00", accent, 3);
+    }
+    shape(ctx, `M${128 - face.spread + radius} ${face.eyeY} Q128 ${face.eyeY - 9} ${128 + face.spread - radius} ${face.eyeY}`, null, ink, 6);
+  } else if (variant === "headphones") {
+    const y = face.top + 55;
+    ctx.translate(128, y);
+    shape(ctx, "M-77 0 Q-76 -71 0 -73 Q76 -71 77 0", null, ink, 13);
+    shape(ctx, "M-77 0 Q-76 -71 0 -73 Q76 -71 77 0", null, accent, 6);
+    ellipse(ctx, -77, 3, 13, 22, accent, ink, 6);
+    ellipse(ctx, 77, 3, 13, 22, accent, ink, 6);
+  } else {
+    ctx.translate(variant === "crown" ? 128 : 179, face.top - 5);
+    switch (variant) {
+      case "crown":
+        shape(ctx, "M-35 -11 L-15 -3 L0 -27 L15 -3 L35 -11 L27 23 L-27 23Z", accent, ink, 6);
+        ellipse(ctx, 0, 9, 6, 7, cream, ink, 3);
+        break;
+      case "bow":
+        shape(ctx, "M-3 -3 Q-31 -28 -34 -8 L-34 10 Q-32 26 -3 5 M3 -3 Q31 -28 34 -8 L34 10 Q32 26 3 5", accent, ink, 6);
+        ellipse(ctx, 0, 1, 9, 9, tint(accent, "#ffffff", .42), ink, 5);
+        break;
+      case "flower":
+        for (let i = 0; i < 5; i++) {
+          const angle = i * Math.PI * 2 / 5 - Math.PI / 2;
+          ellipse(ctx, Math.cos(angle) * 13, Math.sin(angle) * 13, 11, 11, accent, ink, 3.5);
+        }
+        ellipse(ctx, 0, 0, 8, 8, "#ffda71", ink, 3.5);
+        break;
+    }
+  }
+  ctx.restore();
+}
+
+function drawEffect(ctx, variant, main, accent) {
+  switch (variant) {
+    case "sparkles":
+      sparkle(ctx, 218, 66, 19, tint(accent, "#ffffff", .35));
+      sparkle(ctx, 39, 183, 15, accent);
+      break;
+    case "hearts":
+      for (const [x, y, scale] of [[37, 79, .76], [215, 54, 1]]) {
+        ctx.save();
+        ctx.translate(x, y);
+        ctx.scale(scale, scale);
+        shape(ctx, "M0 16 Q-29 -3 -18 -12 Q-9 -20 0 -10 Q9 -20 18 -12 Q29 -3 0 16Z", accent, ink, 4.5);
+        ctx.restore();
+      }
+      break;
+    case "bolts":
+      shape(ctx, "M43 40 L24 74 L37 74 L33 96 L55 64 L41 64Z", "#ffda71", ink, 5);
+      shape(ctx, "M220 130 L201 162 L214 162 L209 186 L234 151 L219 151Z", "#ffda71", ink, 5);
+      break;
+    case "confetti":
+      shape(ctx, "M31 68 L23 56 M57 54 L56 42 M209 52 L217 40 M225 77 L236 73 M210 193 L225 201 M49 198 L42 212", null, accent, 7);
+      ellipse(ctx, 35, 101, 5, 5, main, ink, 2.5);
+      ellipse(ctx, 228, 111, 6, 6, main, ink, 2.5);
+      break;
+    case "sweat":
+      shape(ctx, "M215 44 Q230 66 230 75 A14 14 0 0 1 202 75 Q202 64 215 44Z", "#8cdbff", ink, 5);
+      shape(ctx, "M210 70 Q205 78 212 81", null, cream, 3);
+      break;
+  }
+}
+
+function prepareCanvas(canvas) {
   const ctx = canvas.getContext("2d");
   const scale = canvas.width / artworkSize;
-  const text = design.text?.trim();
   ctx.setTransform(scale, 0, 0, scale, 0, 0);
   ctx.clearRect(0, 0, artworkSize, artworkSize);
   ctx.lineJoin = "round";
   ctx.lineCap = "round";
+  return ctx;
+}
+
+export function paintLayerSample(canvas, layer, variant, design) {
+  const ctx = prepareCanvas(canvas);
+  if (variant === "none") {
+    ellipse(ctx, 128, 128, 51, 51, "#21192d", "#aa97bd", 7);
+    shape(ctx, "M93 163 L163 93", null, "#aa97bd", 7);
+    return;
+  }
+
+  const face = { eyeY: 128, spread: 38, mouthY: 128, top: 91, scale: 1.24 };
+  const backdrop = tint(design.main, "#1d1828", .31);
+
+  if (layer === "eyes") {
+    ellipse(ctx, 128, 128, 98, 68, backdrop, ink, 7);
+    drawEyes(ctx, face, variant, design.accent);
+  } else if (layer === "mouth") {
+    ellipse(ctx, 128, 128, 86, 66, backdrop, ink, 7);
+    drawMouth(ctx, { ...face, scale: 2.7 }, variant, design.accent);
+  } else if (layer === "accessory") {
+    const faceSample = { ...face, eyeY: 133, top: 113 };
+    ellipse(ctx, 128, 140, 81, 69, backdrop, ink, 7);
+    drawAccessory(ctx, faceSample, variant, design.accent);
+  } else {
+    ctx.translate(-18, -18);
+    ctx.scale(1.14, 1.14);
+    ellipse(ctx, 128, 121, 71, 66, backdrop, ink, 7);
+    drawEffect(ctx, variant, design.main, design.accent);
+  }
+}
+
+export function paint(canvas, template, design = presetDesign(template)) {
+  const ctx = prepareCanvas(canvas);
+  const text = design.text.trim();
 
   if (!template.draw) {
+    drawEffect(ctx, design.effect, design.main, design.accent);
     drawText(ctx, text || template.text, design.main, design.accent, false);
     return;
   }
@@ -215,9 +375,13 @@ export function paint(canvas, template, design = template) {
   ctx.save();
   if (text) {
     ctx.translate(24, 1);
-    ctx.scale(0.81, 0.81);
+    ctx.scale(.81, .81);
   }
-  template.draw(ctx, design.main, design.accent);
+  template.draw(ctx, design.main, design.accent, design);
+  drawEffect(ctx, design.effect, design.main, design.accent);
+  drawEyes(ctx, template.face, design.eyes, design.accent);
+  drawMouth(ctx, template.face, design.mouth, design.accent);
+  drawAccessory(ctx, template.face, design.accessory, design.accent);
   ctx.restore();
 
   if (text) {
