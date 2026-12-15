@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Erstelle Chat-Emotes für Twitch und YouTube mit anpassbaren Vorlagen. Exportiere dein Motiv als transparentes PNG.">
+  <title>Emote Studio | RichwinDesign</title>
+  <link rel="stylesheet" href="../style.css">
+  <link rel="stylesheet" href="studio.css">
+  <script defer src="../script.js"></script>
+  <script type="module" src="studio.js"></script>
+</head>
+<body data-page="emotes">
+  <div id="site-header"></div>
+
+  <main class="emote-studio">
+    <section class="studio-intro" aria-labelledby="studio-title">
+      <div>
+        <h1 id="studio-title">Emote <span>Studio</span></h1>
+        <p>Gestalte eigene Chat-Emotes für Twitch und YouTube. Wähle eine Vorlage, passe sie an und lade dein Emote direkt herunter.</p>
+      </div>
+      <div class="studio-art" aria-hidden="true">
+        <div class="studio-sticker studio-sticker--portal"><canvas width="128" height="128" data-sticker="portal"></canvas></div>
+        <div class="studio-sticker studio-sticker--dragon"><canvas width="128" height="128" data-sticker="dragon"></canvas></div>
+        <div class="studio-sticker studio-sticker--heart"><canvas width="96" height="96" data-sticker="heart"></canvas></div>
+      </div>
+    </section>
+
+    <noscript><p class="studio-error">Aktiviere JavaScript, um die Emotes zu bearbeiten und herunterzuladen.</p></noscript>
+    <div class="studio-workspace" hidden>
+      <div class="studio-tools studio-panel">
+        <section aria-labelledby="template-heading">
+          <h2 id="template-heading">Vorlage wählen</h2>
+          <div class="studio-templates" id="studio-templates" role="group" aria-labelledby="template-heading"></div>
+        </section>
+
+        <section class="studio-customize" aria-labelledby="customize-heading">
+          <div class="studio-heading-row">
+            <h2 id="customize-heading">Emote anpassen</h2>
+            <button type="button" class="studio-reset" id="studio-reset">Zurücksetzen</button>
+          </div>
+          <div class="studio-colors">
+            <label class="studio-field">
+              <span>Motivfarbe</span>
+              <span class="studio-color"><input id="studio-main-color" type="color"><span aria-hidden="true" id="studio-main-hex"></span></span>
+            </label>
+            <label class="studio-field">
+              <span>Akzentfarbe</span>
+              <span class="studio-color"><input id="studio-accent-color" type="color"><span aria-hidden="true" id="studio-accent-hex"></span></span>
+            </label>
+          </div>
+          <label class="studio-field studio-text-field">
+            <span>Emote-Text <span class="studio-muted">(optional)</span></span>
+            <input id="studio-text" type="text" placeholder="z. B. HYPE" autocomplete="off" spellcheck="false" aria-describedby="studio-text-hint">
+          </label>
+          <div class="studio-field-hint">
+            <small id="studio-text-hint">Kurzer Text bleibt im Chat besser lesbar.</small>
+            <small id="studio-counter" aria-hidden="true">0 / 8</small>
+          </div>
+        </section>
+      </div>
+
+      <section class="studio-panel studio-output" aria-labelledby="preview-heading">
+        <div class="studio-heading-row">
+          <h2 id="preview-heading">Live-Vorschau</h2>
+          <div class="studio-switch studio-background" role="group" aria-label="Vorschauhintergrund">
+            <button type="button" data-background="transparent" aria-pressed="true" title="Transparent"><span class="studio-background-icon studio-icon--checker" aria-hidden="true"></span><span class="studio-sr">Transparent</span></button>
+            <button type="button" data-background="dark" aria-pressed="false" title="Dunkel"><span class="studio-background-icon studio-icon--dark" aria-hidden="true"></span><span class="studio-sr">Dunkel</span></button>
+            <button type="button" data-background="light" aria-pressed="false" title="Hell"><span class="studio-background-icon studio-icon--light" aria-hidden="true"></span><span class="studio-sr">Hell</span></button>
+          </div>
+        </div>
+
+        <figure class="studio-stage" data-background="transparent">
+          <canvas id="studio-preview" width="384" height="384" role="img" aria-label="Emote-Vorschau"></canvas>
+        </figure>
+
+        <div class="studio-chat">
+          <div><span class="studio-chat-user">DeinKanal</span><span class="studio-chat-sample"> Hey Chat!</span><canvas id="studio-chat" width="28" height="28" aria-hidden="true"></canvas></div>
+          <span class="studio-chat-size" id="studio-chat-size">Chatgröße · 28 px</span>
+        </div>
+
+        <section class="studio-export" aria-labelledby="export-heading">
+          <div class="studio-heading-row">
+            <h2 id="export-heading">Download</h2>
+            <div class="studio-switch studio-platform" role="group" aria-label="Exportplattform">
+              <button type="button" data-platform="twitch" aria-pressed="true">Twitch</button>
+              <button type="button" data-platform="youtube" aria-pressed="false">YouTube</button>
+            </div>
+          </div>
+          <p id="studio-export-format">ZIP mit 3 PNGs · 28, 56 und 112 px</p>
+          <button type="button" class="studio-download" id="studio-download"><span class="studio-download-icon" aria-hidden="true"></span><span id="studio-download-label">Twitch-Paket herunterladen</span></button>
+          <p class="studio-status" id="studio-status" role="status"></p>
+        </section>
+      </section>
+    </div>
+
+    <p class="studio-note">Dein Emote wird direkt im Browser erstellt. Der PNG-Export hat einen transparenten Hintergrund.</p>
+  </main>
+
+  <footer class="studio-footer">
+    <a href="../kontakt/impressum.html">Impressum</a>
+    <a href="../kontakt/datenschutz.html">Datenschutz</a>
+  </footer>
+</body>
+</html>
