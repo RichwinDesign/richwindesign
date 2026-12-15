@@ -134,10 +134,6 @@ document.addEventListener("DOMContentLoaded", () => {
 
   function getPageArea(path) {
 
-    if (path === "emotes" || path.startsWith("emotes/")) {
-      return "emotes";
-    }
-
     if (
       path === "portale" ||
       path === "portale/" ||
@@ -362,10 +358,9 @@ document.addEventListener("DOMContentLoaded", () => {
 
   let navigationHTML = "";
 
-  if (activePage === "portfolio" || activePage === "emotes") {
+  if (activePage === "portfolio") {
 
 navigationHTML = `
-  ${navLink("Emotes", "emotes/", "emotes")}
   ${navLink("Portfolio", "index.html#portfolio", "portfolio")}
   ${navLink("Kontakt", "kontakt/kontakt.html", "kontakt")}
   ${navLink("Über mich", "ueber-mich/ueber-mich.html", "ueber-mich")}
@@ -390,7 +385,6 @@ navigationHTML = `
     // Gleiches Portfolio-Klappmenü wie auf der Startseite.
     // Links werden vor der Registrierung der Mega-Menü-Events erstellt.
     navigationHTML = `
-      ${navLink("Emotes", "emotes/", "emotes")}
       ${navLink("Portfolio", "index.html#portfolio", "portfolio")}
       ${navLink("Kontakt", "kontakt/kontakt.html", "kontakt")}
       ${navLink("Über mich", "ueber-mich/ueber-mich.html", "ueber-mich")}

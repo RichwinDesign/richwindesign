@@ -5,14 +5,10 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Baue Chat-Emotes für Twitch und YouTube aus Motiven, Gesichtern, Accessoires und Effekten. Exportiere dein Emote als transparentes PNG.">
   <title>Emote Studio | RichwinDesign</title>
-  <link rel="stylesheet" href="../style.css">
   <link rel="stylesheet" href="studio.css">
-  <script defer src="../script.js"></script>
   <script type="module" src="studio.js"></script>
 </head>
-<body data-page="emotes">
-  <div id="site-header"></div>
-
+<body class="emote-page">
   <main class="emote-studio">
     <section class="studio-intro" aria-labelledby="studio-title">
       <div>
@@ -47,6 +43,10 @@
           </div>
           <div class="studio-options" id="studio-options" role="tabpanel" aria-labelledby="studio-layer-motif">
             <p class="studio-option-note" id="studio-option-note"></p>
+            <div class="studio-effect-slots" id="studio-effect-slots" role="group" aria-label="Effektplätze" hidden>
+              <button type="button" data-slot="0" aria-pressed="true"><span>Effekt 1</span><strong>Ohne</strong></button>
+              <button type="button" data-slot="1" aria-pressed="false"><span>Effekt 2</span><strong>Ohne</strong></button>
+            </div>
             <div class="studio-templates" id="studio-templates"></div>
           </div>
         </section>

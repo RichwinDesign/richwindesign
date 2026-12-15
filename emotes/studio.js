@@ -20,6 +20,8 @@ const gallery = document.querySelector("#studio-templates");
 const layers = Array.from(document.querySelectorAll(".studio-layers [role=tab]"));
 const optionsPanel = document.querySelector("#studio-options");
 const optionNote = document.querySelector("#studio-option-note");
+const effectSlots = document.querySelector("#studio-effect-slots");
+const effectSlotButtons = Array.from(effectSlots.querySelectorAll("button"));
 const mobilePreview = document.querySelector("#studio-mini");
 const preview = document.querySelector("#studio-preview");
 const stage = preview.closest(".studio-stage");
@@ -43,6 +45,7 @@ let selected = templates[0];
 let resetTemplate = selected;
 let design = presetDesign(selected);
 let activeLayer = "motif";
+let effectSlot = 0;
 let activeChoices = [];
 let platform = "twitch";
 
@@ -98,21 +101,38 @@ function applyPreset(template) {
   selected = template;
   resetTemplate = template;
   design = presetDesign(template);
+  effectSlot = 0;
   syncInputs();
 }
 
+const effectLabels = new Map(layerOptions.effect);
+
+function syncEffectSlots() {
+  effectSlots.hidden = activeLayer !== "effect";
+  for (const [index, button] of effectSlotButtons.entries()) {
+    button.setAttribute("aria-pressed", String(index === effectSlot));
+    button.querySelector("strong").textContent = effectLabels.get(design.effects[index]);
+  }
+}
+
 function updateChoices() {
+  syncEffectSlots();
   for (const { value, template, button, thumbnail } of activeChoices) {
     let pressed;
     if (activeLayer === "presets") {
       const preset = presetDesign(template);
-      pressed = selected === template && Object.keys(preset).every((key) => preset[key] === design[key]);
+      pressed = selected === template && Object.keys(preset).every((key) =>
+        key === "effects" ? preset.effects.every((effect, index) => effect === design.effects[index]) : preset[key] === design[key]
+      );
       paint(thumbnail, template, preset);
     } else if (activeLayer === "motif") {
       pressed = selected === template;
       paint(thumbnail, template, { ...design, text: template.draw ? "" : design.text });
     } else {
-      pressed = design[activeLayer] === value;
+      const isEffect = activeLayer === "effect";
+      pressed = (isEffect ? design.effects[effectSlot] : design[activeLayer]) === value;
+      button.disabled = isEffect && value !== "none" && design.effects[1 - effectSlot] === value;
+      button.title = button.disabled ? "Bereits im anderen Effektplatz ausgewählt" : "";
       paintLayerSample(thumbnail, activeLayer, value, design);
     }
     button.setAttribute("aria-pressed", String(pressed));
@@ -125,6 +145,8 @@ function chooseOption(choice) {
   } else if (activeLayer === "motif") {
     selected = choice.template;
     syncInputs();
+  } else if (activeLayer === "effect") {
+    design.effects[effectSlot] = choice.value;
   } else {
     design[activeLayer] = choice.value;
   }
@@ -187,6 +209,13 @@ for (const [index, layer] of layers.entries()) {
     const destination = layers[destinations[event.key]];
     openLayer(destination);
     destination.focus();
+  });
+}
+
+for (const button of effectSlotButtons) {
+  button.addEventListener("click", () => {
+    effectSlot = Number(button.dataset.slot);
+    updateChoices();
   });
 }
 

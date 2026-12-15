@@ -4665,12 +4665,6 @@ body:has(.portal-overview) {
     padding: 0 0 0 105px;
   }
 
-  .main-nav a[data-nav="emotes"] {
-    grid-column: 1;
-    grid-row: 1;
-    justify-self: center;
-  }
-
   .main-nav a[data-nav="portfolio"],
   .main-nav a[data-nav="portale"],
   .main-nav a[data-nav="genealogie"] {
