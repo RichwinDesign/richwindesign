@@ -1,4 +1,5 @@
 import { layerOptions, paint, paintLayerSample, presetDesign, templates } from "./artwork.js";
+import { people, personOptions, expressions } from "./person.js";
 
 const platforms = {
   twitch: {
@@ -17,7 +18,13 @@ const platforms = {
 
 const workspace = document.querySelector(".studio-workspace");
 const gallery = document.querySelector("#studio-templates");
-const layers = Array.from(document.querySelectorAll(".studio-layers [role=tab]"));
+const layerTabs = document.querySelector(".studio-layers");
+const modeButtons = Array.from(document.querySelectorAll(".studio-modes button"));
+const layerColors = document.querySelector("#studio-layer-colors");
+const paletteLabel = document.querySelector("#studio-palette-label");
+const layerColor = document.querySelector("#studio-layer-color");
+const swatches = document.querySelector("#studio-palette");
+const motifColor = document.querySelector("#studio-motif-color");
 const optionsPanel = document.querySelector("#studio-options");
 const optionNote = document.querySelector("#studio-option-note");
 const effectSlots = document.querySelector("#studio-effect-slots");
@@ -41,13 +48,51 @@ const status = document.querySelector("#studio-status");
 const textLimit = 8;
 const segmenter = typeof Intl.Segmenter === "function" ? new Intl.Segmenter("de") : null;
 
-let selected = templates[0];
+const modeTemplates = { people, motifs: templates };
+const tabsByMode = {
+  people: [
+    ["face", "Person"], ["hair", "Haare"], ["expression", "Mimik"], ["eyes", "Augen"],
+    ["mouth", "Mund"], ["clothes", "Kleidung"], ["beard", "Bart"], ["gesture", "Gesten"],
+    ["accessory", "Accessoires"], ["effect", "Effekte"],
+  ],
+  motifs: [
+    ["presets", "Vorlagen"], ["motif", "Motiv"], ["eyes", "Augen"],
+    ["mouth", "Mund"], ["accessory", "Accessoires"], ["effect", "Effekte"],
+  ],
+};
+const palettes = {
+  face: { key: "main", label: "Hautfarbe", swatches: [
+    ["Porzellan", "#F8DDD0"], ["Hell", "#F5CDB8"], ["Pfirsich", "#EFB18F"],
+    ["Warm", "#D98D66"], ["Karamell", "#B77456"], ["Bronze", "#9B5941"],
+    ["Braun", "#814732"], ["Tiefbraun", "#5D3328"],
+  ] },
+  hair: { key: "hairColor", label: "Haarfarbe", swatches: [
+    ["Schwarz", "#302338"], ["Dunkelbraun", "#4D2B37"], ["Kastanie", "#814636"],
+    ["Kupfer", "#BF5942"], ["Blond", "#E8B66F"], ["Silber", "#C7BEDB"],
+    ["Rosa", "#EF88B1"], ["Lila", "#8F63BD"], ["Blau", "#5383BC"],
+  ] },
+  eyes: { key: "eyeColor", label: "Augenfarbe", swatches: [
+    ["Dunkelbraun", "#54402E"], ["Braun", "#654027"], ["Bernstein", "#B57437"],
+    ["Grün", "#5A845C"], ["Blau", "#5D9AC8"], ["Grau", "#8992AD"],
+    ["Violett", "#8D5BA7"],
+  ] },
+  clothes: { key: "clothColor", label: "Kleidungsfarbe", swatches: [
+    ["Lavendel", "#AC8FF5"], ["Mint", "#74D0BE"], ["Rosa", "#EE9CBF"], ["Rot", "#D56364"],
+    ["Orange", "#DE9665"], ["Blau", "#6296CD"], ["Dunkel", "#514363"], ["Weiß", "#E9DDF0"],
+  ] },
+};
+
+let mode = "people";
+let selected = people[0];
 let resetTemplate = selected;
 let design = presetDesign(selected);
-let activeLayer = "motif";
+let activeLayer = "face";
 let effectSlot = 0;
 let activeChoices = [];
+let tabButtons = [];
+let swatchButtons = [];
 let platform = "twitch";
+const modeHistory = new Map();
 
 function graphemes(text) {
   return segmenter ? Array.from(segmenter.segment(text), (part) => part.segment) : Array.from(text);
@@ -76,6 +121,7 @@ function refreshPreview() {
 }
 
 function syncInputs() {
+  motifColor.hidden = mode === "people";
   for (const { input, key } of colors) {
     input.value = design[key];
   }
@@ -83,18 +129,21 @@ function syncInputs() {
   textInput.placeholder = selected.text ? selected.text : "z. B. HYPE";
 }
 
-function isTemplateLayer(layer) {
-  return layer === "presets" || layer === "motif";
-}
-
 function getLayerChoices() {
-  if (isTemplateLayer(activeLayer)) {
-    return templates.map((template) => ({ value: template.id, label: template.name, template }));
+  if (["face", "presets", "motif"].includes(activeLayer)) {
+    return modeTemplates[mode].map((template) => ({ value: template.id, label: template.name, template }));
   }
   if (!selected.face && activeLayer !== "effect") {
     return [];
   }
-  return layerOptions[activeLayer].map(([value, label]) => ({ value, label }));
+  let options = personOptions[activeLayer] || layerOptions[activeLayer];
+  if (mode === "people" && activeLayer === "accessory") {
+    options = [...options, ["earrings", "Ohrringe"], ["clip", "Haarspange"]];
+  }
+  if (mode === "people" && activeLayer === "mouth") {
+    options = options.filter(([value]) => value !== "beak");
+  }
+  return options.map(([value, label]) => ({ value, label }));
 }
 
 function applyPreset(template) {
@@ -103,6 +152,12 @@ function applyPreset(template) {
   design = presetDesign(template);
   effectSlot = 0;
   syncInputs();
+}
+
+function matchesPreset(preset) {
+  return Object.keys(preset).every((key) => key === "effects"
+    ? preset.effects.every((effect, index) => effect === design.effects[index])
+    : preset[key] === design[key]);
 }
 
 const effectLabels = new Map(layerOptions.effect);
@@ -115,19 +170,69 @@ function syncEffectSlots() {
   }
 }
 
+function activePalette() {
+  return mode === "people" ? palettes[activeLayer] : undefined;
+}
+
+function syncPalette() {
+  const palette = activePalette();
+  if (!palette) return;
+  const value = design[palette.key].toUpperCase();
+  if (layerColor.value.toUpperCase() !== value) layerColor.value = value;
+  for (const button of swatchButtons) {
+    button.setAttribute("aria-pressed", String(button.dataset.color === value));
+  }
+}
+
+function chooseColor(color) {
+  design[activePalette().key] = color;
+  updateChoices();
+  refreshPreview();
+}
+
+function renderPalette() {
+  const palette = activePalette();
+  layerColors.hidden = !palette;
+  if (!palette) return;
+  paletteLabel.textContent = palette.label;
+  swatchButtons = palette.swatches.map(([name, color]) => {
+    const button = document.createElement("button");
+    button.type = "button";
+    button.dataset.color = color;
+    button.style.setProperty("--swatch-color", color);
+    button.setAttribute("aria-label", name);
+    button.title = name;
+    button.addEventListener("click", () => chooseColor(color));
+    return button;
+  });
+  swatches.replaceChildren(...swatchButtons);
+  syncPalette();
+}
+
+function optionPatch(value) {
+  return activeLayer === "expression" ? expressions[value] : { [activeLayer]: value };
+}
+
 function updateChoices() {
   syncEffectSlots();
+  syncPalette();
   for (const { value, template, button, thumbnail } of activeChoices) {
     let pressed;
     if (activeLayer === "presets") {
       const preset = presetDesign(template);
-      pressed = selected === template && Object.keys(preset).every((key) =>
-        key === "effects" ? preset.effects.every((effect, index) => effect === design.effects[index]) : preset[key] === design[key]
-      );
+      pressed = selected === template && matchesPreset(preset);
       paint(thumbnail, template, preset);
+    } else if (activeLayer === "face") {
+      pressed = selected === template;
+      const styling = matchesPreset(presetDesign(selected)) ? presetDesign(template) : design;
+      paint(thumbnail, template, { ...styling, text: "" });
     } else if (activeLayer === "motif") {
       pressed = selected === template;
       paint(thumbnail, template, { ...design, text: template.draw ? "" : design.text });
+    } else if (personOptions[activeLayer]) {
+      const patch = optionPatch(value);
+      pressed = Object.entries(patch).every(([key, setting]) => design[key] === setting);
+      paint(thumbnail, selected, { ...design, text: "", accessory: "none", effects: ["none", "none"], gesture: "none", ...patch });
     } else {
       const isEffect = activeLayer === "effect";
       pressed = (isEffect ? design.effects[effectSlot] : design[activeLayer]) === value;
@@ -142,13 +247,16 @@ function updateChoices() {
 function chooseOption(choice) {
   if (activeLayer === "presets") {
     applyPreset(choice.template);
+  } else if (activeLayer === "face") {
+    if (matchesPreset(presetDesign(selected))) applyPreset(choice.template);
+    else selected = resetTemplate = choice.template;
   } else if (activeLayer === "motif") {
     selected = choice.template;
     syncInputs();
   } else if (activeLayer === "effect") {
     design.effects[effectSlot] = choice.value;
   } else {
-    design[activeLayer] = choice.value;
+    Object.assign(design, optionPatch(choice.value));
   }
   updateChoices();
   refreshPreview();
@@ -156,6 +264,7 @@ function chooseOption(choice) {
 
 function renderChoices() {
   const choices = getLayerChoices();
+  optionsPanel.dataset.layer = activeLayer;
   optionNote.textContent = activeLayer === "presets"
     ? "Eine Vorlage ersetzt alle deine aktuellen Einstellungen."
     : "";
@@ -163,6 +272,7 @@ function renderChoices() {
     optionNote.textContent = "Wähle unter Motiv eine Figur oder ein Symbol, um diese Ebene zu verwenden.";
   }
 
+  renderPalette();
   activeChoices = choices.map((choice) => {
     const button = document.createElement("button");
     button.type = "button";
@@ -184,33 +294,70 @@ function renderChoices() {
   updateChoices();
 }
 
-function openLayer(tab) {
-  activeLayer = tab.dataset.layer;
-  for (const layer of layers) {
-    const isActive = layer === tab;
-    layer.setAttribute("aria-selected", String(isActive));
-    layer.tabIndex = isActive ? 0 : -1;
+function openLayer(key) {
+  activeLayer = key;
+  for (const tab of tabButtons) {
+    const isActive = tab.dataset.layer === key;
+    tab.setAttribute("aria-selected", String(isActive));
+    tab.tabIndex = isActive ? 0 : -1;
+    if (isActive) optionsPanel.setAttribute("aria-labelledby", tab.id);
   }
-  optionsPanel.setAttribute("aria-labelledby", tab.id);
   renderChoices();
 }
 
-for (const [index, layer] of layers.entries()) {
-  layer.addEventListener("click", () => openLayer(layer));
-  layer.addEventListener("keydown", (event) => {
-    const destinations = {
-      ArrowLeft: (index + layers.length - 1) % layers.length,
-      ArrowRight: (index + 1) % layers.length,
-      Home: 0,
-      End: layers.length - 1,
-    };
-    if (!Object.hasOwn(destinations, event.key)) return;
-    event.preventDefault();
-    const destination = layers[destinations[event.key]];
-    openLayer(destination);
-    destination.focus();
+function renderTabs() {
+  tabButtons = tabsByMode[mode].map(([key, label], index) => {
+    const tab = document.createElement("button");
+    tab.type = "button";
+    tab.id = "studio-layer-" + key;
+    tab.dataset.layer = key;
+    tab.setAttribute("role", "tab");
+    tab.setAttribute("aria-controls", optionsPanel.id);
+    tab.textContent = label;
+    tab.addEventListener("click", () => openLayer(key));
+    tab.addEventListener("keydown", (event) => {
+      const count = tabButtons.length;
+      const destinations = {
+        ArrowLeft: (index + count - 1) % count,
+        ArrowRight: (index + 1) % count,
+        Home: 0,
+        End: count - 1,
+      };
+      if (!Object.hasOwn(destinations, event.key)) return;
+      event.preventDefault();
+      const destination = tabButtons[destinations[event.key]];
+      openLayer(destination.dataset.layer);
+      destination.focus();
+    });
+    return tab;
   });
+  layerTabs.replaceChildren(...tabButtons);
+  openLayer(activeLayer);
 }
+
+function setMode(nextMode) {
+  if (mode === nextMode) return;
+  modeHistory.set(mode, { selected, resetTemplate, design, activeLayer, effectSlot });
+  mode = nextMode;
+  const saved = modeHistory.get(mode);
+  if (saved) {
+    ({ selected, resetTemplate, design, activeLayer, effectSlot } = saved);
+  } else {
+    applyPreset(modeTemplates[mode][0]);
+    activeLayer = mode === "people" ? "face" : "motif";
+  }
+  for (const button of modeButtons) {
+    button.setAttribute("aria-pressed", String(button.dataset.mode === mode));
+  }
+  syncInputs();
+  renderTabs();
+  refreshPreview();
+}
+
+for (const button of modeButtons) {
+  button.addEventListener("click", () => setMode(button.dataset.mode));
+}
+layerColor.addEventListener("input", () => chooseColor(layerColor.value));
 
 for (const button of effectSlotButtons) {
   button.addEventListener("click", () => {
@@ -219,9 +366,14 @@ for (const button of effectSlotButtons) {
   });
 }
 
+const stickers = {
+  wave: { template: people[0], design: { ...presetDesign(people[0]), main: "#81503E", hair: "afro", hairColor: "#35223D", gesture: "wave", clothColor: "#CF9C49" } },
+  joy: { template: people[1], design: { ...presetDesign(people[1]), main: "#D98D66", hair: "curls", ...expressions.laugh, accessory: "headphones", accent: "#AD93F3" } },
+  love: { template: people[0], design: { ...presetDesign(people[0]), main: "#F4C9B0", hair: "bob", hairColor: "#A44E77", ...expressions.love, effects: ["hearts", "none"] } },
+};
 for (const sticker of document.querySelectorAll("[data-sticker]")) {
-  const template = templates.find(({ id }) => id === sticker.dataset.sticker);
-  paint(sticker, template);
+  const { template, design: styling } = stickers[sticker.dataset.sticker];
+  paint(sticker, template, styling);
 }
 
 for (const { input, key } of colors) {
@@ -382,6 +534,6 @@ download.addEventListener("click", async () => {
 });
 
 syncInputs();
-renderChoices();
+renderTabs();
 refreshPreview();
 workspace.hidden = false;

@@ -154,6 +154,109 @@
   gap: 8px;
 }
 
+.studio-modes {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 5px;
+  margin-top: 12px;
+  padding: 4px;
+  border: 1px solid var(--studio-border);
+  border-radius: 11px;
+  background: #100d18;
+}
+
+.studio-modes button {
+  min-height: 36px;
+  padding: 4px 7px;
+  border: 1px solid transparent;
+  border-radius: 7px;
+  background: transparent;
+  color: var(--studio-muted);
+  font-size: .9rem;
+  font-weight: 700;
+}
+
+.studio-modes button:hover {
+  color: var(--studio-fg);
+}
+
+.studio-modes button[aria-pressed="true"] {
+  border-color: #9c79c0;
+  background: #35284a;
+  color: var(--studio-fg);
+}
+
+.studio-layer-colors {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 12px;
+  margin: 11px 0 0;
+  padding: 8px 10px 10px;
+  border: 1px solid var(--studio-border);
+  border-radius: 9px;
+  background: #110e19;
+}
+
+.studio-layer-colors[hidden],
+.studio-field[hidden] {
+  display: none;
+}
+
+.studio-palette-label {
+  width: 100%;
+  color: var(--studio-fg);
+  font-size: .875rem;
+  font-weight: 600;
+}
+
+.studio-palette {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+
+.studio-palette button {
+  width: 28px;
+  height: 28px;
+  padding: 1px;
+  border: 1px solid #6c5a80;
+  border-radius: 50%;
+  background: var(--swatch-color);
+  background-clip: content-box;
+}
+
+.studio-palette button[aria-pressed="true"] {
+  padding: 2px;
+  border: 2px solid #f4e4ff;
+}
+
+.studio-custom-tone {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  color: var(--studio-muted);
+  font-size: .8125rem;
+}
+
+.studio-custom-tone input {
+  width: 31px;
+  height: 29px;
+  padding: 2px;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+}
+
+.studio-options[data-layer="face"] .studio-templates {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.studio-options[data-layer="face"] .studio-template canvas {
+  width: 83px;
+}
+
 .studio-layers {
   display: flex;
   flex-wrap: wrap;
@@ -637,7 +740,12 @@
   }
 
   .studio-layers button {
-    min-height: 40px;
+    min-height: 38px;
+  }
+
+  .studio-palette button {
+    width: 31px;
+    height: 31px;
   }
 
 

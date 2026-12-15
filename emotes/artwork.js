@@ -1,5 +1,6 @@
-const ink = "#21162f";
-const cream = "#fff4fb";
+import { ink, cream, shape, ellipse, tint, gradient, sparkle } from "./drawing.js";
+import { drawPerson, drawPersonGesture, personDesign, personFit } from "./person.js";
+
 const artworkSize = 256;
 
 export const templates = [
@@ -56,6 +57,7 @@ export const layerOptions = {
 };
 
 export function presetDesign(template) {
+  if (template.person) return personDesign(template);
   return {
     main: template.main,
     accent: template.accent,
@@ -65,58 +67,6 @@ export function presetDesign(template) {
     accessory: "none",
     effects: [template.effect || "none", "none"],
   };
-}
-
-function shape(ctx, commands, fill, stroke = ink, width = 8) {
-  const path = new Path2D(commands);
-  if (fill) {
-    ctx.fillStyle = fill;
-    ctx.fill(path);
-  }
-  if (stroke) {
-    ctx.strokeStyle = stroke;
-    ctx.lineWidth = width;
-    ctx.stroke(path);
-  }
-}
-
-function ellipse(ctx, x, y, rx, ry, fill, stroke, width = 6) {
-  ctx.beginPath();
-  ctx.ellipse(x, y, rx, ry, 0, 0, Math.PI * 2);
-  ctx.fillStyle = fill;
-  ctx.fill();
-  if (stroke) {
-    ctx.strokeStyle = stroke;
-    ctx.lineWidth = width;
-    ctx.stroke();
-  }
-}
-
-function tint(color, target, amount) {
-  const colorValue = Number.parseInt(color.slice(1), 16);
-  const targetValue = Number.parseInt(target.slice(1), 16);
-  const channels = [16, 8, 0].map((shift) => {
-    const from = (colorValue >> shift) & 255;
-    const to = (targetValue >> shift) & 255;
-    return Math.round(from + (to - from) * amount);
-  });
-  return "rgb(" + channels.join(", ") + ")";
-}
-
-function gradient(ctx, color, from = 40, to = 212) {
-  const paint = ctx.createLinearGradient(64, from, 196, to);
-  paint.addColorStop(0, tint(color, "#ffffff", 0.21));
-  paint.addColorStop(0.58, color);
-  paint.addColorStop(1, tint(color, "#37244e", 0.35));
-  return paint;
-}
-
-function sparkle(ctx, x, y, radius, fill) {
-  ctx.save();
-  ctx.translate(x, y);
-  ctx.scale(radius / 16, radius / 16);
-  shape(ctx, "M0 -16 Q4 -4 16 0 Q4 4 0 16 Q-4 4 -16 0 Q-4 -4 0 -16Z", fill, ink, 3.5);
-  ctx.restore();
 }
 
 function drawCat(ctx, main, accent) {
@@ -353,6 +303,18 @@ function drawAccessory(ctx, face, fit, variant, accent) {
     shape(ctx, `M${x - radius - 7} ${face.eyeY + 9} Q${x + 5} ${face.eyeY - 14} ${128 + face.spread + 9} ${face.eyeY - 24}`, null, ink, 6);
     ellipse(ctx, x, face.eyeY, radius, radius * .85, ink, accent, 3.5);
     shape(ctx, `M${x - 4} ${face.eyeY - 4} L${x + 4} ${face.eyeY + 4} M${x + 4} ${face.eyeY - 4} L${x - 4} ${face.eyeY + 4}`, null, cream, 3.5);
+  } else if (variant === "earrings") {
+    for (const side of [-1, 1]) {
+      const x = 128 + side * 78;
+      ellipse(ctx, x, face.eyeY + 27, 4, 4, accent, ink, 2.5);
+      shape(ctx, `M${x} ${face.eyeY + 30} l-7 12 l7 7 l7 -7Z`, accent, ink, 3);
+    }
+  } else if (variant === "clip") {
+    const [x, y, tilt] = fit.clip;
+    ctx.translate(x, y);
+    ctx.rotate(tilt * Math.PI / 180);
+    shape(ctx, "M-17 -4 H15 Q22 0 16 5 H-16 Q-22 0 -17 -4Z", accent, ink, 3.5);
+    sparkle(ctx, 16, -2, 9, accent);
   } else if (variant === "headphones") {
     const [span, y, rise] = fit.headphones;
     ctx.translate(128, y);
@@ -514,7 +476,7 @@ export function paint(canvas, template, design = presetDesign(template)) {
   const ctx = prepareCanvas(canvas);
   const text = design.text.trim();
 
-  if (!template.draw) {
+  if (!template.draw && !template.person) {
     drawEffects(ctx, design.effects, design.main, design.accent);
     drawText(ctx, text || template.text, design.main, design.accent, false);
     return;
@@ -522,14 +484,23 @@ export function paint(canvas, template, design = presetDesign(template)) {
 
   ctx.save();
   if (text) {
-    ctx.translate(24, 1);
-    ctx.scale(.81, .81);
+    const scale = template.person ? .76 : .81;
+    ctx.translate(128 * (1 - scale), 1);
+    ctx.scale(scale, scale);
   }
-  template.draw(ctx, design.main, design.accent, design);
-  drawEffects(ctx, design.effects, design.main, design.accent, template.fit);
-  drawEyes(ctx, template.face, design.eyes, design.accent);
-  drawMouth(ctx, template.face, design.mouth, design.accent);
-  drawAccessory(ctx, template.face, template.fit, design.accessory, design.accent);
+  if (template.person) {
+    const fit = personFit(design);
+    drawPerson(ctx, template, design, drawMouth);
+    drawEffects(ctx, design.effects, design.main, design.accent, fit);
+    drawAccessory(ctx, template.face, fit, design.accessory, design.accent);
+    drawPersonGesture(ctx, design.gesture, design.main);
+  } else {
+    template.draw(ctx, design.main, design.accent, design);
+    drawEffects(ctx, design.effects, design.main, design.accent, template.fit);
+    drawEyes(ctx, template.face, design.eyes, design.accent);
+    drawMouth(ctx, template.face, design.mouth, design.accent);
+    drawAccessory(ctx, template.face, template.fit, design.accessory, design.accent);
+  }
   ctx.restore();
 
   if (text) {

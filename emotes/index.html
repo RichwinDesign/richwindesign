@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Baue Chat-Emotes für Twitch und YouTube aus Motiven, Gesichtern, Accessoires und Effekten. Exportiere dein Emote als transparentes PNG.">
+  <meta name="description" content="Gestalte eigene Chibi-Emotes für Twitch und YouTube. Kombiniere Frisur, Hautfarbe, Mimik und Accessoires und exportiere dein Emote als transparentes PNG.">
   <title>Emote Studio | RichwinDesign</title>
   <link rel="stylesheet" href="studio.css">
   <script type="module" src="studio.js"></script>
@@ -13,12 +13,12 @@
     <section class="studio-intro" aria-labelledby="studio-title">
       <div>
         <h1 id="studio-title">Emote <span>Studio</span></h1>
-        <p>Kombiniere Motive, Gesichter und Extras zu deinem eigenen Chat-Emote für Twitch oder YouTube.</p>
+        <p>Gestalte dein eigenes Chibi-Emote für Twitch oder YouTube. Kombiniere Hautfarbe, Haare, Mimik und Accessoires.</p>
       </div>
       <div class="studio-art" aria-hidden="true">
-        <div class="studio-sticker studio-sticker--portal"><canvas width="128" height="128" data-sticker="portal"></canvas></div>
-        <div class="studio-sticker studio-sticker--dragon"><canvas width="128" height="128" data-sticker="dragon"></canvas></div>
-        <div class="studio-sticker studio-sticker--heart"><canvas width="96" height="96" data-sticker="heart"></canvas></div>
+        <div class="studio-sticker studio-sticker--portal"><canvas width="128" height="128" data-sticker="wave"></canvas></div>
+        <div class="studio-sticker studio-sticker--dragon"><canvas width="128" height="128" data-sticker="joy"></canvas></div>
+        <div class="studio-sticker studio-sticker--heart"><canvas width="96" height="96" data-sticker="love"></canvas></div>
       </div>
     </section>
 
@@ -33,15 +33,20 @@
               <canvas id="studio-mini" width="56" height="56" aria-hidden="true"></canvas>
             </div>
           </div>
-          <div class="studio-layers" role="tablist" aria-label="Emote-Ebenen">
-            <button type="button" id="studio-layer-presets" data-layer="presets" role="tab" aria-selected="false" aria-controls="studio-options" tabindex="-1">Vorlagen</button>
-            <button type="button" id="studio-layer-motif" data-layer="motif" role="tab" aria-selected="true" aria-controls="studio-options">Motiv</button>
-            <button type="button" id="studio-layer-eyes" data-layer="eyes" role="tab" aria-selected="false" aria-controls="studio-options" tabindex="-1">Augen</button>
-            <button type="button" id="studio-layer-mouth" data-layer="mouth" role="tab" aria-selected="false" aria-controls="studio-options" tabindex="-1">Mund</button>
-            <button type="button" id="studio-layer-accessory" data-layer="accessory" role="tab" aria-selected="false" aria-controls="studio-options" tabindex="-1">Accessoire</button>
-            <button type="button" id="studio-layer-effect" data-layer="effect" role="tab" aria-selected="false" aria-controls="studio-options" tabindex="-1">Effekte</button>
+          <div class="studio-modes" role="group" aria-label="Art des Emotes">
+            <button type="button" data-mode="people" aria-pressed="true">Personen</button>
+            <button type="button" data-mode="motifs" aria-pressed="false">Tiere &amp; Symbole</button>
           </div>
-          <div class="studio-options" id="studio-options" role="tabpanel" aria-labelledby="studio-layer-motif">
+          <div class="studio-layers" role="tablist" aria-label="Emote-Ebenen"></div>
+          <div class="studio-options" id="studio-options" role="tabpanel">
+            <div class="studio-layer-colors" id="studio-layer-colors" hidden>
+              <span class="studio-palette-label" id="studio-palette-label"></span>
+              <div class="studio-palette" id="studio-palette" role="group" aria-labelledby="studio-palette-label"></div>
+              <label class="studio-custom-tone">
+                <span>Eigener Farbton</span>
+                <input type="color" id="studio-layer-color" aria-labelledby="studio-palette-label">
+              </label>
+            </div>
             <p class="studio-option-note" id="studio-option-note"></p>
             <div class="studio-effect-slots" id="studio-effect-slots" role="group" aria-label="Effektplätze" hidden>
               <button type="button" data-slot="0" aria-pressed="true"><span>Effekt 1</span><strong>Ohne</strong></button>
@@ -57,7 +62,7 @@
             <button type="button" class="studio-reset" id="studio-reset">Zurücksetzen</button>
           </div>
           <div class="studio-colors">
-            <label class="studio-field">
+            <label class="studio-field" id="studio-motif-color" hidden>
               <span>Motivfarbe</span>
               <span class="studio-color"><input id="studio-main-color" type="color"><span aria-hidden="true" id="studio-main-hex"></span></span>
             </label>
