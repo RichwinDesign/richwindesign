@@ -1,12 +1,13 @@
 (()=>{'use strict';const root=document.documentElement,theme=document.querySelector('#theme');try{const saved=localStorage.getItem('sc_theme')||localStorage.getItem('rwd-tools-theme');root.classList.toggle('light',saved==='light'||(!saved&&matchMedia('(prefers-color-scheme: light)').matches))}catch{}theme.onclick=()=>{root.classList.toggle('light');try{localStorage.setItem('sc_theme',root.classList.contains('light')?'light':'dark')}catch{};syncStreamTheme()};
 const $=id=>document.getElementById(id);
 const buttons=[...document.querySelectorAll('[data-tool]')];
-let streamFrame=null;
+let streamFrame=null,streamObserver=null;
 const streamTheme=()=>root.classList.contains('light')?'light':'dark';
 function syncStreamTheme(){if(streamFrame?.contentWindow)streamFrame.contentWindow.postMessage({type:'rwd-stream-theme',theme:streamTheme()},location.origin)}
-function mountStream(){if(streamFrame)return;const frame=document.createElement('iframe');frame.title='Stream-Check: Sprech-Coach und Generalprobe';frame.className='stream-frame';frame.allow="camera 'self'; microphone 'self'";frame.src='/stream-check/?embed=1&theme='+streamTheme();frame.addEventListener('load',syncStreamTheme);streamFrame=frame;$('stream-host').append(frame)}
-function unmountStream(){if(streamFrame){streamFrame.remove();streamFrame=null}}
-window.addEventListener('message',e=>{if(e.origin!==location.origin||!streamFrame||e.source!==streamFrame.contentWindow)return;const m=e.data;if(m?.type==='rwd-stream-size'&&Number.isFinite(m.height)&&m.height>=0){streamFrame.style.height=Math.ceil(m.height+2)+'px'}});
+function mountStream(){if(streamFrame)return;const frame=document.createElement('iframe');frame.title='Stream-Check: Sprech-Coach und Generalprobe';frame.className='stream-frame';frame.allow="camera 'self'; microphone 'self'";frame.src='/stream-check/?embed=1&v=4&theme='+streamTheme();frame.addEventListener('load',()=>{syncStreamTheme();observeStream(frame)});streamFrame=frame;$('stream-host').append(frame)}
+function observeStream(frame){if(streamObserver)streamObserver.disconnect();try{const main=frame.contentDocument?.querySelector('main');if(!main)return;const resize=()=>{if(frame!==streamFrame)return;const h=Math.ceil(main.getBoundingClientRect().height+12);if(h>0&&frame.style.height!==h+'px')frame.style.height=h+'px'};resize();streamObserver=new ResizeObserver(resize);streamObserver.observe(main)}catch{}}
+function unmountStream(){if(streamObserver){streamObserver.disconnect();streamObserver=null}if(streamFrame){streamFrame.remove();streamFrame=null}}
+window.addEventListener('message',e=>{if(e.origin!==location.origin||!streamFrame||e.source!==streamFrame.contentWindow)return;const m=e.data;if(m?.type==='rwd-stream-size'&&Number.isFinite(m.height)&&m.height>=0){streamFrame.style.height=Math.ceil(m.height+12)+'px'}});
 const show=n=>{buttons.forEach(b=>{const active=b.dataset.tool===n;b.setAttribute('aria-pressed',String(active));$(b.dataset.tool).hidden=!active});if(n==='stream')mountStream();else unmountStream()};
 buttons.forEach(b=>b.onclick=()=>show(b.dataset.tool));
 const rgb=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16));

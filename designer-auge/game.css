@@ -1,0 +1,30 @@
+.game-widget{min-width:0}
+.game-widget .game-layout{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:24px;align-items:start}
+.game-main:has(.game-widget){max-width:1060px}
+.game-widget .game-result{min-height:3em;font-weight:600;margin:0}
+.game-widget .game-grid{width:100%;max-width:420px;gap:8px;margin:12px auto 18px}
+.game-widget .game-grid button{width:100%;min-height:0!important;padding:0!important;border-radius:10px}
+.game-widget .game-grid button:disabled{opacity:1;cursor:default}
+.game-widget .game-grid button.is-answer{outline:3px solid var(--text);outline-offset:2px}
+.game-widget .game-score{margin:12px 0;gap:12px}
+.game-widget .game-score>div{flex:1;background:var(--control);border-radius:12px;padding:8px 14px}
+.game-widget .game-score strong{font-size:2rem;line-height:1.15}
+.game-widget .game-actions{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:12px}
+.game-widget .game-name-form{padding:16px;border:1px solid var(--line);border-radius:14px;background:var(--control)}
+.game-widget .game-name-form label{font-weight:700;display:block;margin-bottom:4px}
+.game-widget .game-name-form .note{margin-bottom:10px}
+.game-widget .game-name-form input{width:100%}
+.game-widget .game-primary{background:var(--accent);color:var(--accent-ink,#081218);border:0}
+.game-widget .scoreboard{min-width:0;border:1px solid var(--line);background:var(--control);border-radius:16px;padding:18px}
+.game-widget .scoreboard h3{margin:0 0 4px;font-size:1.15rem}
+.game-widget .score-list{margin:12px 0;padding:0;list-style:none}
+.game-widget .score-list li{display:grid;grid-template-columns:2em minmax(0,1fr) max-content;gap:8px;align-items:center;border-top:1px solid var(--line);padding:10px 0;min-width:0;font-variant-numeric:tabular-nums}
+.game-widget .score-list li span:nth-child(2){overflow-wrap:anywhere}
+.game-widget .score-list li:first-child{font-weight:700}
+.game-widget .score-list li[data-player]{color:var(--good)}
+.game-widget .scoreboard #score-status{min-height:2em}
+.game-widget .game-privacy{margin:20px 0 0}
+.game-widget [hidden]{display:none!important}
+@media(max-width:720px){.game-widget .game-layout{grid-template-columns:1fr}.game-widget .game-grid{max-width:380px}}
+
+html.light:not(.design-tools-page) .game-widget .game-primary{color:#fff}

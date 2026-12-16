@@ -12,7 +12,7 @@
 .design-tools-page button,.design-tools-page input,.design-tools-page select {border-radius:10px;min-height:44px}
 .design-tools-page #theme,.design-tools-page #reset-list {background:transparent;border:1.5px solid var(--line);border-radius:12px;padding:9px 16px}
 .design-tools-page .tool-layout {display:block}
-.design-tools-page .tool-navigation {display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px;margin:26px 0 16px;padding:5px;background:var(--panel);border:1px solid var(--line);border-radius:16px}
+.design-tools-page .tool-navigation {display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;margin:26px 0 16px;padding:5px;background:var(--panel);border:1px solid var(--line);border-radius:16px}
 .design-tools-page .tool-navigation button,.design-tools-page .tool-navigation a {display:flex;align-items:center;justify-content:center;text-align:center;min-height:44px;font:inherit;font-weight:600;line-height:1.25;color:var(--muted);background:transparent;border:0;border-radius:12px;padding:10px 6px;text-decoration:none;overflow-wrap:anywhere}
 .design-tools-page .tool-navigation button[aria-pressed=true] {color:var(--accent-ink);background:var(--accent);border:0;padding:10px 6px}
 .design-tools-page .tool-navigation button:hover:not([aria-pressed=true]),.design-tools-page .tool-navigation a:hover {background:var(--control);color:var(--text)}
@@ -48,6 +48,10 @@
 
 @media(max-width:480px){.design-tools-page .notice,.design-tools-page #contrast-error{min-height:4.2em}.design-tools-page .swatch-info{grid-template-rows:1.6em 3.1em 4.2em}.design-tools-page #print-result,.design-tools-page #print-max{min-height:3.1em}}
 
-.design-tools-page .stream-frame{display:block;width:100%;height:650px;min-width:0;border:0;background:transparent;color-scheme:normal}
+.design-tools-page .stream-frame{display:block;width:100%;height:760px;min-width:0;border:0;background:var(--panel);color-scheme:dark}
 .design-tools-page .stream-switch-note{font-size:.9rem;margin:0 0 16px}
 .design-tools-page .stream-privacy{margin:12px 0 0;padding-top:12px;border-top:1px solid var(--line)}
+
+.design-tools-page.light .stream-frame{color-scheme:light}
+@media (min-width:481px) and (max-width:850px){.design-tools-page .tool-navigation{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:480px){.design-tools-page .tool-navigation [data-tool=designer]{grid-column:1/-1}}
