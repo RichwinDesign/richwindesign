@@ -33,3 +33,36 @@
 #pdf button:disabled{opacity:.45;cursor:default}
 #pdf [hidden]{display:none!important}
 @media(max-width:660px){#pdf .pdf-export-grid{grid-template-columns:1fr}}
+
+/* RichwinDesign tool catalogue: task selection before file selection. */
+#pdf .pdf-picker{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,205px),1fr));gap:12px;margin:20px 0 0}
+#pdf .pdf-choice{display:flex;flex-direction:column;justify-content:center;align-items:flex-start;text-align:left;gap:7px;min-height:105px;padding:17px;background:var(--control);border:1px solid var(--line);border-radius:14px;color:var(--text);font:inherit}
+#pdf .pdf-choice:hover,#pdf .pdf-choice:focus-visible{border-color:var(--accent);background:var(--panel)}
+#pdf .pdf-choice strong{font-size:1rem;font-weight:700;line-height:1.3}
+#pdf .pdf-choice span{font-size:.85rem;line-height:1.4;color:var(--muted)}
+#pdf .pdf-work-head{margin:18px 0 8px}
+#pdf .pdf-work-head h3{margin:14px 0 4px;font-size:1.3rem}
+#pdf #pdf-back{background:transparent}
+#pdf .pdf-pages{grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:14px}
+#pdf .pdf-page{padding:10px;gap:8px;position:relative;min-width:0}
+#pdf .pdf-cardhead{display:flex;justify-content:space-between;align-items:center;gap:8px;min-height:38px;font-size:.84rem;color:var(--muted)}
+#pdf .pdf-handle{cursor:grab;touch-action:none;user-select:none;min-height:36px;font-size:.85rem;padding:5px 8px;background:var(--panel)}
+#pdf .pdf-handle:active{cursor:grabbing}
+#pdf .pdf-page.dragging{opacity:.55}
+#pdf .pdf-page.drop-target{outline:3px solid var(--accent);outline-offset:2px}
+#pdf .pdf-thumb{width:100%;height:auto;aspect-ratio:3/3.8;min-height:0;padding:8px;display:grid;place-items:center;cursor:zoom-in;font:inherit;font-size:.84rem;background:var(--panel);overflow:hidden}
+#pdf .pdf-thumb img,#pdf .pdf-thumb canvas{max-width:100%;max-height:100%;width:100%;height:100%;object-fit:contain;display:block;user-select:none}
+#pdf .pdf-page-title{min-height:0;margin:0}
+#pdf .pdf-rot{min-height:40px;padding:5px 10px}
+#pdf .pdf-options{display:grid;gap:8px;max-width:700px;margin:12px 0 16px}
+#pdf .pdf-options input,#pdf .pdf-options textarea,#pdf .pdf-options select{width:100%;min-width:0;background:var(--control);color:var(--text);border:1px solid var(--line);border-radius:10px;padding:10px;font:inherit}
+#pdf .pdf-options textarea{resize:vertical;min-height:140px}
+#pdf .pdf-options input[type=checkbox]{width:20px}
+#pdf .pdf-export>.pdf-primary{margin-top:8px}
+#pdf #pdf-dialog{width:min(94vw,960px);max-width:94vw;max-height:92vh;padding:14px;background:var(--panel);color:var(--text);border:1px solid var(--line);border-radius:16px;overflow:auto}
+#pdf #pdf-dialog::backdrop{background:rgba(0,0,0,.7)}
+#pdf .pdf-dialog-head{display:flex;align-items:center;justify-content:space-between;gap:12px;position:sticky;top:0;background:var(--panel);padding:4px 0 10px;z-index:1;overflow-wrap:anywhere}
+#pdf #pdf-dialog-view{display:flex;justify-content:center;align-items:center;min-height:100px}
+#pdf #pdf-dialog-view canvas{max-width:100%;height:auto;display:block}
+@media(max-width:600px){#pdf .pdf-picker{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}#pdf .pdf-choice{padding:12px;min-height:110px}#pdf .pdf-choice span{font-size:.78rem}#pdf .pdf-pages{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}#pdf .pdf-page{padding:7px}#pdf .pdf-cardhead{flex-wrap:wrap;gap:4px}#pdf .pdf-handle{min-height:32px;padding:3px 6px}#pdf .pdf-thumb{padding:4px}}
+@media(max-width:360px){#pdf .pdf-pages{grid-template-columns:1fr}}
