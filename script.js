@@ -432,7 +432,7 @@ if (activePage === "kontakt") {
         href="${logoDestination}"
         aria-label="Zur Bereichsübersicht"
       >
-        RichwinDesign
+        <span class="wordmark-richwin">Richwin</span>Design
       </a>
 
       <nav class="main-nav" aria-label="Hauptnavigation">
