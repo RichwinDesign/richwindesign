@@ -102,9 +102,10 @@ body {
   color: #f5f2f8;
   font-family: system-ui, sans-serif;
   font-size: 37px;
-  font-weight: 400;
+  font-weight: 700;
+  text-transform: uppercase;
   line-height: 1.2;
-  letter-spacing: -.035em;
+  letter-spacing: normal;
   text-align: center;
   text-shadow: 0 2px 20px rgba(125,110,174,.16);
 }

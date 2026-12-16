@@ -149,7 +149,7 @@ body[data-page="genealogie"] {
   color: #d9eaf2;
   text-decoration: none;
   font-family: system-ui, sans-serif;
-  font-weight: 400;
+  font-weight: 700;
   font-size: clamp(16px, 2vw, 23px);
   line-height: 1;
   letter-spacing: -0.6px;
@@ -157,7 +157,7 @@ body[data-page="genealogie"] {
 }
 
 .header-logo .wordmark-richwin {
-  font-weight: 800;
+  font-weight: inherit;
 }
 
 .header-logo::after {
@@ -1941,8 +1941,9 @@ body:has(.portal-overview) {
   margin: 0;
   color: #ffffff;
   font-size: clamp(36px, 5vw, 68px);
-  font-weight: 800;
-  letter-spacing: -2px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: normal;
   line-height: 1;
   white-space: nowrap;
   opacity: 0;
@@ -5596,7 +5597,7 @@ body[data-page="portfolio"][data-theme="light"] .site-header #richwin-mega-menu 
 }
 
 /* Wordmark: keep the existing header and navigation intact. */
-.site-header .header-logo{white-space:nowrap;letter-spacing:.1px;font-size:clamp(16px,2vw,23px);text-shadow:none}
+.site-header .header-logo{white-space:nowrap;letter-spacing:normal;font-size:16px;font-weight:700;text-transform:uppercase;text-shadow:none}
 .site-header .header-logo::after{content:none}
 @media(min-width:951px){.header-inner{grid-template-columns:minmax(155px,max-content) 1fr 180px}}
-@media(max-width:480px){.site-header .header-logo{font-size:18px}}
+@media(max-width:480px){.site-header .header-logo{font-size:16px}}
