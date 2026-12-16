@@ -10,6 +10,7 @@ function unmountStream(){if(streamObserver){streamObserver.disconnect();streamOb
 window.addEventListener('message',e=>{if(e.origin!==location.origin||!streamFrame||e.source!==streamFrame.contentWindow)return;const m=e.data;if(m?.type==='rwd-stream-size'&&Number.isFinite(m.height)&&m.height>=0){streamFrame.style.height=Math.ceil(m.height+12)+'px'}});
 const show=n=>{buttons.forEach(b=>{const active=b.dataset.tool===n;b.setAttribute('aria-pressed',String(active));$(b.dataset.tool).hidden=!active});if(n==='stream')mountStream();else unmountStream()};
 buttons.forEach(b=>b.onclick=()=>show(b.dataset.tool));
+show("stream");
 const rgb=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16));
 const lum=h=>rgb(h).map(v=>{v/=255;return v<=.04045?v/12.92:((v+.055)/1.055)**2.4}).reduce((s,v,i)=>s+v*[.2126,.7152,.0722][i],0);
 const valid=h=>/^#[\da-f]{6}$/i.test(h);
