@@ -1,13 +1,94 @@
-#rwd-consent-panel,#rwd-consent-settings{--rwd-bg:#10151d;--rwd-text:#f2f4f7;--rwd-line:#697480;--rwd-accent:var(--header-accent,#89d7f1);font:14px/1.55 Arial,sans-serif;color:var(--rwd-text);background:var(--rwd-bg);box-sizing:border-box;z-index:2147483000;border:1px solid var(--rwd-line)}
-body[data-theme="light"] :is(#rwd-consent-panel,#rwd-consent-settings){--rwd-bg:#f9fafb;--rwd-text:#17212b;--rwd-line:#66717c;--rwd-accent:#155778}
-#rwd-consent-panel{position:fixed;bottom:calc(58px + env(safe-area-inset-bottom,0px));right:16px;width:min(440px,calc(100% - 32px));max-height:calc(100dvh - 90px);overflow:auto;padding:22px;border-radius:12px;box-shadow:0 12px 40px #0005;text-align:left}
+/* RichwinDesign – compact, accessible consent controls */
+#rwd-consent-panel,#rwd-consent-settings {
+  --rwd-bg:#101b25;
+  --rwd-surface:#182733;
+  --rwd-text:#f2f6fa;
+  --rwd-muted:#d7e1e9;
+  --rwd-line:#758a9b;
+  --rwd-accent:#a8e1f4;
+  --rwd-shadow:rgba(0,0,0,.38);
+  font:400 14px/1.6 "Avenir Next","Segoe UI",system-ui,sans-serif;
+  color:var(--rwd-text);
+  background:var(--rwd-bg);
+  box-sizing:border-box;
+  z-index:2147483000;
+  border:1px solid var(--rwd-line);
+}
+body[data-theme="light"] :is(#rwd-consent-panel,#rwd-consent-settings),
+html.light :is(#rwd-consent-panel,#rwd-consent-settings) {
+  --rwd-bg:#f8fbfd;
+  --rwd-surface:#e6eef4;
+  --rwd-text:#172b38;
+  --rwd-muted:#354c5b;
+  --rwd-line:#637986;
+  --rwd-accent:#155778;
+  --rwd-shadow:rgba(24,52,70,.15);
+}
+#rwd-consent-panel {
+  position:fixed;
+  bottom:calc(68px + env(safe-area-inset-bottom,0px));
+  right:20px;
+  width:min(440px,calc(100% - 40px));
+  max-height:calc(100dvh - 92px - env(safe-area-inset-bottom,0px));
+  overflow:auto;
+  padding:22px;
+  border-radius:18px;
+  box-shadow:0 12px 40px var(--rwd-shadow);
+  text-align:left;
+  border-top:2px solid var(--rwd-accent);
+}
 #rwd-consent-panel[hidden]{display:none!important}
-#rwd-consent-panel h2{font:600 19px/1.3 Arial,sans-serif;margin:0 0 12px;color:inherit}
-#rwd-consent-panel p{margin:0 0 12px;color:inherit;font:inherit}
-#rwd-consent-panel a{color:var(--rwd-accent);text-decoration:underline;text-underline-offset:3px}
-#rwd-consent-panel .rwd-consent-actions{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:18px}
-#rwd-consent-panel button,#rwd-consent-settings{font:inherit;color:var(--rwd-text);background:var(--rwd-bg);border:1px solid var(--rwd-line);border-radius:7px;cursor:pointer;padding:10px;min-height:44px;text-transform:none;letter-spacing:normal}
-#rwd-consent-settings{position:fixed;bottom:calc(8px + env(safe-area-inset-bottom,0px));right:16px;font-size:12px;padding:8px 12px}
-#rwd-consent-panel button:hover,#rwd-consent-settings:hover{border-color:var(--rwd-accent)}
-#rwd-consent-panel :is(button,a):focus-visible,#rwd-consent-settings:focus-visible{outline:2px solid var(--rwd-accent);outline-offset:3px}
-@media(max-width:480px){#rwd-consent-panel{right:10px;width:calc(100% - 20px);padding:16px}#rwd-consent-settings{right:10px}}
+#rwd-consent-panel h2 {
+  font:700 20px/1.3 "Avenir Next","Segoe UI",system-ui,sans-serif;
+  letter-spacing:-.3px;
+  margin:0 0 12px;
+  color:var(--rwd-text);
+}
+#rwd-consent-panel p {margin:0 0 10px;color:var(--rwd-muted);font:inherit}
+#rwd-consent-panel a {color:var(--rwd-accent);font-weight:500;text-decoration:underline;text-underline-offset:3px}
+#rwd-consent-panel .rwd-consent-actions {
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:10px;
+  margin-top:17px;
+}
+#rwd-consent-panel button,#rwd-consent-settings {
+  font:inherit;
+  font-weight:600;
+  color:var(--rwd-text);
+  background:var(--rwd-surface);
+  border:1px solid var(--rwd-line);
+  border-radius:10px;
+  cursor:pointer;
+  padding:10px 12px;
+  min-height:44px;
+  text-transform:none;
+  letter-spacing:normal;
+  box-shadow:none;
+  transition:background-color .15s,border-color .15s;
+}
+#rwd-consent-panel button:hover,#rwd-consent-settings:hover {
+  border-color:var(--rwd-accent);
+  color:var(--rwd-accent);
+}
+#rwd-consent-settings {
+  position:fixed;
+  bottom:calc(12px + env(safe-area-inset-bottom,0px));
+  right:20px;
+  font-size:12px;
+  font-weight:500;
+  padding:8px 15px;
+  border-radius:999px;
+  box-shadow:0 4px 16px var(--rwd-shadow);
+}
+#rwd-consent-panel :is(button,a):focus-visible,#rwd-consent-settings:focus-visible {
+  outline:3px solid var(--rwd-accent);
+  outline-offset:3px;
+}
+@media(max-width:480px) {
+  #rwd-consent-panel{right:12px;width:calc(100% - 24px);padding:18px}
+  #rwd-consent-settings{right:12px}
+}
+@media(prefers-reduced-motion:reduce) {
+  #rwd-consent-panel button,#rwd-consent-settings{transition:none}
+}
