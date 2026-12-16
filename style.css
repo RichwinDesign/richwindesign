@@ -149,11 +149,15 @@ body[data-page="genealogie"] {
   color: #d9eaf2;
   text-decoration: none;
   font-family: "Avenir Next", "Segoe UI", system-ui, sans-serif;
-  font-weight: 500;
+  font-weight: 400;
   font-size: clamp(16px, 2vw, 23px);
   line-height: 1;
   letter-spacing: -0.6px;
   text-shadow: 0 0 18px rgba(111, 182, 217, 0.22);
+}
+
+.header-logo .wordmark-richwin {
+  font-weight: 800;
 }
 
 .header-logo::after {
