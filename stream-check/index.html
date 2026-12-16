@@ -7,6 +7,7 @@
 <meta name="claude:search" content="Browser-Tool für Streamer: Sprech-Coach mit Score (Tempo, Füllwörter, Pausen, Betonung, Pegel, Rauschen, Licht) und Stream-Generalprobe mit Mikro-, Kamera-, Ton- und Verbindungstest plus Checkliste. Es werden keine Aufnahmen gespeichert, nur Nutzungszähler. Eine Transparenz-Seite erklärt alles. Ähnlich wie ein Setup- oder Speech-Analyzer.">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="description" content="Stream-Check von Richwin Design: Teste Stimme, Licht, Mikro, Kamera und Setup, bevor du live gehst. Kostenlos, im Browser, ohne Aufnahmen zu speichern.">
+<script>if(window.parent!==window&&new URLSearchParams(location.search).get("embed")==="1"){document.documentElement.classList.add("embedded-stream");var initialTheme=new URLSearchParams(location.search).get("theme");if(initialTheme==="light"||initialTheme==="dark")document.documentElement.dataset.theme=initialTheme}</script>
 <style>
 :root{--bg:#0d0c14;--card:#17161f;--c2:#201e2d;--ink:#f3f2fa;--mute:#a4a1bb;--line:#2d2b42;--acc:#c8f542;--accfg:#14170a;--vio:#9b7bff;--ok:#5be3a8;--warn:#ffc857;--bad:#ff6b7a;--track:#2a2840;color-scheme:dark;
 box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
@@ -60,6 +61,9 @@ html{min-height:100%;background:var(--bg)}body{min-height:100vh;background-attac
 :root[data-theme="light"]{--mute:#41365b;--vio:#4720ad;--acc:#4720ad;--ok:#00563b;--warn:#694200;--bad:#9b1230;--line:#716587}
 @media(prefers-color-scheme:light){:root:not([data-theme="dark"]){--mute:#41365b;--vio:#4720ad;--acc:#4720ad;--ok:#00563b;--warn:#694200;--bad:#9b1230;--line:#716587}}
 .lead,.mute,.m .t,.chk .d{color:var(--mute)}.lead{background:transparent;border-radius:0;padding:0}.tabs button:focus-visible,button:focus-visible,a:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid var(--vio);outline-offset:3px}.probe-preview{margin:16px 0;padding:16px;background:var(--c2);border-radius:16px}.probe-preview video{display:block;width:min(100%,480px);aspect-ratio:16/9;object-fit:contain;transform:scaleX(-1)}.probe-preview progress{width:100%;accent-color:var(--acc)}
+
+/* Inline tool view: no duplicate page header, theme controls, or footer. */
+html.embedded-stream{padding:0;min-height:0;background:transparent;overflow-x:hidden}html.embedded-stream body{min-height:0;background:transparent}html.embedded-stream main{width:100%;max-width:none;padding:0;margin:0}html.embedded-stream .topline,html.embedded-stream h1,html.embedded-stream .pills,html.embedded-stream .sc-footer{display:none!important}html.embedded-stream .lead{max-width:none;font-size:1rem}html.embedded-stream .tabs{margin:16px 0}html.embedded-stream .tabs button{white-space:normal;min-width:0;padding:10px 6px}html.embedded-stream .box{padding:0;background:transparent;border:0;border-radius:0;margin-bottom:12px}html.embedded-stream .box+.box{border-top:1px solid var(--line);padding-top:16px;margin-top:18px}html.embedded-stream .device-grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr))}html.embedded-stream .grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr))}html.embedded-stream .ring{max-width:100%}
 </style>
 </head>
 <body>
@@ -163,7 +167,7 @@ function camera(){var id=$("#camDevice").value;return navigator.mediaDevices.get
 async function devices(){var st=null;try{st=await navigator.mediaDevices.getUserMedia({audio:true});var ds=await navigator.mediaDevices.enumerateDevices();[["micDevice","audioinput"],["camDevice","videoinput"]].forEach(function(pair){var el=$("#"+pair[0]),old=el.value;el.length=1;ds.filter(d=>d.kind===pair[1]).forEach(function(d,i){if(d.deviceId)el.add(new Option(d.label||("Gerät "+(i+1)),d.deviceId))});el.value=old||"";if(el.selectedIndex<0)el.selectedIndex=0});$("#deviceStatus").textContent="Geräte aktualisiert."}catch(e){$("#deviceStatus").textContent="Geräte konnten nicht erkannt werden."}finally{stop(st)}}
 $("#devices").addEventListener("click",devices);
 $("#theme").addEventListener("click",function(){var root=document.documentElement;var light=root.dataset.theme==="light"||(!root.dataset.theme&&matchMedia("(prefers-color-scheme:light)").matches);root.dataset.theme=light?"dark":"light";try{localStorage.setItem("sc_theme",root.dataset.theme)}catch(e){}});
-try{var theme=localStorage.getItem("sc_theme");if(theme==="dark"||theme==="light")document.documentElement.dataset.theme=theme}catch(e){}
+try{var theme=localStorage.getItem("sc_theme");if(!document.documentElement.classList.contains("embedded-stream")&&(theme==="dark"||theme==="light"))document.documentElement.dataset.theme=theme}catch(e){}
 function light(v){var c=document.createElement("canvas");c.width=48;c.height=27;var x=c.getContext("2d");x.drawImage(v,0,0,48,27);var d=x.getImageData(0,0,48,27).data,cs=0,cn=0,bs=0,bn=0;
   for(var py=0;py<27;py++)for(var px=0;px<48;px++){var i=(py*48+px)*4,l=.2126*d[i]+.7152*d[i+1]+.0722*d[i+2];if(px>=16&&px<32&&py>=6&&py<21){cs+=l;cn++}else{bs+=l;bn++}}
   return {c:cs/cn,b:bs/bn}}
@@ -298,6 +302,15 @@ $("#eval").addEventListener("click",function(){
   track("probe");vb.scrollIntoView({behavior:"smooth",block:"start"});
 });
 draw();showMine();
+})();
+</script>
+<script>
+(function(){if(!document.documentElement.classList.contains('embedded-stream'))return;
+var main=document.querySelector('main'),last=-1;
+function size(){var height=Math.ceil(main.getBoundingClientRect().height);if(height!==last){last=height;parent.postMessage({type:'rwd-stream-size',height:height},location.origin)}}
+window.addEventListener('message',function(e){if(e.origin!==location.origin||e.source!==parent||e.data?.type!=='rwd-stream-theme')return;var t=e.data.theme;if(t==='light'||t==='dark')document.documentElement.dataset.theme=t});
+if(window.ResizeObserver)new ResizeObserver(size).observe(main);
+window.addEventListener('load',size);window.addEventListener('resize',size);size();
 })();
 </script>
 </body>

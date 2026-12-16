@@ -1,7 +1,13 @@
-(()=>{'use strict';const root=document.documentElement,theme=document.querySelector('#theme');try{const saved=localStorage.getItem('sc_theme')||localStorage.getItem('rwd-tools-theme');root.classList.toggle('light',saved==='light'||(!saved&&matchMedia('(prefers-color-scheme: light)').matches))}catch{}theme.onclick=()=>{root.classList.toggle('light');try{localStorage.setItem('sc_theme',root.classList.contains('light')?'light':'dark')}catch{}};
+(()=>{'use strict';const root=document.documentElement,theme=document.querySelector('#theme');try{const saved=localStorage.getItem('sc_theme')||localStorage.getItem('rwd-tools-theme');root.classList.toggle('light',saved==='light'||(!saved&&matchMedia('(prefers-color-scheme: light)').matches))}catch{}theme.onclick=()=>{root.classList.toggle('light');try{localStorage.setItem('sc_theme',root.classList.contains('light')?'light':'dark')}catch{};syncStreamTheme()};
 const $=id=>document.getElementById(id);
 const buttons=[...document.querySelectorAll('[data-tool]')];
-const show=n=>{buttons.forEach(b=>{const active=b.dataset.tool===n;b.setAttribute('aria-pressed',String(active));$(b.dataset.tool).hidden=!active})};
+let streamFrame=null;
+const streamTheme=()=>root.classList.contains('light')?'light':'dark';
+function syncStreamTheme(){if(streamFrame?.contentWindow)streamFrame.contentWindow.postMessage({type:'rwd-stream-theme',theme:streamTheme()},location.origin)}
+function mountStream(){if(streamFrame)return;const frame=document.createElement('iframe');frame.title='Stream-Check: Sprech-Coach und Generalprobe';frame.className='stream-frame';frame.allow="camera 'self'; microphone 'self'";frame.src='/stream-check/?embed=1&theme='+streamTheme();frame.addEventListener('load',syncStreamTheme);streamFrame=frame;$('stream-host').append(frame)}
+function unmountStream(){if(streamFrame){streamFrame.remove();streamFrame=null}}
+window.addEventListener('message',e=>{if(e.origin!==location.origin||!streamFrame||e.source!==streamFrame.contentWindow)return;const m=e.data;if(m?.type==='rwd-stream-size'&&Number.isFinite(m.height)&&m.height>=0){streamFrame.style.height=Math.ceil(m.height+2)+'px'}});
+const show=n=>{buttons.forEach(b=>{const active=b.dataset.tool===n;b.setAttribute('aria-pressed',String(active));$(b.dataset.tool).hidden=!active});if(n==='stream')mountStream();else unmountStream()};
 buttons.forEach(b=>b.onclick=()=>show(b.dataset.tool));
 const rgb=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16));
 const lum=h=>rgb(h).map(v=>{v/=255;return v<=.04045?v/12.92:((v+.055)/1.055)**2.4}).reduce((s,v,i)=>s+v*[.2126,.7152,.0722][i],0);
