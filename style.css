@@ -148,7 +148,8 @@ body[data-page="genealogie"] {
   position: relative;
   color: #d9eaf2;
   text-decoration: none;
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: "Avenir Next", "Segoe UI", system-ui, sans-serif;
+  font-weight: 500;
   font-size: clamp(16px, 2vw, 23px);
   line-height: 1;
   letter-spacing: -0.6px;
