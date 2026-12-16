@@ -148,7 +148,7 @@ body[data-page="genealogie"] {
   position: relative;
   color: #d9eaf2;
   text-decoration: none;
-  font-family: "Avenir Next", "Segoe UI", system-ui, sans-serif;
+  font-family: system-ui, sans-serif;
   font-weight: 400;
   font-size: clamp(16px, 2vw, 23px);
   line-height: 1;
@@ -1934,6 +1934,7 @@ body:has(.portal-overview) {
 }
 
 .site-intro-name {
+  font-family: system-ui, sans-serif;
   position: absolute;
   top: 50%;
   left: 50%;
