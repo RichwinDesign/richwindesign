@@ -31,3 +31,5 @@
 .nt-actions{display:flex;flex-wrap:wrap;gap:8px}
 @media(max-width:720px){.nt-cert-layout{grid-template-columns:1fr}.nt-cert-preview{position:static}}
 @media(max-width:460px){.nt-grid,.nt-previews{grid-template-columns:1fr}}
+
+.nt-qr-preview canvas{background:repeating-conic-gradient(#d5d5d5 0 25%,#eee 0 50%) 0 0/16px 16px}
