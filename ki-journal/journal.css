@@ -2,3 +2,57 @@
 .card a:hover{text-decoration:underline}.card .copy{display:flex;flex-direction:column;align-items:flex-start}.card .copy>a:last-child{margin-top:auto;padding-top:8px}.article p,.article li{font-size:1.05rem;line-height:1.8}.article h2{margin-top:2rem}.article .cover{border-radius:12px}.comparison{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:24px 0}.comparison figure{margin:0}.comparison img{width:100%;border-radius:10px}.comparison figcaption{color:var(--muted);font-size:.9rem}.related,.practice{border:1px solid var(--line);border-radius:12px;padding:20px;margin:28px 0;background:var(--card)}.related a{display:block;padding:8px 0}.article table{border-collapse:collapse;width:100%}.article th,.article td{text-align:left;padding:10px;border-bottom:1px solid var(--line)}@media(max-width:760px){.cards,.featured{grid-template-columns:1fr}.featured img{min-height:0;height:auto}.card .copy{padding:18px}header{flex-wrap:wrap}.filters button{min-height:44px}.search{max-width:none}}
 /* Prevent intrinsic image widths from expanding the mobile viewport. */
 .article{width:100%;min-width:0;overflow-wrap:anywhere}.article img{display:block;max-width:100%;height:auto}.article .comparison{width:100%;max-width:100%;min-width:0;grid-template-columns:repeat(2,minmax(0,1fr))}.article .comparison figure{width:100%;min-width:0;margin:0}.article .comparison img{width:100%;max-width:100%;height:auto;aspect-ratio:16/9;object-fit:contain;background:var(--card)}.article table{table-layout:fixed;overflow-wrap:anywhere}.article th,.article td{min-width:0}@media(max-width:480px){.article .comparison{gap:8px}.article th,.article td{padding:7px;font-size:.9rem}}
+
+/* Stream tutorial – visual examples and interactive checklist */
+.stream-article{max-width:860px}
+.stream-article .stream-lead{font-size:clamp(1.05rem,2.4vw,1.3rem);line-height:1.55}
+.stream-article .stream-meta,.stream-article .stream-small{font-size:.88rem;color:var(--muted)}
+.stream-article section[id]{scroll-margin-top:24px}
+.stream-figure{margin:24px 0 32px}
+.stream-figure img,.stream-figure svg{width:100%;height:auto;display:block;border-radius:12px}
+.stream-figure figcaption,.stream-formats figcaption{color:var(--muted);font-size:.88rem;line-height:1.55;margin-top:8px}
+.stream-toc,.stream-panel{padding:clamp(16px,3vw,26px);border:1px solid var(--line);border-radius:16px;background:var(--card);margin:28px 0}
+.stream-toc ul{margin:8px 0 0;padding-left:22px}
+.stream-toc li{font-size:.95rem;line-height:1.7}
+.stream-panel h2,.stream-panel h3{margin:0 0 14px}
+.stream-compare-labels{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:12px 0}
+.stream-compare-labels>div,.stream-formats figcaption{display:grid;gap:4px}
+.stream-compare-labels span,.stream-formats figcaption span{color:var(--muted);font-size:.9rem}
+.stream-swatches{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.stream-swatches>div{display:grid;gap:4px;font-size:.86rem}
+.stream-swatches span{display:block;height:70px;border-radius:9px;background:var(--swatch);border:1px solid var(--line)}
+.stream-swatches small{color:var(--muted);font-variant-numeric:tabular-nums}
+.stream-type{display:flex;align-items:center;gap:18px;border-block:1px solid var(--line);padding:16px 0;margin:20px 0}
+.stream-type>span{font-size:2.8rem;line-height:1;font-weight:700}
+.stream-type p{font-size:.9rem;margin:3px 0}
+.stream-elements{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.stream-elements>div{display:grid;justify-items:center;align-content:center;gap:8px;padding:12px 5px;text-align:center;border:1px solid var(--line);border-radius:10px;font-size:.82rem}
+.stream-elements svg{width:48px;height:32px;fill:none;stroke:var(--accent);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.stream-task-list{border:1px solid var(--line);border-radius:12px;overflow:hidden;margin:22px 0}
+.stream-task-list>div{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:12px 16px}
+.stream-task-list>div+div{border-top:1px solid var(--line)}
+.stream-task-list strong{font-size:.86rem;color:var(--accent);text-align:right}
+.stream-flow{list-style:none;padding:0;counter-reset:stream-step;margin:20px 0}
+.stream-flow li{counter-increment:stream-step;position:relative;padding:0 0 22px 58px;display:grid;gap:3px}
+.stream-flow li:before{content:counter(stream-step);position:absolute;left:0;top:0;width:38px;height:38px;display:grid;place-items:center;background:var(--card);border:1px solid var(--line);border-radius:12px;color:var(--accent);font-weight:700}
+.stream-flow li:not(:last-child):after{content:"";position:absolute;left:18px;top:44px;bottom:6px;border-left:1px solid var(--line)}
+.stream-flow li>span{color:var(--muted);font-size:.95rem}
+.stream-prompt p{font-size:1rem}
+.stream-prompt button,.stream-checklist button{min-height:44px;border-radius:10px}
+#copy-status{font-size:.85rem;color:var(--muted);margin-left:10px}
+.stream-formats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:24px 0}
+.stream-formats figure{min-width:0;margin:0;padding:12px;background:var(--card);border:1px solid var(--line);border-radius:12px}
+.stream-formats svg{display:block;width:100%;border-radius:8px}
+.stream-formats strong{color:var(--fg)}
+.stream-progress-row{display:flex;justify-content:space-between;gap:12px;margin-bottom:8px;font-size:.9rem}
+.stream-checklist progress{width:100%;height:12px;accent-color:var(--accent);margin-bottom:14px}
+.stream-check{display:flex;align-items:center;gap:13px;border-top:1px solid var(--line);padding:11px 0;min-height:47px;cursor:pointer}
+.stream-check input{appearance:auto;width:20px;height:20px;flex:none;margin:0;accent-color:var(--accent)}
+.stream-check:has(input:checked) span{text-decoration:line-through;color:var(--muted)}
+.stream-checklist button{margin-top:12px}
+.stream-cta{display:flex;justify-content:space-between;align-items:center;gap:15px}
+.stream-cta h2{font-size:1.35rem;margin:0}
+.stream-cta p{margin:6px 0;font-size:.95rem}
+.stream-cta>a{display:inline-flex;align-items:center;gap:6px;padding:10px 16px;border:1px solid var(--accent);border-radius:10px;text-decoration:none;flex:none}
+.stream-sources li{font-size:.95rem}
+@media(max-width:540px){.stream-swatches{grid-template-columns:repeat(2,minmax(0,1fr))}.stream-task-list>div{display:grid;gap:4px}.stream-task-list strong{text-align:left}.stream-cta{align-items:flex-start;flex-direction:column}.stream-formats{gap:8px}.stream-formats figure{padding:9px}}
