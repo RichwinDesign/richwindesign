@@ -59,7 +59,7 @@
     const panel = document.createElement('section');
     panel.id = 'rwd-consent-panel'; panel.hidden = true;
     panel.setAttribute('role','region'); panel.setAttribute('aria-labelledby','rwd-consent-title');
-    panel.innerHTML = `<h2 id="rwd-consent-title">Datenschutz & Cookies</h2><p>Mit deiner Zustimmung verwende ich Google Analytics 4, um die Nutzung dieser Website statistisch auszuwerten. Dabei können Daten an Google in den USA übermittelt werden. Die Analyse ist freiwillig. Du kannst deine Entscheidung jederzeit ändern.</p><a class="rwd-consent-link">Datenschutzerklärung</a><div class="rwd-consent-actions"><button type="button" data-choice="no">Ablehnen</button><button type="button" data-choice="yes">Akzeptieren</button></div>`;
+    panel.innerHTML = `<h2 id="rwd-consent-title">Datenschutz & Cookies</h2><p>Mit deiner Zustimmung verwende ich Google Analytics 4, um die Nutzung dieser Website statistisch auszuwerten. Dabei können Daten an Google in den USA übermittelt werden.</p><p>Die Analyse ist freiwillig. Du kannst deine Entscheidung jederzeit ändern.</p><a class="rwd-consent-link">Datenschutzerklärung</a><div class="rwd-consent-actions"><button type="button" data-choice="no">Ablehnen</button><button type="button" data-choice="yes">Akzeptieren</button></div>`;
     panel.querySelector('a').href = new URL('kontakt/datenschutz.html',root).href;
     const settings = document.createElement('button');
     settings.type = 'button'; settings.id = 'rwd-consent-settings'; settings.textContent = 'Cookie-Einstellungen';
