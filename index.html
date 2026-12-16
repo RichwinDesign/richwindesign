@@ -62,6 +62,24 @@
     .ki-workflows .ki-home-gaze img.is-active{opacity:1;}
     .portfolio-overview .portfolio-wide-stack > .ki-workflows.ki-gaze-ready{background-image:none;}
     @media(prefers-reduced-motion:reduce){.ki-workflows .ki-home-gaze img{transition:none;}}
+
+    /* Startseite: klare Positionierung und kleine Zusatzprojekte */
+    .intro-section .intro-text > .home-role{font-weight:600}
+    .home-contact-button{display:inline-flex;align-items:center;justify-content:center;gap:12px;width:fit-content;min-height:44px;margin-top:8px;padding:8px 17px;border:1px solid #85c9e5;border-radius:8px;color:#e5f5fc;text-decoration:none;font-size:14px;font-weight:600;background:rgba(111,182,217,.07)}
+    .home-contact-button span{font-size:22px;line-height:1;color:#85c9e5}
+    .home-contact-button:hover{background:rgba(111,182,217,.16)}
+    .home-extra-projects{grid-column:1/-1;text-align:center;padding:16px 0 8px}
+    .home-extra-projects h2{font-size:16px;font-weight:700;margin:0 0 5px}
+    .home-extra-projects p{font-size:13px;line-height:1.55;margin:0 0 14px;color:#d0d4dc}
+    .home-extra-links{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+    .home-extra-links a{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:44px;padding:8px 15px;border:1px solid currentColor;border-radius:999px;font-size:0.875rem;text-decoration:none;color:inherit}
+    .home-extra-links a:hover{background:rgba(111,182,217,.12)}
+    .home-contact-button:focus-visible,.home-extra-links a:focus-visible{outline:2px solid #85c9e5;outline-offset:3px}
+    body[data-page="portfolio"][data-theme="light"] .home-contact-button{color:#172b38;border-color:#39728f;background:#e4f0f6}
+    body[data-page="portfolio"][data-theme="light"] .home-contact-button span{color:#21688c}
+    body[data-page="portfolio"][data-theme="light"] .home-contact-button:hover,body[data-page="portfolio"][data-theme="light"] .home-extra-links a:hover{background:#d6e8f1}
+    body[data-page="portfolio"][data-theme="light"] .home-extra-projects p{color:#3d5261}
+    body[data-page="portfolio"][data-theme="light"] :is(.home-contact-button,.home-extra-links a):focus-visible{outline-color:#21688c}
   </style>
 </head>
 
@@ -95,16 +113,17 @@
             Ich bin <span>Bianca Richwin</span>
           </h1>
 
-          <p>
-            Ich arbeite an der Schnittstelle von Gestaltung, Technik und Recherche.
-            Mein Schwerpunkt liegt auf visueller Kommunikation, Print- und Digitaldesign
-            sowie KI-gestützten Workflows. Neben klassischer Mediengestaltung gehören auch Fotografie, 
-            digitale Projekte, meine Portal-Arbeiten und genealogische Recherche zu meinem Portfolio.
-            </p>
-
-          <p>Mich interessieren Projekte, die Gestaltung mit Funktion, Struktur und einer
-            klaren Idee verbinden.
+          <p class="home-role">
+            Mediengestalterin Digital und Print mit Schwerpunkt auf visueller Kommunikation,
+            digitaler Gestaltung und KI-gestützten Workflows.
           </p>
+
+          <p>
+            Ich verbinde gestalterisches Fachwissen mit modernen Technologien und entwickle
+            visuelle Lösungen für Print, Web und digitale Medien.
+          </p>
+
+          <a class="home-contact-button" href="kontakt/kontakt.html">Kontakt aufnehmen <span aria-hidden="true">›</span></a>
 
         </div>
 
@@ -362,9 +381,15 @@
 
         
 
-        <div id="stream-check" style="grid-column:1/-1;display:flex;flex-wrap:wrap;gap:12px;justify-content:center;padding:8px 0"><a href="genealogie/genealogie.html" style="display:inline-flex;align-items:center;padding:8px 14px;border:1px solid currentColor;border-radius:999px;font-size:0.875rem;text-decoration:none;color:inherit">Genealogie</a><a href="ki-journal/" style="display:inline-flex;align-items:center;padding:8px 14px;border:1px solid currentColor;border-radius:999px;font-size:0.875rem;text-decoration:none;color:inherit">Journal</a>
-          <a href="stream-check/" style="display:inline-flex;align-items:center;gap:8px;padding:8px 14px;border:1px solid currentColor;border-radius:999px;font-size:0.875rem;text-decoration:none;color:inherit" aria-label="Stream-Check – kostenloses Streaming-Tool öffnen">Stream-Check <span aria-hidden="true">›</span></a>
-        </div>
+        <section class="home-extra-projects" id="stream-check" aria-labelledby="home-extra-title">
+          <h2 id="home-extra-title">Weitere Projekte</h2>
+          <p>Familienforschung, Fachartikel und kostenlose Streaming-Hilfen.</p>
+          <div class="home-extra-links">
+            <a href="genealogie/genealogie.html">Genealogie</a>
+            <a href="ki-journal/">Journal</a>
+            <a href="stream-check/" aria-label="Stream-Check – kostenloses Streaming-Tool öffnen">Stream-Check <span aria-hidden="true">›</span></a>
+          </div>
+        </section>
 
       </div>
 
