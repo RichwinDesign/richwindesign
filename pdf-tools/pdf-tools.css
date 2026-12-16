@@ -66,3 +66,20 @@
 #pdf #pdf-dialog-view canvas{max-width:100%;height:auto;display:block}
 @media(max-width:600px){#pdf .pdf-picker{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}#pdf .pdf-choice{padding:12px;min-height:110px}#pdf .pdf-choice span{font-size:.78rem}#pdf .pdf-pages{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}#pdf .pdf-page{padding:7px}#pdf .pdf-cardhead{flex-wrap:wrap;gap:4px}#pdf .pdf-handle{min-height:32px;padding:3px 6px}#pdf .pdf-thumb{padding:4px}}
 @media(max-width:360px){#pdf .pdf-pages{grid-template-columns:1fr}}
+
+#pdf .pdf-create-grid{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,1fr);gap:22px;align-items:start;margin:16px 0}
+#pdf .pdf-create-editor{min-width:0}
+#pdf .pdf-create-editor .pdf-options{max-width:none;margin:0 0 16px}
+#pdf .pdf-create-block{display:grid;gap:8px;padding:14px;background:var(--control);border:1px solid var(--line);border-radius:12px;margin:12px 0}
+#pdf .pdf-create-block input,#pdf .pdf-create-block textarea{min-width:0;width:100%;font:inherit;color:var(--text);background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:10px}
+#pdf .pdf-create-block textarea{min-height:110px;resize:vertical}
+#pdf .pdf-create-editor>button{margin:0 0 16px}
+#pdf .pdf-create-preview{min-width:0;position:sticky;top:16px;padding:14px;border:1px solid var(--line);border-radius:14px;background:var(--control)}
+#pdf .pdf-create-preview h4{margin:0 0 12px}
+#pdf #pdf-preview-pages{display:grid;gap:12px;max-height:70vh;overflow:auto;padding:3px}
+#pdf .pdf-preview-sheet{container-type:inline-size;display:block;position:relative;aspect-ratio:595.28 / 841.89;width:100%;background:#fff;color:#151515;box-shadow:0 2px 6px #0004;overflow:hidden;font-family:Helvetica,Arial,sans-serif}
+#pdf .pdf-preview-sheet span{position:absolute;white-space:pre;line-height:1;font-family:Helvetica,Arial,sans-serif}
+#pdf #pdf-preview-status{margin:8px 0 0}
+#pdf #pdf-download-link{max-width:100%;overflow-wrap:anywhere;white-space:normal;text-align:center;text-decoration:none}
+#pdf #pdf-text-output{min-height:180px}
+@media(max-width:760px){#pdf .pdf-create-grid{grid-template-columns:1fr}#pdf .pdf-create-preview{position:static}#pdf #pdf-preview-pages{max-height:75vh}}
