@@ -109,17 +109,16 @@ html.embedded-stream{padding:0;min-height:0;background:var(--card);overflow-x:hi
 <section id="open" hidden>
 <div class="box"><h2>Was wird gemessen?</h2>
 <ul><li>Lautstärke und Lautstärke-Schwankung deiner Stimme, Pausen, Hintergrundrauschen und Übersteuerung (aus dem Mikrofonsignal).</li>
-<li>Helligkeit deines Bildes: Gesicht gegen Hintergrund, dazu Auflösung und Bildrate der Kamera.</li>
+<li>Helligkeit der Bildmitte im Vergleich zur übrigen Bildfläche (keine Gesichtserkennung), dazu Auflösung und Bildrate der Kamera.</li>
 <li>Wörter pro Minute und Füllwörter (aus dem erkannten Text).</li>
 <li>Eine grobe Verbindungsschätzung, die dein Browser selbst liefert.</li></ul></div>
 <div class="box"><h2>Was verlässt dein Gerät?</h2>
-<p>Audio und Video werden nicht hochgeladen und nicht gespeichert. Eine Ausnahme gibt es: Die Spracherkennung macht dein Browser. In Chrome und Edge schickt er dafür Audio an Google bzw. Microsoft. In Firefox gibt es sie nicht, dann fehlen Tempo und Füllwörter, alles andere funktioniert.</p></div>
+<p>Audio und Video werden nicht hochgeladen und nicht gespeichert. Eine Ausnahme gibt es: Die Spracherkennung macht dein Browser. Je nach Browser und Einstellung kann Audio an den Anbieter der Spracherkennung übertragen werden. Ohne aktivierte oder verfügbare Spracherkennung fehlen Tempo und Füllwörter.</p></div>
 <div class="box"><h2>Was wird gespeichert?</h2>
 <p>Nur Zähler: wie viele Aufnahmen und Generalproben es gab und wann zuletzt. Kein Ton, kein Bild, kein Text. Nur auf deinen ausdrücklichen Wunsch wird zusätzlich dein letzter Score lokal gespeichert. Das gewählte Farbschema wird ebenfalls lokal gespeichert. Die Zähler bleiben nur in deinem Browser (localStorage) und werden an keinen Server gesendet. Du kannst sie unten jederzeit löschen.</p>
 <div class="cell"><b>Deine Zähler</b><p class="mute" id="mine">Lädt …</p><div class="row"><button class="sub" id="wipe">Meine Zähler und Score löschen</button></div></div></div>
-<div class="box" id="adminBox" hidden><h2>Nutzung (nur für den Betreiber)</h2><p class="mute">Pro Nutzer: Aufnahmen, Generalproben, letzte Nutzung.</p><table><thead><tr><th>Nutzer</th><th>Aufn.</th><th>Proben</th><th>Zuletzt</th></tr></thead><tbody id="rows"></tbody></table><div class="row" style="margin-top:10px"><button class="sub" id="reload">Aktualisieren</button></div></div>
 </section>
-<footer class="sc-footer"><nav aria-label="Rechtliches"><a href="/kontakt/impressum.html">Impressum</a><a href="datenschutz.html">Datenschutz</a><a href="/kontakt/impressum.html">Kontakt</a></nav><p class="mute">© 2026 RichwinDesign · Stream-Check</p></footer></main>
+<footer class="sc-footer"><nav aria-label="Rechtliches"><a href="/kontakt/impressum.html">Impressum</a><a href="datenschutz.html">Datenschutz</a><a href="/kontakt/kontakt.html">Kontakt</a></nav><p class="mute">© 2026 RichwinDesign · Stream-Check</p></footer></main>
 
 <script>
 (function(){
@@ -131,34 +130,11 @@ document.querySelectorAll(".tabs button").forEach(function(b){b.addEventListener
   if(b.dataset.tab==="open")showMine();
 })});
 
-/* ---- Zähler: nur Anzahl, nie Inhalte ---- */
-var db=null,usr=null,myId=null,chain=Promise.resolve();
+/* ---- Zähler: ausschließlich lokal ---- */
 function loc(){try{return JSON.parse(localStorage.getItem("sc_usage"))||{rec:0,probe:0}}catch(e){return {rec:0,probe:0}}}
-function track(k){
-  var l=loc();l[k]=(l[k]||0)+1;l.last=new Date().toISOString();try{localStorage.setItem("sc_usage",JSON.stringify(l))}catch(e){}
-  if(db&&myId)chain=chain.then(async function(){try{var r=db.doc("usage/"+myId),s=await r.get(),d=s.exists?s.data():{};
-    await r.set({rec:(d.rec||0)+(k==="rec"?1:0),probe:(d.probe||0)+(k==="probe"?1:0),last:l.last})}catch(e){}});
-}
-async function initCloud(){
-  try{
-    if(!window.claude||!claude.use)return;
-    db=await claude.use("db");usr=await claude.use("user");
-    if(db&&usr){myId=await usr.id();if(await usr.isOwner()){$("#adminBox").hidden=false;loadRows()}}
-  }catch(e){db=null}
-}
-function showMine(){var l=loc();$("#mine").textContent="Aufnahmen: "+(l.rec||0)+", Generalproben: "+(l.probe||0)+(l.last?", zuletzt "+new Date(l.last).toLocaleString("de-DE"):"")+". Gespeichert: "+(db&&myId?"unter deiner Nutzer-ID auf dem Server und auf diesem Gerät.":"nur auf diesem Gerät.")}
-$("#wipe").addEventListener("click",async function(){try{localStorage.removeItem("sc_usage");localStorage.removeItem("sc_score")}catch(e){}
-  if(db&&myId){try{await db.doc("usage/"+myId).delete()}catch(e){}}showMine()});
-async function loadRows(){
-  var tb=$("#rows");tb.textContent="";
-  try{var q=await db.collection("usage").get(),ids=q.docs.map(function(d){return d.id}),pr=ids.length?await usr.profiles(ids):{};
-    q.docs.forEach(function(d){var v=d.data(),tr=document.createElement("tr");
-      [(pr[d.id]&&pr[d.id].name)||"Unbekannt",v.rec||0,v.probe||0,v.last?new Date(v.last).toLocaleDateString("de-DE"):"–"].forEach(function(x){var td=document.createElement("td");td.textContent=x;tr.appendChild(td)});tb.appendChild(tr)});
-  }catch(e){tb.textContent="Keine Daten lesbar."}
-}
-$("#reload").addEventListener("click",loadRows);
-initCloud();
-
+function track(k){var l=loc();l[k]=(l[k]||0)+1;l.last=new Date().toISOString();try{localStorage.setItem("sc_usage",JSON.stringify(l))}catch(e){}}
+function showMine(){var l=loc();$("#mine").textContent="Aufnahmen: "+(l.rec||0)+", Generalproben: "+(l.probe||0)+(l.last?", zuletzt "+new Date(l.last).toLocaleString("de-DE"):"")+". Gespeichert: nur auf diesem Gerät."}
+$("#wipe").addEventListener("click",function(){try{localStorage.removeItem("sc_usage");localStorage.removeItem("sc_score")}catch(e){}showMine()});
 /* ---- Helfer ---- */
 function meas(an,buf){an.getFloatTimeDomainData(buf);var s=0,pk=0;for(var i=0;i<buf.length;i++){s+=buf[i]*buf[i];var a=Math.abs(buf[i]);if(a>pk)pk=a}return [20*Math.log10(Math.sqrt(s/buf.length)+1e-8),pk]}
 function pct(a,q){a=a.slice().sort(function(x,y){return x-y});return a[Math.min(a.length-1,Math.floor(q*a.length))]}
@@ -172,11 +148,11 @@ function light(v){var c=document.createElement("canvas");c.width=48;c.height=27;
   for(var py=0;py<27;py++)for(var px=0;px<48;px++){var i=(py*48+px)*4,l=.2126*d[i]+.7152*d[i+1]+.0722*d[i+2];if(px>=16&&px<32&&py>=6&&py<21){cs+=l;cn++}else{bs+=l;bn++}}
   return {c:cs/cn,b:bs/bn}}
 function lv(l){
-  if(l.c<60)return {lv:"bad",v:"zu dunkel",t:"Dein Gesicht ist kaum zu sehen. Stell eine Lampe vor dich (nicht dahinter) oder setz dich ans Fenster."};
-  if(l.b-l.c>45)return {lv:"warn",v:"Gegenlicht",t:"Der Hintergrund ist viel heller als du. Dreh dich so, dass Fenster oder Lampe vor oder neben dir sind."};
+  if(l.c<60)return {lv:"bad",v:"zu dunkel",t:"Die Bildmitte ist sehr dunkel. Stell eine Lampe vor dich (nicht dahinter) oder setz dich ans Fenster."};
+  if(l.b-l.c>45)return {lv:"warn",v:"Gegenlicht",t:"Die übrige Bildfläche ist deutlich heller als die Bildmitte. Dreh dich so, dass Fenster oder Lampe vor oder neben dir sind."};
   if(l.c<95)return {lv:"warn",v:"etwas dunkel",t:"Brauchbar, aber eine zusätzliche Lichtquelle vor dir macht dich klarer."};
-  if(l.c>210)return {lv:"warn",v:"überbelichtet",t:"Dein Gesicht ist sehr hell. Dimm die Lampe oder rück etwas ab."};
-  return {lv:"ok",v:"gut ausgeleuchtet",t:"Dein Gesicht ist gut zu sehen."};}
+  if(l.c>210)return {lv:"warn",v:"überbelichtet",t:"Die Bildmitte ist sehr hell. Dimm die Lampe oder rück etwas ab."};
+  return {lv:"ok",v:"gut ausgeleuchtet",t:"Die Bildmitte ist ausreichend hell."};}
 function stop(s){if(s)s.getTracks().forEach(function(t){t.stop()})}
 function fmt(s){return Math.floor(s/60)+":"+("0"+Math.floor(s%60)).slice(-2)}
 function micVerdict(p90,p10,clip){
@@ -190,42 +166,44 @@ function micVerdict(p90,p10,clip){
 
 /* ---- Sprech-Coach ---- */
 var S=null,SR=window.SpeechRecognition||window.webkitSpeechRecognition;
-var FILL=[["äh / ähm",/\b(äh+m?|öh+m?|ehm)\b/g],["halt",/\bhalt\b/g],["also",/\balso\b/g],["quasi",/\bquasi\b/g],["sozusagen",/\bsozusagen\b/g],["eigentlich",/\beigentlich\b/g],["irgendwie",/\birgendwie\b/g]];
+var FILL=[["äh / ähm",/(?<![\p{L}\p{N}])(äh+m?|öh+m?|ehm)(?![\p{L}\p{N}])/gu],["halt",/\bhalt\b/g],["also",/\balso\b/g],["quasi",/\bquasi\b/g],["sozusagen",/\bsozusagen\b/g],["eigentlich",/\beigentlich\b/g],["irgendwie",/\birgendwie\b/g]];
+function releaseCoach(session,abort){if(!session)return;clearInterval(session.timer);session.live=false;if(session.rec){try{abort?session.rec.abort():session.rec.stop()}catch(e){}}stop(session.st);stop(session.cam);if(session.ctx)session.ctx.close().catch(function(){});}
+function resetCoachUI(){var v=$("#cam");v.srcObject=null;v.style.display="none";$("#bar").style.width="0";$("#go").disabled=false;$("#stop").disabled=true;$("#status").classList.remove("recording")}
+function cancelCoach(){if(!S)return;var session=S;S=null;session.cancelled=true;releaseCoach(session,true);resetCoachUI();$("#status").textContent="Test beendet.";}
 $("#go").addEventListener("click",async function(){
-  $("#status").textContent="Warte auf Mikrofon-Erlaubnis …";
+  if(S)return;var session={st:null,cam:null,ctx:null,db:[],clip:0,text:"",t0:0,live:false,consent:$("#speechConsent").checked,cancelled:false};S=session;$("#go").disabled=true;$("#out").hidden=true;$("#clock").textContent="0:00";$("#progress").value=0;$("#level").textContent="– dBFS";$("#status").textContent="Warte auf Mikrofon-Erlaubnis …";
   try{
-    var st=await mic(),cam=null;
-    if($("#useCam").checked){try{cam=await camera();var v=$("#cam");v.srcObject=cam;v.style.display="block";await v.play()}catch(e){cam=null}}
-    var ctx=new (window.AudioContext||window.webkitAudioContext)(),an=ctx.createAnalyser();an.fftSize=2048;ctx.createMediaStreamSource(st).connect(an);
-    S={st:st,cam:cam,ctx:ctx,db:[],clip:0,text:"",t0:Date.now(),live:true};var buf=new Float32Array(2048);
-    if(SR&&$("#speechConsent").checked){var r=new SR();r.lang="de-DE";r.continuous=true;r.interimResults=false;
-      r.onresult=function(e){for(var i=e.resultIndex;i<e.results.length;i++)if(e.results[i].isFinal)S.text+=" "+e.results[i][0].transcript};
-      r.onend=function(){if(S&&S.live){try{r.start()}catch(e){}}};try{r.start()}catch(e){}S.rec=r}
-    S.timer=setInterval(function(){var m=meas(an,buf);S.db.push(m[0]);if(m[1]>=.98)S.clip++;
-      $("#bar").style.width=Math.max(0,Math.min(100,(m[0]+60)/60*100))+"%";var el=(Date.now()-S.t0)/1000;$("#clock").textContent=fmt(el);$("#progress").value=el;$("#level").textContent=Math.round(m[0])+" dBFS";if(el>=120)finish()},100);
-    $("#go").disabled=true;$("#stop").disabled=false;$("#out").hidden=true;$("#status").textContent="Aufnahme läuft. Sprich einfach los.";$("#status").classList.add("recording");
-  }catch(e){$("#status").textContent="Kein Zugriff aufs Mikrofon. Erlaube es in der Adressleiste und versuch es nochmal."}
+    session.st=await mic();if(S!==session){releaseCoach(session,true);return}
+    if($("#useCam").checked){try{session.cam=await camera();if(S!==session){releaseCoach(session,true);return}var v=$("#cam");v.srcObject=session.cam;v.style.display="block";await v.play()}catch(e){stop(session.cam);session.cam=null;if(S===session){$("#cam").srcObject=null;$("#cam").style.display="none"}}}
+    if(S!==session){releaseCoach(session,true);return}
+    var ctx=session.ctx=new (window.AudioContext||window.webkitAudioContext)(),an=ctx.createAnalyser();await ctx.resume();if(S!==session){releaseCoach(session,true);return}an.fftSize=2048;ctx.createMediaStreamSource(session.st).connect(an);
+    session.t0=Date.now();session.live=true;var buf=new Float32Array(2048);
+    if(SR&&session.consent){var r=new SR();r.lang="de-DE";r.continuous=true;r.interimResults=false;
+      r.onresult=function(e){if(S!==session)return;for(var i=e.resultIndex;i<e.results.length;i++)if(e.results[i].isFinal)session.text+=" "+e.results[i][0].transcript};
+      r.onend=function(){if(S===session&&session.live){try{r.start()}catch(e){}}};r.onerror=function(e){if(e.error==="not-allowed"||e.error==="service-not-allowed")r.onend=null};try{r.start()}catch(e){}session.rec=r}
+    session.timer=setInterval(function(){if(S!==session||!session.live)return;var m=meas(an,buf);session.db.push(m[0]);if(m[1]>=.98)session.clip++;var el=(Date.now()-session.t0)/1000;
+      $("#bar").style.width=Math.max(0,Math.min(100,(m[0]+60)/60*100))+"%";$("#clock").textContent=fmt(Math.min(el,120));$("#progress").value=Math.min(el,120);$("#level").textContent=Math.round(m[0])+" dBFS";if(el>=120)finish()},100);
+    $("#stop").disabled=false;$("#status").textContent="Aufnahme läuft. Sprich einfach los."+($("#useCam").checked&&!session.cam?" Kamera nicht verfügbar; Licht wird nicht bewertet.":"");$("#status").classList.add("recording");
+  }catch(e){releaseCoach(session,true);if(S!==session)return;S=null;resetCoachUI();$("#status").textContent="Mikrofonmessung konnte nicht gestartet werden. Prüfe Geräte und Browserfreigabe."}
 });
 $("#stop").addEventListener("click",finish);
 function finish(){
-  if(!S||!S.live)return;S.live=false;clearInterval(S.timer);
-  var el=(Date.now()-S.t0)/1000,lt=null;
-  if(S.cam){try{lt=light($("#cam"))}catch(e){}}
-  if(S.rec){try{S.rec.stop()}catch(e){}}
-  stop(S.st);stop(S.cam);try{S.ctx.close()}catch(e){}
-  $("#cam").style.display="none";$("#bar").style.width="0";$("#go").disabled=false;$("#stop").disabled=true;$("#status").textContent="Fertig.";$("#status").classList.remove("recording");
-  setTimeout(function(){render(el,lt)},400);
+  if(!S||!S.live)return;var session=S,el=(Date.now()-session.t0)/1000,lt=null;
+  if(session.cam){try{lt=light($("#cam"))}catch(e){}}
+  releaseCoach(session,false);resetCoachUI();$("#go").disabled=true;$("#status").textContent="Auswertung läuft …";
+  setTimeout(function(){if(S!==session)return;try{render(el,lt,session);$("#status").textContent="Fertig."}catch(e){$("#status").textContent="Auswertung konnte nicht erstellt werden."}finally{S=null;$("#go").disabled=false}},400);
 }
+document.querySelectorAll(".tabs button").forEach(function(b){b.addEventListener("click",function(){if(b.dataset.tab!=="coach")cancelCoach()})});window.addEventListener("pagehide",cancelCoach);
 function row(l,v,k,t,pts){pts.push(PTS[k]);return '<div class="m"><b>'+l+'</b><span class="v '+k+'">'+SYM[k]+" "+v+'</span><span class="t">'+t+'</span></div>'}
-function render(el,lt){
-  var out=$("#out");out.hidden=false;var db_=S.db;
+function render(el,lt,session){
+  var out=$("#out");out.hidden=false;var db_=session.db;
   if(el<15||db_.length<100){out.innerHTML="<h2>Zu kurz</h2><p>Für eine brauchbare Auswertung brauche ich mindestens 15 Sekunden.</p>";return}
   var fl=pct(db_,.1),thr=fl+9,sp=db_.map(function(d){return d>thr}),spk=sp.filter(Boolean).length;
   if(spk<50){out.innerHTML="<h2>Kaum Sprache erkannt</h2><p>Ich habe fast nichts gehört. Prüf dein Mikrofon in der Generalprobe.</p>";return}
   var f=sp.indexOf(true),l=sp.lastIndexOf(true),run=0,pauses=0,lg=0;
   for(var i=f;i<=l;i++){if(!sp[i])run++;else{if(run>=15){pauses++;lg=Math.max(lg,run)}run=0}}
   var vals=db_.filter(function(d,i){return sp[i]}),mean=vals.reduce(function(a,b){return a+b},0)/vals.length,sd=Math.sqrt(vals.reduce(function(a,b){return a+(b-mean)*(b-mean)},0)/vals.length);
-  var P=[],h="",share="",txt=S.text.toLowerCase().trim();S.text="";
+  var P=[],h="",share="",txt=session.text.toLowerCase().trim();session.text="";
   if(SR&&txt){
     var w=txt.split(/\s+/).filter(Boolean).length,wpm=Math.round(w/(el/60)),k=wpm<100||wpm>190?"warn":"ok";
     h+=row("Sprechtempo",wpm+" Wörter/Min",k,wpm<100?"Eher langsam. Etwas mehr Schwung hält Zuschauer bei der Stange.":wpm>190?"Sehr schnell. Neue Zuschauer kommen kaum mit, atme zwischen den Sätzen.":"Angenehmes Tempo, gut zu verstehen und trotzdem lebendig.",P);
@@ -233,15 +211,15 @@ function render(el,lt){
     var fpm=Math.round(tot/(el/60)*10)/10,kf=fpm<=3?"ok":fpm<=8?"warn":"bad";
     h+=row("Füllwörter",fpm+" pro Minute",kf,(parts.length?parts.join(", ")+". ":"Keine erkannt. ")+(fpm>3?"Ersetze sie durch eine kurze Pause, das wirkt sicherer. Hinweis: „äh“ wird oft nicht erkannt, der Wert ist eher zu niedrig.":"Sehr sauber."),P);
     share="Mein Stream-Check: "+wpm+" Wörter/Min und "+fpm+" Füllwörter pro Minute. Wie sieht deiner aus?";
-  }else h+='<div class="m"><b>Tempo und Füllwörter</b><span class="v warn">! nicht messbar</span><span class="t">'+(SR?($("#speechConsent").checked?"Es wurde kein Text erkannt. Sprich deutlicher oder näher am Mikro.":"Spracherkennung war deaktiviert."):"Dein Browser hat keine Spracherkennung. Probier Chrome oder Edge.")+"</span></div>";
+  }else h+='<div class="m"><b>Tempo und Füllwörter</b><span class="v warn">! nicht messbar</span><span class="t">'+(SR?(session.consent?"Es wurde kein Text erkannt. Sprich deutlicher oder näher am Mikro.":"Spracherkennung war deaktiviert."):"Dein Browser hat keine Spracherkennung. Probier Chrome oder Edge.")+"</span></div>";
   var pl=pauses/(el/60);
-  h+=row("Pausen",pauses+" lange Pause"+(pauses===1?"":"n"),pl>6?"warn":"ok",pauses?"Längste: "+(lg/10).toFixed(1).replace(".",",")+" Sekunden. "+(pl>6?"Viele Denkpausen, halte dir Stichpunkte bereit.":"Kurze Pausen wirken souverän."):"Du hast fast ohne Unterbrechung gesprochen.",P);
-  h+=row("Betonung",sd<3?"eher monoton":sd>8?"stark schwankend":"lebendig",sd<3||sd>8?"warn":"ok",sd<3?"Deine Lautstärke ändert sich kaum. Heb bei wichtigen Sätzen die Stimme.":sd>8?"Die Lautstärke springt stark. Ein Kompressor-Filter in OBS gleicht das aus.":"Gute Dynamik: Du betonst, ohne zu schreien.",P);
-  var mv=micVerdict(pct(vals,.9),fl,S.clip);
+  h+=row("Pausen (geschätzt)",pauses+" lange Pause"+(pauses===1?"":"n"),pl>6?"warn":"ok",pauses?"Längste: "+(lg/10).toFixed(1).replace(".",",")+" Sekunden. "+(pl>6?"Viele Denkpausen, halte dir Stichpunkte bereit.":"Kurze Pausen wirken souverän."):"Du hast fast ohne Unterbrechung gesprochen.",P);
+  h+=row("Lautstärke-Dynamik",sd<3?"geringe Schwankung":sd>8?"stark schwankend":"ausgewogen",sd<3||sd>8?"warn":"ok",sd<3?"Deine Lautstärke ändert sich kaum. Heb bei wichtigen Sätzen die Stimme.":sd>8?"Die Lautstärke springt stark. Ein Kompressor-Filter in OBS gleicht das aus.":"Die gemessene Lautstärke schwankt in einem moderaten Bereich. Der Test beurteilt nicht die sprachliche Betonung.",P);
+  var mv=micVerdict(pct(vals,.9),fl,session.clip);
   h+=row("Mikrofon und Rauschen",mv.v,mv.lv,mv.t,P);
   if(lt){var lq=lv(lt);h+=row("Licht",lq.v,lq.lv,lq.t,P)}
   var score=Math.round(P.reduce(function(a,b){return a+b},0)/P.length);
-  var head='<div class="row" style="gap:20px;margin-bottom:8px"><div class="ring" style="--p:'+score+'"><b>'+score+'</b></div><div><h2>Dein Stream-Score</h2><p class="mute" style="max-width:36ch">Mittelwert aller Tests. 80 und mehr heißt: Du kannst live gehen.</p></div></div>';
+  var head='<div class="row" style="gap:20px;margin-bottom:8px"><div class="ring" style="--p:'+score+'"><b>'+score+'</b></div><div><h2>Dein Stream-Score</h2><p class="mute" style="max-width:36ch">Mittelwert aller Tests. Orientierungswert aus den gemessenen Kriterien, keine Garantie für einen erfolgreichen Stream.</p></div></div>';
   out.innerHTML=head+h+(share?'<p class="mute" style="margin-top:14px">Zum Teilen:</p><textarea id="share" rows="2" readonly>'+share+'</textarea><div class="row" style="margin-top:8px"><button class="sub" id="cp">Text kopieren</button></div>':"");
   var cp=$("#cp");if(cp)cp.addEventListener("click",function(){var t=$("#share");t.select();try{navigator.clipboard.writeText(t.value)}catch(e){document.execCommand("copy")}cp.textContent="Kopiert"});
   var actions=document.createElement("div");actions.className="row result-actions";actions.innerHTML='<button class="sub" id="again">Erneut testen</button><button class="sub" id="saveScore">Score lokal speichern</button><button class="sub" id="exportScore">Score als PNG</button><p class="mute" id="compare" role="status"></p>';out.appendChild(actions);
@@ -256,7 +234,7 @@ track("rec");out.scrollIntoView({behavior:"smooth",block:"start"});
 var ITEMS=[
 {id:"mic",t:"Mikrofon, Rauschen, Übersteuerung",b:"Testen",d:"Sprich 4 Sekunden normal."},
 {id:"cam",t:"Kamera: Licht und Bildqualität",b:"Testen",d:"Prüft Helligkeit, Gegenlicht, Auflösung und Bildrate."},
-{id:"net",t:"Internet-Verbindung",b:"Prüfen",d:"Der Browser schätzt Download und Antwortzeit. Den Upload kann er nicht messen: Für 1080p brauchst du etwa 8 Mbit/s Upload."},
+{id:"net",t:"Internet-Verbindung",b:"Prüfen",d:"Der Browser schätzt Download und Antwortzeit. Den Upload kann er nicht messen. Der Bedarf hängt von Plattform, Auflösung und Bitrate ab."},
 {id:"snd",t:"Ton: hörst du dich und den Stream?",b:"Ton abspielen",d:"Spielt einen kurzen Ton ab. Trag dafür Kopfhörer oder lass die Boxen an."},
 {id:"pwr",t:"Strom angeschlossen",man:1,d:"Laptop am Netzteil, Handy am Ladekabel. Streams ziehen Akku."},
 {id:"src",t:"Browser-Quellen in OBS laden",man:1,d:"Alerts und Chat anzeigen lassen und einmal aktualisieren."},
@@ -273,27 +251,31 @@ function draw(){var h="";ITEMS.forEach(function(it){var s=ST[it.id];
   $("#list").querySelectorAll("[data-m]").forEach(function(c){c.addEventListener("change",function(){var it=ITEMS.filter(function(i){return i.id===c.dataset.m})[0];ST[it.id]={lv:c.checked?"ok":"open",d:it.d};draw()})});
   $("#list").querySelectorAll("[data-t]").forEach(function(b){b.addEventListener("click",function(){test(b.dataset.t)})});
   $("#list").querySelectorAll("[data-a]").forEach(function(b){b.addEventListener("click",function(){ST.snd=b.dataset.a==="1"?{lv:"ok",d:"Ton kommt an."}:{lv:"bad",d:"Kein Ton. Prüf Ausgabegerät und Lautstärke in Windows/macOS und im Browser."};draw()})});}
-var probeStream=null,probeTimer=null,probeGeneration=0;function closeProbe(){probeGeneration++;clearInterval(probeTimer);stop(probeStream);probeStream=null;$("#probeCam").srcObject=null;$("#probePreview").hidden=true}$("#closePreview").onclick=closeProbe;document.querySelectorAll(".tabs button").forEach(function(b){b.addEventListener("click",function(){if(b.dataset.tab!=="probe")closeProbe()})});window.addEventListener("pagehide",closeProbe);
+var probeStream=null,probeTimer=null,probeGeneration=0,probeMic=null,probeCtx=null,probeCancel=null,probeActive=null,allGeneration=0;
+function closeProbe(){probeGeneration++;if(probeActive)ST[probeActive]={lv:"open",d:"Test beendet. Starte ihn bei Bedarf erneut."};probeActive=null;clearInterval(probeTimer);probeTimer=null;if(probeCancel){probeCancel();probeCancel=null}stop(probeStream);stop(probeMic);probeStream=probeMic=null;if(probeCtx){probeCtx.close().catch(function(){});probeCtx=null}$("#probeCam").srcObject=null;$("#probeCam").hidden=true;$("#probeMeter").hidden=true;$("#probePreview").hidden=true}
+$("#closePreview").onclick=function(){allGeneration++;closeProbe();draw()};document.querySelectorAll(".tabs button").forEach(function(b){b.addEventListener("click",function(){if(b.dataset.tab!=="probe"){allGeneration++;closeProbe()}else draw()})});window.addEventListener("pagehide",closeProbe);
 async function test(id){
+  var gen=null;
   try{
-    if(id==="mic"){ST.mic={lv:"open",d:"Sprich jetzt 4 Sekunden normal in dein Mikro …"};draw();
-      $("#probePreview").hidden=false;$("#probeMeter").hidden=false;$("#probeLive").textContent="Mikrofonmessung läuft …";var st=await mic(),ctx=new (window.AudioContext||window.webkitAudioContext)(),an=ctx.createAnalyser();an.fftSize=2048;ctx.createMediaStreamSource(st).connect(an);
-      var b=new Float32Array(2048),v=[],c=0;await new Promise(function(r){var n=0,iv=setInterval(function(){var m=meas(an,b);v.push(m[0]);$("#probeMeter").value=Math.max(0,Math.min(60,m[0]+60));$("#probeLive").textContent="Mikrofon: "+Math.round(m[0])+" dBFS";if(m[1]>=.98)c++;if(++n>=40){clearInterval(iv);r()}},100)});
-      stop(st);ctx.close();var q=micVerdict(pct(v,.9),pct(v,.1),c);ST.mic={lv:q.lv,d:q.v.charAt(0).toUpperCase()+q.v.slice(1)+". "+q.t}}
-    else if(id==="cam"){ST.cam={lv:"open",d:"Kamera startet …"};draw();
-      closeProbe();var gen=probeGeneration;var cs=await camera();if(gen!==probeGeneration){stop(cs);return}probeStream=cs;var vd=$("#probeCam");$("#probePreview").hidden=false;vd.hidden=false;vd.muted=true;vd.playsInline=true;vd.srcObject=cs;await vd.play();await new Promise(function(r){setTimeout(r,900)});if(gen!==probeGeneration)return;
-      var q2=lv(light(vd)),se=cs.getVideoTracks()[0].getSettings(),res=(se.width||0)+"×"+(se.height||0)+(se.frameRate?" bei "+Math.round(se.frameRate)+" FPS":"");probeTimer=setInterval(function(){try{var q=lv(light(vd));$("#probeLive").textContent="Licht: "+q.v+" · "+res+" · "+q.t}catch(e){}},500);
+    if(id==="mic"){closeProbe();gen=probeGeneration;probeActive="mic";ST.mic={lv:"open",d:"Sprich jetzt 4 Sekunden normal in dein Mikro …"};draw();
+      $("#probePreview").hidden=false;$("#probeMeter").hidden=false;$("#probeMeter").value=0;$("#probeLive").textContent="Warte auf Mikrofon-Erlaubnis …";var st=await mic();if(gen!==probeGeneration){stop(st);return false}probeMic=st;
+      var ctx=probeCtx=new (window.AudioContext||window.webkitAudioContext)(),an=ctx.createAnalyser();await ctx.resume();if(gen!==probeGeneration)return false;an.fftSize=2048;ctx.createMediaStreamSource(st).connect(an);
+      var b=new Float32Array(2048),v=[],c=0;await new Promise(function(r){var n=0,iv=setInterval(function(){var m=meas(an,b);v.push(m[0]);$("#probeMeter").value=Math.max(0,Math.min(60,m[0]+60));$("#probeLive").textContent="Mikrofon: "+Math.round(m[0])+" dBFS";if(m[1]>=.98)c++;if(++n>=40){clearInterval(iv);probeCancel=null;r()}},100);probeCancel=function(){clearInterval(iv);r()}});
+      if(gen!==probeGeneration)return false;stop(st);probeMic=null;ctx.close().catch(function(){});probeCtx=null;var q=micVerdict(pct(v,.9),pct(v,.1),c);ST.mic={lv:q.lv,d:q.v.charAt(0).toUpperCase()+q.v.slice(1)+". "+q.t};probeActive=null;$("#probeLive").textContent="Mikrofonmessung beendet · "+q.v;}
+    else if(id==="cam"){closeProbe();gen=probeGeneration;probeActive="cam";ST.cam={lv:"open",d:"Kamera startet …"};draw();
+      var cs=await camera();if(gen!==probeGeneration){stop(cs);return false}probeStream=cs;var vd=$("#probeCam");$("#probePreview").hidden=false;vd.hidden=false;vd.muted=true;vd.playsInline=true;vd.srcObject=cs;await vd.play();await new Promise(function(r){setTimeout(r,900)});if(gen!==probeGeneration)return false;
+      var q2=lv(light(vd)),se=cs.getVideoTracks()[0].getSettings(),res=(se.width||0)+"×"+(se.height||0)+(se.frameRate?" bei "+Math.round(se.frameRate)+" FPS":"");$("#probeLive").textContent="Licht: "+q2.v+" · "+res+" · "+q2.t;probeTimer=setInterval(function(){try{var q=lv(light(vd));$("#probeLive").textContent="Licht: "+q.v+" · "+res+" · "+q.t}catch(e){}},500);
       var low=(se.height&&se.height<720)||(se.frameRate&&se.frameRate<24),k=q2.lv==="ok"&&low?"warn":q2.lv;
-      ST.cam={lv:k,d:q2.v.charAt(0).toUpperCase()+q2.v.slice(1)+". "+q2.t+" Bild: "+res+"."+(low?" Das ist wenig, ab 720p und 30 FPS sieht es sauber aus.":"")}}
+      ST.cam={lv:k,d:q2.v.charAt(0).toUpperCase()+q2.v.slice(1)+". "+q2.t+" Bild: "+res+"."+(low?" Das ist wenig; 720p bei 30 FPS ist ein üblicher Ausgangspunkt.":"")};probeActive=null}
     else if(id==="net"){var c2=navigator.connection;
-      if(!c2||!c2.downlink)ST.net={lv:"warn",d:"Dein Browser liefert keine Schätzung. Mach einen Speedtest und prüf, dass mindestens 8 Mbit/s Upload ankommen."};
-      else{var bad=c2.downlink<5||(c2.rtt&&c2.rtt>250);ST.net={lv:bad?"warn":"ok",d:"Download etwa "+c2.downlink+" Mbit/s, Antwortzeit "+(c2.rtt||"?")+" ms (Schätzung des Browsers). "+(bad?"Das ist knapp, nutz am besten ein LAN-Kabel. ":"")+"Upload bitte mit einem Speedtest gegenprüfen (mind. 8 Mbit/s)."}}}
+      if(!c2||!c2.downlink)ST.net={lv:"warn",d:"Dein Browser liefert keine Schätzung. Mach einen Speedtest. Plane Reserve gegenüber der eingestellten Video- und Audiobitrate ein."};
+      else{var bad=c2.downlink<5||(c2.rtt&&c2.rtt>250);ST.net={lv:bad?"warn":"ok",d:"Download etwa "+c2.downlink+" Mbit/s, Antwortzeit "+(c2.rtt||"?")+" ms (Schätzung des Browsers). "+(bad?"Das ist knapp, nutz am besten ein LAN-Kabel. ":"")+"Upload bitte mit einem Speedtest gegenprüfen; plane Reserve zur eingestellten Bitrate ein."}}}
     else if(id==="snd"){var ac=new (window.AudioContext||window.webkitAudioContext)(),o=ac.createOscillator(),g=ac.createGain();o.frequency.value=440;g.gain.value=.15;o.connect(g);g.connect(ac.destination);o.start();setTimeout(function(){o.stop();ac.close()},900);
       ST.snd={lv:"open",d:"Hast du einen Ton gehört?",ask:1}}
-  }catch(e){if(id==="cam")closeProbe();ST[id]={lv:"bad",d:"Kein Zugriff. Erlaube Mikrofon und Kamera in der Adressleiste und versuch es nochmal."}}
-  draw();
+  }catch(e){if(gen!==null&&gen!==probeGeneration)return false;if(id==="cam"||id==="mic")closeProbe();ST[id]={lv:"bad",d:"Test nicht möglich. Prüfe die Geräte und Browserfreigaben."}}
+  draw();return true;
 }
-$("#all").addEventListener("click",async function(){this.disabled=true;await test("mic");await test("cam");await test("net");this.disabled=false});
+$("#all").addEventListener("click",async function(){this.disabled=true;var run=++allGeneration;try{if(await test("mic")===false||run!==allGeneration||$("#probe").hidden)return;if(await test("cam")===false||run!==allGeneration||$("#probe").hidden)return;await test("net")}finally{this.disabled=false}});
 $("#eval").addEventListener("click",function(){
   var fix=[],ok=0,vb=$("#verdictBox");
   ITEMS.forEach(function(it){var s=ST[it.id];if(s.lv==="ok")ok++;else fix.push("<li><b>"+it.t+"</b>: "+(s.lv==="open"?"noch nicht erledigt":s.d)+"</li>")});
