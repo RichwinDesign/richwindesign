@@ -45,3 +45,45 @@
 .mt-check-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 10px;margin:10px 0 16px}
 @media(max-width:720px){.design-tools-page .tool-categories{grid-template-columns:repeat(2,minmax(0,1fr))}.design-tools-page .tool-group{grid-template-columns:repeat(2,minmax(0,1fr))}.design-tools-page .tool-group button:last-child:nth-child(odd){grid-column:1/-1}.design-tools-page #overlay-maker .nt-cert-preview{position:sticky;top:6px;z-index:2;grid-row:1;padding:10px}.design-tools-page #overlay-maker .mt-overlay-frame{max-width:min(100%,360px);margin:auto}.design-tools-page #overlay-maker .mt-overlay-frame canvas{max-height:24vh;object-fit:contain}.design-tools-page #overlay-maker .nt-cert-preview p{font-size:.75rem;margin-top:5px}}
 @media(max-width:370px){.mt-color-palette{grid-template-columns:repeat(2,minmax(0,1fr))}.mt-check-list{grid-template-columns:1fr}}
+
+/* Wider tool workspace; preview has priority over editor controls. */
+.design-tools-page main{max-width:1640px;padding:20px clamp(16px,2.4vw,36px) 48px}
+.design-tools-page .intro .lead{max-width:100ch;margin-bottom:8px}
+.design-tools-page h1{font-size:clamp(2.4rem,5vw,3.8rem)}
+.design-tools-page .tool-navigation.categorized-tools{margin:16px 0 12px}
+#overlay-maker .overlay-workspace{grid-template-columns:minmax(290px, .75fr) minmax(0,1.65fr);gap:22px;margin-top:8px}
+#overlay-maker .overlay-preview{position:static;padding:14px}
+.overlay-preview-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px}
+.overlay-preview-head h3{margin:0}
+#mt-overlay-stage{position:relative;max-width:none;aspect-ratio:16/9}
+#mt-overlay-canvas{width:100%;height:auto;max-height:none;touch-action:none;cursor:grab}
+#mt-overlay-canvas:active{cursor:grabbing}
+#mt-overlay-selection{position:absolute;border:2px solid #fff;outline:1px dashed #14141a;box-shadow:0 0 0 1px #14141a;pointer-events:none}
+.overlay-position-bar{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,.7fr) minmax(0,.7fr) auto;gap:8px;align-items:end;margin-top:12px}
+.overlay-position-bar label{font-size:.85rem;font-weight:600;min-width:0}
+.overlay-position-bar input,.overlay-position-bar select{display:block;width:100%;min-width:0;padding:6px;margin-top:4px}
+.overlay-position-bar button{font-size:.8rem;padding:6px;white-space:normal}
+.overlay-theme-heading{margin-top:20px}
+.overlay-themes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:12px}
+.overlay-themes button{display:grid;gap:6px;min-width:0;padding:7px;background:var(--panel);text-align:left;font-size:.86rem}
+.overlay-themes button[aria-pressed=true]{border:2px solid var(--accent)}
+.overlay-themes canvas{width:100%;height:auto;aspect-ratio:16/9;background:repeating-conic-gradient(#888 0 25%,#bbb 0 50%) 0 0/10px 10px}
+.overlay-export{margin-top:14px}
+#mt-overlay-bg-quality.is-warning{color:var(--bad);font-weight:600}
+#overlay-maker .overlay-preview.is-expanded{position:fixed;inset:12px;z-index:1000;overflow:auto;max-width:none;box-shadow:0 0 0 100vmax #000a}
+#overlay-maker .overlay-preview.is-expanded #mt-overlay-stage{max-width:min(100%,calc((100dvh - 160px)*16/9));margin:auto}
+@media(max-width:980px){#overlay-maker .overlay-workspace{grid-template-columns:minmax(240px,.8fr) minmax(0,1.2fr)}.overlay-position-bar{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:760px){#overlay-maker .overlay-workspace{grid-template-columns:minmax(0,1fr)}#overlay-maker .overlay-preview{grid-row:1;position:static;padding:10px}#overlay-maker .mt-overlay-frame{max-width:none}#overlay-maker .mt-overlay-frame canvas{max-height:none}.overlay-themes{grid-template-columns:repeat(2,minmax(0,1fr))}.design-tools-page main{padding-inline:12px}}
+
+@media(min-width:761px){#overlay-maker .overlay-preview:not(.is-expanded){position:sticky;top:10px;max-height:calc(100dvh - 20px);overflow:auto}}
+@media(max-width:760px){.design-tools-page #overlay-maker .overlay-preview:not(.is-expanded){position:static;max-height:none;z-index:auto}.design-tools-page #overlay-maker .mt-overlay-frame{max-width:none}.design-tools-page #overlay-maker .mt-overlay-frame canvas{max-height:none}}
+#overlay-maker .overlay-preview.is-expanded{max-height:none}
+
+/* Certificate editor: readable A4 thumbnails and optional enlarged preview. */
+#certificate .nt-cert-layout{grid-template-columns:minmax(0,.82fr) minmax(0,1.45fr)}
+#certificate .nt-cert-preview .overlay-themes canvas{aspect-ratio:420/297;background:#fff;border:1px solid var(--line)}
+#certificate .nt-cert-preview.is-expanded{position:fixed;inset:12px;z-index:1000;overflow:auto;max-width:none;box-shadow:0 0 0 100vmax #000a}
+#certificate .nt-cert-preview.is-expanded #nt-cert-canvas{max-width:min(100%,calc((100dvh - 100px)*1.414));margin:auto}
+#certificate .nt-cert-preview.is-expanded .overlay-theme-heading,#certificate .nt-cert-preview.is-expanded .overlay-themes{display:none}
+@media(min-width:761px){#certificate .nt-cert-preview:not(.is-expanded){max-height:calc(100dvh - 32px);overflow:auto}}
+@media(max-width:760px){#certificate .nt-cert-layout{grid-template-columns:1fr}#certificate .nt-cert-preview:not(.is-expanded){grid-row:1;position:static}}
