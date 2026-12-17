@@ -78,3 +78,12 @@
 @media(min-width:761px){#overlay-maker .overlay-preview:not(.is-expanded){position:sticky;top:10px;max-height:calc(100dvh - 20px);overflow:auto}}
 @media(max-width:760px){.design-tools-page #overlay-maker .overlay-preview:not(.is-expanded){position:static;max-height:none;z-index:auto}.design-tools-page #overlay-maker .mt-overlay-frame{max-width:none}.design-tools-page #overlay-maker .mt-overlay-frame canvas{max-height:none}}
 #overlay-maker .overlay-preview.is-expanded{max-height:none}
+
+/* Certificate editor: readable A4 thumbnails and optional enlarged preview. */
+#certificate .nt-cert-layout{grid-template-columns:minmax(0,.82fr) minmax(0,1.45fr)}
+#certificate .nt-cert-preview .overlay-themes canvas{aspect-ratio:420/297;background:#fff;border:1px solid var(--line)}
+#certificate .nt-cert-preview.is-expanded{position:fixed;inset:12px;z-index:1000;overflow:auto;max-width:none;box-shadow:0 0 0 100vmax #000a}
+#certificate .nt-cert-preview.is-expanded #nt-cert-canvas{max-width:min(100%,calc((100dvh - 100px)*1.414));margin:auto}
+#certificate .nt-cert-preview.is-expanded .overlay-theme-heading,#certificate .nt-cert-preview.is-expanded .overlay-themes{display:none}
+@media(min-width:761px){#certificate .nt-cert-preview:not(.is-expanded){max-height:calc(100dvh - 32px);overflow:auto}}
+@media(max-width:760px){#certificate .nt-cert-layout{grid-template-columns:1fr}#certificate .nt-cert-preview:not(.is-expanded){grid-row:1;position:static}}
