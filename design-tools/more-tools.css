@@ -87,3 +87,70 @@
 #certificate .nt-cert-preview.is-expanded .overlay-theme-heading,#certificate .nt-cert-preview.is-expanded .overlay-themes{display:none}
 @media(min-width:761px){#certificate .nt-cert-preview:not(.is-expanded){max-height:calc(100dvh - 32px);overflow:auto}}
 @media(max-width:760px){#certificate .nt-cert-layout{grid-template-columns:1fr}#certificate .nt-cert-preview:not(.is-expanded){grid-row:1;position:static}}
+
+/* Stream-overlay editor: a compact, responsive three-pane workspace. */
+#overlay-maker .ov-editor{border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--panel);margin-top:14px}
+#overlay-maker .ov-toolbar{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:12px;padding:12px;border-bottom:1px solid var(--line);background:var(--control)}
+#overlay-maker .ov-toolbar-group{display:flex;flex-wrap:wrap;align-items:center;gap:6px;min-width:0}
+#overlay-maker .ov-toolbar label,#overlay-maker .ov-export label{font-size:.84rem;font-weight:600}
+#overlay-maker .ov-editor button,#overlay-maker .ov-editor select,#overlay-maker .ov-editor input:not([type=checkbox]){min-height:36px;font-size:.86rem;padding:6px 9px;border-radius:7px}
+#overlay-maker .ov-editor button:disabled{opacity:.42;cursor:default}
+#overlay-maker .ov-editor button[aria-pressed=true]{border:2px solid var(--accent)}
+#overlay-maker .ov-workspace{display:grid;grid-template-columns: minmax(166px, .7fr) minmax(0, 3fr) minmax(225px, .96fr);min-width:0;align-items:stretch}
+#overlay-maker .ov-panel{padding:12px;min-width:0;background:var(--control)}
+#overlay-maker .ov-layers{border-right:1px solid var(--line)}
+#overlay-maker .ov-inspector{border-left:1px solid var(--line)}
+#overlay-maker .ov-panel h3{margin:0 0 10px;font-size:.98rem}
+#overlay-maker .ov-layer-list{display:grid;gap:5px;max-height:380px;overflow:auto}
+#overlay-maker .ov-layer{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px;align-items:center;border:1px solid var(--line);border-radius:7px;padding:4px;background:var(--panel)}
+#overlay-maker .ov-layer.is-selected{border-color:var(--accent);box-shadow:inset 3px 0 var(--accent)}
+#overlay-maker .ov-layer-name{min-width:0;text-align:left;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;display:block;background:transparent;border:0}
+#overlay-maker .ov-layer button.ov-layer-name{border:none}
+#overlay-maker .ov-layer small{display:block;color:var(--muted);font-size:.72rem;font-weight:400}
+#overlay-maker .ov-layer-controls{display:flex;gap:3px}
+#overlay-maker .ov-layer-controls button{font-size:.72rem;padding:4px;min-height:30px}
+#overlay-maker .ov-layer-actions,#overlay-maker .ov-add{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px;margin:10px 0 18px}
+#overlay-maker .ov-layer-actions button,#overlay-maker .ov-add button{font-size:.76rem;overflow-wrap:anywhere;line-height:1.3}
+#overlay-maker .ov-center{min-width:0;padding:12px;align-self:start}
+#overlay-maker .ov-preview-bar{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px}
+#overlay-maker .ov-preview-bar h3{font-size:1rem;margin:0}
+#overlay-maker .ov-preview-bar h3 span{font-size:.75rem;color:var(--muted);font-weight:400}
+#overlay-maker .ov-canvas-scroll{overflow:auto;max-height:65vh;background:#25262c;display:flex;justify-content:safe center;align-items:flex-start;border-radius:8px;border:1px solid var(--line)}
+#overlay-maker .ov-stage{position:relative;flex:none;width:100%;aspect-ratio:16/9;overflow:hidden;isolation:isolate}
+#overlay-maker .ov-stage.checker{background:repeating-conic-gradient(#aaa 0 25%,#ddd 0 50%) 0 0/18px 18px}
+#overlay-maker .ov-stage.dark{background:#24252c}
+#overlay-maker .ov-stage.light{background:#f9f9f9}
+#overlay-maker .ov-stage canvas{display:block;width:100%;height:auto;touch-action:none;cursor:grab}
+#overlay-maker .ov-stage canvas:active{cursor:grabbing}
+#overlay-maker #mt-overlay-selection{position:absolute;border:2px solid #fff;outline:1px dashed #101219;pointer-events:none;transform-origin:center}
+#overlay-maker .ov-grid{position:absolute;inset:0;pointer-events:none;background-image:linear-gradient(to right,#ffffff66 1px,transparent 1px),linear-gradient(to bottom,#ffffff66 1px,transparent 1px);background-size:2.5% 4.444444%}
+#overlay-maker .ov-view-controls{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:10px 0 5px}
+#overlay-maker .ov-view-controls label{display:flex;align-items:center;gap:6px;font-size:.8rem}
+#overlay-maker .ov-view-controls input[type=range]{width:75px;min-height:28px;padding:0;accent-color:var(--accent)}
+#overlay-maker .ov-view-controls input[type=checkbox],#overlay-maker .ov-inspector input[type=checkbox]{width:17px;height:17px;min-height:17px;accent-color:var(--accent);margin:0}
+#overlay-maker .ov-hint{font-size:.77rem;margin-bottom:12px}
+#overlay-maker .ov-templates{border-top:1px solid var(--line);padding-top:12px}
+#overlay-maker .ov-theme-list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+#overlay-maker .ov-theme-list button{text-align:left;padding:5px;min-width:0;display:grid;gap:4px}
+#overlay-maker .ov-theme-list canvas{width:100%;height:auto;display:block;border-radius:4px;background:repeating-conic-gradient(#aaa 0 25%,#ddd 0 50%) 0 0/10px 10px}
+#overlay-maker .ov-inspector #mt-overlay-inspector{display:grid;gap:10px}
+#overlay-maker .ov-inspector label{display:grid;gap:4px;font-size:.82rem;font-weight:600;min-width:0}
+#overlay-maker .ov-inspector input:not([type=checkbox]),#overlay-maker .ov-inspector select,#overlay-maker .ov-inspector textarea{width:100%;min-width:0}
+#overlay-maker .ov-inspector textarea{font:inherit;font-size:.86rem;padding:7px;background:var(--panel);color:var(--text);border:1px solid var(--line);border-radius:7px;resize:vertical}
+#overlay-maker .ov-inspector .ov-field-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+#overlay-maker .ov-inspector .ov-check{display:flex;align-items:center;gap:7px}
+#overlay-maker .ov-inspector .ov-subhead{font-size:.8rem;color:var(--muted);font-weight:700;border-top:1px solid var(--line);padding-top:9px;margin:0}
+#overlay-maker .ov-footer{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;padding:12px;border-top:1px solid var(--line);background:var(--control)}
+#overlay-maker .ov-footer p{margin:0;font-size:.85rem;flex:1;min-width:180px}
+#overlay-maker .ov-export{display:flex;align-items:center;flex-wrap:wrap;gap:7px}
+#overlay-maker .ov-editor.is-expanded{position:fixed;inset:10px;overflow:auto;z-index:1000;box-shadow:0 0 0 100vmax #000a}
+#overlay-maker .ov-editor.is-expanded .ov-canvas-scroll{max-height:75vh}
+#overlay-maker .ov-warning{color:var(--bad);font-size:.85rem;line-height:1.35}
+@media(max-width:1100px){#overlay-maker .ov-workspace{grid-template-columns:155px minmax(0,1fr) 205px}#overlay-maker .ov-layer-actions,#overlay-maker .ov-add{grid-template-columns:1fr}}
+@media(max-width:850px){#overlay-maker .ov-workspace{grid-template-columns: minmax(0,1fr) minmax(0,1fr)}#overlay-maker .ov-center{grid-column:1/-1;grid-row:1}#overlay-maker .ov-panel{border-top:1px solid var(--line)}#overlay-maker .ov-layers{border-right:0}#overlay-maker .ov-layer-actions,#overlay-maker .ov-add{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:480px){#overlay-maker .ov-workspace{grid-template-columns:minmax(0,1fr)}#overlay-maker .ov-inspector{border-left:0}#overlay-maker .ov-theme-list{grid-template-columns:repeat(2,minmax(0,1fr))}#overlay-maker .ov-layer-list{max-height:230px}#overlay-maker .ov-toolbar-group{width:100%}}
+
+#overlay-maker .ov-layer{grid-template-columns:minmax(0,1fr);padding:5px}
+#overlay-maker .ov-layer-controls{display:flex;flex-wrap:wrap;gap:4px;padding:0 3px 3px}
+#overlay-maker .ov-layer-controls button{flex:1;min-width:0;font-size:.72rem;white-space:normal;overflow-wrap:anywhere}
+#overlay-maker .ov-layer-name{width:100%;padding:5px 6px}
