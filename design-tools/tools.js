@@ -20,7 +20,8 @@ const openTool=n=>{if(!toolSlugs[n])return;show(n);const url=location.pathname+l
 const syncFromUrl=()=>{const n=toolFromHash(),b=n&&buttons.find(x=>x.dataset.tool===n);if(b){b.click()}else{show(defaultTool);setToolTitle(defaultTool)}};
 window.addEventListener('popstate',syncFromUrl);window.addEventListener('hashchange',syncFromUrl);
 buttons.forEach(b=>b.onclick=()=>openTool(b.dataset.tool));categories.forEach(b=>b.onclick=()=>{const group=groups.find(g=>g.dataset.group===b.dataset.category);if(!group.hidden)return;group.querySelector("[data-tool]").click()});
-syncFromUrl();
+/* Werkzeug aus der URL erst öffnen, wenn alle Werkzeug-Skripte (defer/module) geladen sind, z. B. der QR-Code-Generator */
+if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",syncFromUrl,{once:true});else syncFromUrl();
 const rgb=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16));
 const lum=h=>rgb(h).map(v=>{v/=255;return v<=.04045?v/12.92:((v+.055)/1.055)**2.4}).reduce((s,v,i)=>s+v*[.2126,.7152,.0722][i],0);
 const valid=h=>/^#[\da-f]{6}$/i.test(h);
