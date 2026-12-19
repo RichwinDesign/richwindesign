@@ -79,10 +79,10 @@
   height: auto;
   object-fit: cover;
   border-radius: 50%;
-  border: 1px solid rgba(111, 182, 217, .55);
+  border: 1px solid rgba(111, 188, 195, .55);
   box-shadow:
     0 16px 40px rgba(0, 0, 0, .52),
-    0 0 28px rgba(111, 182, 217, .12);
+    0 0 28px rgba(111, 188, 195, .12);
 }
 
 .about-portrait-caption {
@@ -196,8 +196,8 @@
   );
 
   box-shadow:
-    0 0 8px rgba(111, 182, 217, .4),
-    0 0 18px rgba(111, 182, 217, .2);
+    0 0 8px rgba(111, 188, 195, .4),
+    0 0 18px rgba(111, 188, 195, .2);
 
   transform: scaleY(var(--journey-progress));
   transform-origin: top center;
@@ -318,7 +318,7 @@
   transform: translate(-50%, -50%) rotate(45deg);
 
   box-shadow:
-    0 0 10px rgba(111, 182, 217, .25);
+    0 0 10px rgba(111, 188, 195, .25);
 }
 
 .journey-entry.journey-active::before {
@@ -366,7 +366,7 @@
   aspect-ratio: 1.6 / 1;
   overflow: hidden;
 
-  border: 1px solid rgba(111, 182, 217, .16);
+  border: 1px solid rgba(111, 188, 195, .16);
   border-radius: 10px;
 
   background: #0a141c;
@@ -553,7 +553,7 @@
 .about-skill-card {
   padding: 25px 21px;
 
-  border: 1px solid rgba(111, 182, 217, .2);
+  border: 1px solid rgba(111, 188, 195, .2);
   border-radius: 12px;
 
   background: linear-gradient(
@@ -591,7 +591,7 @@
 .about-project-card {
   padding: 29px;
 
-  border: 1px solid rgba(111, 182, 217, .24);
+  border: 1px solid rgba(111, 188, 195, .24);
   border-radius: 13px;
 
   background:
@@ -638,7 +638,7 @@
 
   color: #fff;
 
-  border: 1px solid rgba(111, 182, 217, .42);
+  border: 1px solid rgba(111, 188, 195, .42);
   border-radius: 8px;
 
   text-decoration: none;
@@ -650,7 +650,7 @@
 }
 
 .about-project-card a:hover {
-  background: rgba(111, 182, 217, .13);
+  background: rgba(111, 188, 195, .13);
   border-color: #86c5e2;
 }
 

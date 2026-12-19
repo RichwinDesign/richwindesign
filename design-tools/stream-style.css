@@ -1,7 +1,9 @@
 /* Match the standalone Stream-Check visual system without changing Designer-Auge. */
-:root.design-tools-page {color-scheme:dark;--bg:#0d0c14;--panel:#17161f;--control:#201e2d;--text:#f3f2fa;--muted:#d0cde4;--line:#827e9e;--accent:#c8f542;--accent-ink:#14170a;--focus:#c1afff;--good:#79efb8;--bad:#ff9da8;min-height:100%;background:var(--bg);scrollbar-gutter:stable}
-:root.design-tools-page.light {color-scheme:light;--bg:#f1eefb;--panel:#fff;--control:#f6f3ff;--text:#17142b;--muted:#41365b;--line:#716587;--accent:#4720ad;--accent-ink:#fff;--focus:#4720ad;--good:#00563b;--bad:#9b1230}
-.design-tools-page body {min-height:100vh;font:16px/1.55 "Avenir Next","Segoe UI Variable","Segoe UI",system-ui,-apple-system,sans-serif;background:radial-gradient(60rem 30rem at 85% -10%,color-mix(in srgb,var(--focus) 28%,transparent),transparent),radial-gradient(40rem 24rem at -10% 10%,color-mix(in srgb,var(--accent) 14%,transparent),transparent),var(--bg);background-attachment:fixed}
+/* Corporate Design: RichwinDesign Tools – Petrol-Grund, Türkis-Akzent, Manrope lokal. */
+@font-face{font-family:"Manrope";src:url("/assets/fonts/manrope/Manrope-Variable-latin.woff") format("woff");font-weight:200 800;font-style:normal;font-display:swap}
+:root.design-tools-page {color-scheme:dark;--bg:#0a1416;--panel:#0f1f22;--control:#15292d;--text:#eef6f6;--muted:#c9dcdd;--line:#6f8e91;--accent:#4FD1C5;--accent-ink:#06201d;--focus:#8FD3D8;--good:#79efb8;--bad:#ff9da8;min-height:100%;background:var(--bg);scrollbar-gutter:stable}
+:root.design-tools-page.light {color-scheme:light;--bg:#f3f7f7;--panel:#fff;--control:#e9f1f1;--text:#10292c;--muted:#2f4a4d;--line:#5f7c7f;--accent:#06473f;--accent-ink:#fff;--focus:#06473f;--good:#00563b;--bad:#9b1230}
+.design-tools-page body {min-height:100vh;font:16px/1.55 "Manrope",Arial,sans-serif;background:radial-gradient(60rem 30rem at 85% -10%,color-mix(in srgb,var(--focus) 28%,transparent),transparent),radial-gradient(40rem 24rem at -10% 10%,color-mix(in srgb,var(--accent) 14%,transparent),transparent),var(--bg);background-attachment:fixed}
 .design-tools-page main {max-width:1060px;margin:auto;padding:28px 16px 64px}
 .design-tools-page a {color:var(--muted)}
 .topline {display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
@@ -55,3 +57,10 @@
 .design-tools-page.light .stream-frame{color-scheme:light}
 @media (min-width:481px) and (max-width:850px){.design-tools-page .tool-navigation{grid-template-columns:repeat(4,minmax(0,1fr))}}
 
+
+/* Corporate Design: Logo „RichwinDesign / Tools“ */
+.design-tools-page .rd-brand{display:inline-flex;flex-direction:column;gap:3px;text-decoration:none;color:var(--text);line-height:1.05}
+.design-tools-page .rd-brand-wordmark{font-size:20px;font-weight:400;letter-spacing:-.3px}
+.design-tools-page .rd-brand-wordmark b{font-weight:700}
+.design-tools-page .rd-brand-area{font-size:13px;font-weight:700;letter-spacing:.6px;color:var(--accent)}
+.design-tools-page .rd-brand:focus-visible{outline:3px solid var(--focus);outline-offset:4px;border-radius:4px}

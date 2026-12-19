@@ -1,5 +1,5 @@
 /* Portal #01 – isolierte Musterseite. Andere Portale bleiben unverändert. */
-.portal01-page { --portal-accent:#6FB04A; --portal-highlight:#A8D97A; --portal-muted:#a6b5b6; }
+.portal01-page { --portal-accent:#6FB04A; --portal-highlight:#A8D97A; --portal-muted:#a6b5b6; --portal-text:#7BB958; --portal-fill:#6FB04A; }
 /* Hero: richtiger WebP-Pfad, weniger milchige Fläche, sanfter Schatten von oben. */
 .portal01-page .portal-detail-hero.portal-detail-hero-01 {
  background-image:linear-gradient(180deg,rgba(9,6,14,.93) 0%,rgba(11,10,14,.73) 19%,rgba(15,17,17,.50) 46%,rgba(9,13,12,.52) 75%,rgba(5,9,12,.82) 100%),url("../images/portale/portal-01/portal_01_hero-background.webp");
@@ -9,7 +9,7 @@
 .portal01-page .portal-detail-buy.disabled {text-decoration:none;opacity:.6;pointer-events:none;}
 .portal01-content {width:min(1120px,calc(100% - 48px));margin:76px auto 80px;color:#f1f5f4;}
 .portal01-content *, .portal01-lightbox * {box-sizing:border-box;}
-.portal01-eyebrow {display:block;margin:0 0 12px;letter-spacing:.18em;font-size:10px;font-weight:750;color:var(--portal-accent);}
+.portal01-eyebrow {display:block;margin:0 0 12px;letter-spacing:.18em;font-size:10px;font-weight:750;color:var(--portal-text);}
 .portal01-intro {max-width:680px;margin:0 0 65px;}
 .portal01-intro h2 {font-size:clamp(30px,4vw,46px);line-height:1.14;margin:0 0 16px;letter-spacing:-.025em;color:#fff;}
 .portal01-intro p:last-child,.portal01-section-description {font-size:14px;color:#aebdc2;line-height:1.8;}
@@ -17,7 +17,7 @@
 .portal01-section-top {display:flex;align-items:center;justify-content:space-between;gap:20px;margin-bottom:22px;padding-bottom:16px;border-bottom:1px solid rgba(159,195,205,.2);}
 .portal01-section-top h2 {font-size:clamp(25px,3vw,36px);line-height:1.2;margin:0;color:#fff;letter-spacing:-.02em;}
 .portal01-index {font-size:13px;color:#93acb5;white-space:nowrap;letter-spacing:.12em;}
-.portal01-index span {color:var(--portal-accent);font-weight:750;}
+.portal01-index span {color:var(--portal-text);font-weight:750;}
 .portal01-gallery-shell {display:grid;grid-template-columns:minmax(0,1fr) 225px;gap:18px;align-items:start;}
 .portal01-gallery-main,.portal01-step-feature {background:linear-gradient(150deg,#0f1d24,#071016);border:1px solid rgba(147,189,204,.21);border-radius:14px;overflow:hidden;min-width:0;}
 .portal01-main-image-wrap,.portal01-step-image-wrap {height:490px;position:relative;display:flex;align-items:center;justify-content:center;padding:16px;background:#060b0f;overflow:hidden;}
@@ -40,7 +40,7 @@
 .portal01-step-rail {display:grid;grid-template-columns:1fr;gap:8px;}
 .portal01-step-tab {min-width:0;display:grid;grid-template-columns:28px 58px minmax(0,1fr) 15px;gap:12px;align-items:center;padding:7px 12px;background:#0d1920;border:1px solid rgba(155,196,204,.2);border-radius:10px;color:#e3eaeb;font:inherit;cursor:pointer;text-align:left;}
 .portal01-step-tab:hover,.portal01-step-tab.is-active {border-color:var(--portal-accent);background:#172b24;}
-.portal01-step-num {font-size:11px;color:var(--portal-accent);font-weight:700;}
+.portal01-step-num {font-size:11px;color:var(--portal-text);font-weight:700;}
 .portal01-step-tab img {width:58px;height:52px;object-fit:cover;border-radius:5px;}
 .portal01-step-name {font-size:13px;line-height:1.35;}
 .portal01-step-feature {margin:0;}
@@ -403,11 +403,14 @@ body:has(.portal01-page) main.portal01-page {
 .portal01-page .portal01-eyebrow,
 .portal01-page .portal01-index span { color: var(--portal-highlight); }
 .portal01-page .portal-detail-hero-text h1 { color: var(--portal-highlight); }
-.portal01-page .portal-detail-hero .portal-detail-buy { background-color: var(--portal-accent); }
+.portal01-page .portal-detail-hero .portal-detail-buy { background-color: var(--portal-fill); }
 .portal01-page .portal-detail-navigation a { border-color:var(--portal-accent); color:var(--portal-highlight); }
 .portal01-page .portal-detail-navigation a:hover,
-.portal01-page .portal-detail-navigation a:focus-visible { background:var(--portal-accent); color:#111; }
+.portal01-page .portal-detail-navigation a:focus-visible { background:var(--portal-fill); color:#111; }
 .portal01-page .portal01-thumb.is-active,
 .portal01-page .portal01-thumb:hover { border-color:var(--portal-accent); }
 .portal01-page .portal01-merch-cta { color:var(--portal-highlight); }
 .portal01-page .portal-detail-hero .portal-detail-buy { color:#111; }
+
+/* Corporate Design: AAA-Kontraste. Die Originalfarbe der Box bleibt für Rahmen, Leuchten und Flächen erhalten; Schrift nutzt eine aufgehellte Variante desselben Farbtons. */
+.portal01-page .portal-detail-hero .portal-detail-buy { color:#111111; }

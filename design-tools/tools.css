@@ -1,7 +1,8 @@
+@font-face{font-family:"Manrope";src:url("/assets/fonts/manrope/Manrope-Variable-latin.woff") format("woff");font-weight:200 800;font-style:normal;font-display:swap}
 :root{color-scheme:dark;--bg:#081218;--panel:#101d26;--control:#142630;--text:#f2f6f9;--muted:#c5d5de;--accent:#9ee3ed;--line:#698492;--focus:#9ee3ed;--good:#a7e8c1;--bad:#ffc1a8}
 html.light{color-scheme:light;--bg:#f4f8fa;--panel:#fff;--control:#e8f1f5;--text:#172b38;--muted:#354c5b;--accent:#155778;--line:#657f8d;--focus:#155778;--good:#1a693f;--bad:#9b3920}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--text);font:16px/1.6 system-ui,sans-serif}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.6 "Manrope",Arial,sans-serif}
 a{color:var(--accent);text-underline-offset:3px}
 header{border-bottom:1px solid var(--line);background:var(--panel)}
 .header-inner,main,footer{max-width:1136px;margin:auto;padding:20px 24px}

@@ -1,3 +1,33 @@
+/* =========================================
+   RICHWINDESIGN CORPORATE DESIGN – SCHRIFT & FARBEN
+   Manrope lokal (SIL OFL 1.1), keine externen Schriftdateien.
+   ========================================= */
+@font-face {
+  font-family: "Manrope";
+  src: url("assets/fonts/manrope/Manrope-Variable-latin.woff") format("woff");
+  font-weight: 200 800;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  --font-brand: "Manrope", Arial, sans-serif;
+  --font-body: var(--font-brand);
+  --rd-petrol: #0E4A53;
+  --rd-petrol-light: #8FD3D8;
+  --rd-tools: #4FD1C5;
+  --rd-tools-light-mode: #085752;
+  --rd-journal: #A9BED4;
+  --rd-journal-light-mode: #3B5674;
+  --rd-anthracite: #1C1E21;
+  --rd-offwhite: #F2EFEA;
+}
+
+/* Genealogie bleibt gestalterisch unverändert. */
+body[data-page="genealogie"] {
+  --font-body: Arial, sans-serif;
+}
+
 * {
   box-sizing: border-box;
 }
@@ -14,7 +44,7 @@ body {
 }
 
 body {
-  font-family: Arial, sans-serif;
+  font-family: var(--font-body);
   background: #040608;
   color: #ffffff;
   position: relative;
@@ -60,22 +90,22 @@ body::before {
 body[data-page="portfolio"],
 body[data-page="ueber-mich"],
 body[data-page="kontakt"] {
-  --header-base: #050c13;
-  --header-light-left: rgba(13, 88, 129, .50);
-  --header-light-right: rgba(10, 65, 102, .43);
-  --header-accent: #89d7f1;
-  --header-border-color: rgba(112, 194, 224, .46);
-  --header-accent-glow: rgba(104, 202, 236, .45);
+  --header-base: #041013;
+  --header-light-left: rgba(12, 92, 104, .50);
+  --header-light-right: rgba(9, 68, 78, .43);
+  --header-accent: #8fd3d8;
+  --header-border-color: rgba(112, 200, 206, .46);
+  --header-accent-glow: rgba(104, 206, 212, .45);
 }
 
 /* Portale und Portal-Unterseiten */
 body[data-page="portale"] {
-  --header-base: #0d0a13;
-  --header-light-left: rgba(93, 35, 128, .52);
-  --header-light-right: rgba(67, 35, 104, .46);
-  --header-accent: #c888e9;
-  --header-border-color: rgba(164, 107, 202, .46);
-  --header-accent-glow: rgba(176, 96, 222, .42);
+  --header-base: #141517;
+  --header-light-left: rgba(242, 239, 234, .23);
+  --header-light-right: rgba(242, 239, 234, .21);
+  --header-accent: #E9E5DE;
+  --header-border-color: rgba(242, 239, 234, .21);
+  --header-accent-glow: rgba(242, 239, 234, .19);
 }
 
 /* Genealogie und genealogische Unterseiten */
@@ -93,11 +123,11 @@ body[data-page="genealogie"] {
   z-index: 1000;
   overflow: visible;
   isolation: isolate;
-  background-color: var(--header-base, #050c13);
+  background-color: var(--header-base, #041013);
   background-image:
-    radial-gradient(ellipse 27% 180% at 24% 50%, var(--header-light-left, rgba(13, 88, 129, .50)) 0%, transparent 96%),
-    radial-gradient(ellipse 29% 165% at 78% 60%, var(--header-light-right, rgba(10, 65, 102, .43)) 0%, transparent 96%);
-  border-bottom: 1px solid var(--header-border-color, rgba(112, 194, 224, .46));
+    radial-gradient(ellipse 27% 180% at 24% 50%, var(--header-light-left, rgba(12, 92, 104, .50)) 0%, transparent 96%),
+    radial-gradient(ellipse 29% 165% at 78% 60%, var(--header-light-right, rgba(9, 68, 78, .43)) 0%, transparent 96%);
+  border-bottom: 1px solid var(--header-border-color, rgba(112, 200, 206, .46));
   backdrop-filter: blur(10px);
 }
 
@@ -110,25 +140,25 @@ body[data-page="genealogie"] {
   bottom: 0;
   height: 1px;
   pointer-events: none;
-  background: linear-gradient(90deg, transparent 5%, var(--header-accent, #89d7f1) 25%, transparent 49%, var(--header-accent, #89d7f1) 77%, transparent 97%);
+  background: linear-gradient(90deg, transparent 5%, var(--header-accent, #8fd3d8) 25%, transparent 49%, var(--header-accent, #8fd3d8) 77%, transparent 97%);
   opacity: .26;
 }
 
 /* Vorhandene Details farblich anpassen, ohne ihre Logik zu ändern */
 .site-header .header-logo {
-  text-shadow: 0 0 18px var(--header-accent-glow, rgba(104, 202, 236, .45));
+  text-shadow: 0 0 18px var(--header-accent-glow, rgba(104, 206, 212, .45));
 }
 .site-header .header-logo::after {
-  background: linear-gradient(90deg, transparent, var(--header-accent, #89d7f1), transparent);
+  background: linear-gradient(90deg, transparent, var(--header-accent, #8fd3d8), transparent);
   opacity: .62;
 }
 .site-header .main-nav a.mega-trigger::after,
 .site-header .main-nav a.mega-trigger:hover::after,
 .site-header .main-nav a.mega-trigger.active::after,
 .site-header .main-nav a.mega-trigger.mega-hovered::after {
-  background: var(--header-accent, #89d7f1);
-  box-shadow: 0 0 5px var(--header-accent-glow, rgba(104, 202, 236, .45)),
-              0 0 12px var(--header-accent-glow, rgba(104, 202, 236, .45));
+  background: var(--header-accent, #8fd3d8);
+  box-shadow: 0 0 5px var(--header-accent-glow, rgba(104, 206, 212, .45)),
+              0 0 12px var(--header-accent-glow, rgba(104, 206, 212, .45));
 }
 
 .header-inner {
@@ -148,16 +178,16 @@ body[data-page="genealogie"] {
   position: relative;
   color: #d9eaf2;
   text-decoration: none;
-  font-family: system-ui, sans-serif;
-  font-weight: 700;
+  font-family: var(--font-brand);
+  font-weight: 400;
   font-size: clamp(16px, 2vw, 23px);
   line-height: 1;
   letter-spacing: -0.6px;
-  text-shadow: 0 0 18px rgba(111, 182, 217, 0.22);
+  text-shadow: 0 0 18px rgba(111, 188, 195, 0.22);
 }
 
 .header-logo .wordmark-richwin {
-  font-weight: inherit;
+  font-weight: 700;
 }
 
 .header-logo::after {
@@ -170,7 +200,7 @@ body[data-page="genealogie"] {
   background: linear-gradient(
       90deg,
       transparent,
-      rgba(111, 182, 217, 0.65),
+      rgba(111, 188, 195, 0.65),
       transparent
     );
   transform: rotate(-12deg);
@@ -210,9 +240,9 @@ body[data-page="genealogie"] {
   bottom: 14px;
   width: 42px;
   height: 1px;
-  background: #6fb6d9;
-  box-shadow: 0 0 7px rgba(111, 182, 217, 0.75),
-    0 0 14px rgba(111, 182, 217, 0.30);
+  background: #6fbcc3;
+  box-shadow: 0 0 7px rgba(111, 188, 195, 0.75),
+    0 0 14px rgba(111, 188, 195, 0.30);
   transform: translateX(-50%);
 }
 
@@ -256,7 +286,7 @@ body[data-page="genealogie"] {
 }
 
 .social-links a:focus-visible {
-  outline: 2px solid var(--header-accent, #89d7f1);
+  outline: 2px solid var(--header-accent, #8fd3d8);
   outline-offset: 4px;
   border-radius: 3px;
 }
@@ -273,7 +303,7 @@ body[data-page="ueber-mich"] {
 }
 
 body[data-page="portale"] {
-  --menu-hint: #af92c5;
+  --menu-hint: #B9B3AA;
 }
 
 body[data-page="genealogie"] {
@@ -405,8 +435,8 @@ body[data-page="genealogie"] {
 }
 
 .intro-text h1 span {
-  color: #6fb6d9;
-  text-shadow: 0 0 18px rgba(111, 182, 217, 0.16);
+  color: #6fbcc3;
+  text-shadow: 0 0 18px rgba(111, 188, 195, 0.16);
 }
 
 .intro-text p {
@@ -428,9 +458,9 @@ body[data-page="genealogie"] {
   object-fit: cover;
   object-position: center;
   border-radius: 50%;
-  border: 1px solid rgba(111, 182, 217, 0.55);
+  border: 1px solid rgba(111, 188, 195, 0.55);
   box-shadow: 0 14px 35px rgba(0, 0, 0, 0.48),
-    0 0 24px rgba(111, 182, 217, 0.10);
+    0 0 24px rgba(111, 188, 195, 0.10);
 }
 
 /* ================================================== */
@@ -487,9 +517,9 @@ body[data-page="genealogie"] {
 
 .portfolio-card:hover {
   transform: translateY(-5px);
-  border-color: rgba(70, 170, 255, 0.6);
+  border-color: rgba(70, 180, 190, 0.6);
   box-shadow: 0 18px 45px rgba(0, 0, 0, 0.38),
-    0 0 24px rgba(50, 150, 255, 0.10);
+    0 0 24px rgba(50, 160, 170, 0.10);
 }
 
 .portfolio-card-content {
@@ -618,9 +648,9 @@ body[data-page="genealogie"] {
 
 .portfolio-wide:hover {
   transform: translateY(-3px);
-  border-color: rgba(70, 170, 255, 0.55);
+  border-color: rgba(70, 180, 190, 0.55);
   box-shadow: 0 18px 45px rgba(0, 0, 0, 0.35),
-    0 0 24px rgba(50, 150, 255, 0.08);
+    0 0 24px rgba(50, 160, 170, 0.08);
 }
 
 .portfolio-wide-content {
@@ -1074,7 +1104,7 @@ body:has(.portal-overview) {
 }
 
 .portal-overview .portal-card {
-  --portal-accent: #7d8793;
+  --portal-accent: #7d8793; --portal-text: #9DA5AE;
   --portal-glow-strong: rgba(125,135,147,.24);
   --portal-glow-soft: rgba(125,135,147,.10);
   position: relative;
@@ -1100,81 +1130,97 @@ body:has(.portal-overview) {
 /* Die 15 Portal-Farbwerte werden unabhängig vom Kartenlayout gepflegt. */
 .portal-overview .portal-card-merch {
   --portal-accent: #cb9740;
+  --portal-text: #CE9C4A;
   --portal-glow-strong: rgba(203,151,64,.38);
   --portal-glow-soft: rgba(203,151,64,.15);
 }
 .portal-overview .portal-card-01 {
   --portal-accent: #6fb04a;
+  --portal-text: #74B54F;
   --portal-glow-strong: rgba(111,176,74,.38);
   --portal-glow-soft: rgba(111,176,74,.15);
 }
 .portal-overview .portal-card-02 {
   --portal-accent: #a14ac9;
+  --portal-text: #C691DE;
   --portal-glow-strong: rgba(161,74,201,.40);
   --portal-glow-soft: rgba(161,74,201,.17);
 }
 .portal-overview .portal-card-03 {
   --portal-accent: #d97a34;
+  --portal-text: #E09259;
   --portal-glow-strong: rgba(217,122,52,.39);
   --portal-glow-soft: rgba(217,122,52,.16);
 }
 .portal-overview .portal-card-04 {
   --portal-accent: #7d8793;
+  --portal-text: #9DA5AE;
   --portal-glow-strong: rgba(125,135,147,.30);
   --portal-glow-soft: rgba(125,135,147,.13);
 }
 .portal-overview .portal-card-05 {
   --portal-accent: #4b84e6;
+  --portal-text: #7CA6ED;
   --portal-glow-strong: rgba(75,132,230,.42);
   --portal-glow-soft: rgba(75,132,230,.18);
 }
 .portal-overview .portal-card-06 {
   --portal-accent: #b83f50;
+  --portal-text: #D9919B;
   --portal-glow-strong: rgba(184,63,80,.28);
   --portal-glow-soft: rgba(184,63,80,.11);
 }
 .portal-overview .portal-card-07 {
   --portal-accent: #27a9a0;
+  --portal-text: #2AB8AE;
   --portal-glow-strong: rgba(39,169,160,.28);
   --portal-glow-soft: rgba(39,169,160,.11);
 }
 .portal-overview .portal-card-08 {
   --portal-accent: #cb9740;
+  --portal-text: #CE9C4A;
   --portal-glow-strong: rgba(203,151,64,.38);
   --portal-glow-soft: rgba(203,151,64,.15);
 }
 .portal-overview .portal-card-09 {
   --portal-accent: #c76992;
+  --portal-text: #D690AE;
   --portal-glow-strong: rgba(199,105,146,.38);
   --portal-glow-soft: rgba(199,105,146,.15);
 }
 .portal-overview .portal-card-10 {
   --portal-accent: #788e43;
+  --portal-text: #95AF55;
   --portal-glow-strong: rgba(120,142,67,.38);
   --portal-glow-soft: rgba(120,142,67,.15);
 }
 .portal-overview .portal-card-11 {
   --portal-accent: #69bfcf;
+  --portal-text: #69BFCF;
   --portal-glow-strong: rgba(105,191,207,.38);
   --portal-glow-soft: rgba(105,191,207,.15);
 }
 .portal-overview .portal-card-12 {
   --portal-accent: #ac654b;
+  --portal-text: #CB9A88;
   --portal-glow-strong: rgba(172,101,75,.38);
   --portal-glow-soft: rgba(172,101,75,.15);
 }
 .portal-overview .portal-card-13 {
   --portal-accent: #ad4697;
+  --portal-text: #D28FC3;
   --portal-glow-strong: rgba(173,70,151,.38);
   --portal-glow-soft: rgba(173,70,151,.15);
 }
 .portal-overview .portal-card-14 {
   --portal-accent: #6562c6;
+  --portal-text: #A2A0DC;
   --portal-glow-strong: rgba(101,98,198,.38);
   --portal-glow-soft: rgba(101,98,198,.15);
 }
 .portal-overview .portal-card-15 {
   --portal-accent: #279c75;
+  --portal-text: #2EB98A;
   --portal-glow-strong: rgba(39,156,117,.38);
   --portal-glow-soft: rgba(39,156,117,.15);
 }
@@ -1266,7 +1312,7 @@ body:has(.portal-overview) {
 
 .portal-overview .portal-card-title {
   margin: 0;
-  color: var(--portal-accent);
+  color: var(--portal-text, var(--portal-accent));
   font-size: 12px;
   line-height: 1.45;
   font-weight: 600;
@@ -1310,7 +1356,7 @@ body:has(.portal-overview) {
 .portal-overview .portal-card-button::after {
   content: "›";
   color: var(--portal-accent);
-  font-family: Arial, sans-serif;
+  font-family: var(--font-body);
   font-size: 22px;
   font-weight: 300;
   line-height: .7;
@@ -1934,15 +1980,15 @@ body:has(.portal-overview) {
 }
 
 .site-intro-name {
-  font-family: system-ui, sans-serif;
+  font-family: var(--font-brand);
   position: absolute;
   top: 50%;
   left: 50%;
   margin: 0;
   color: #ffffff;
   font-size: clamp(36px, 5vw, 68px);
-  font-weight: 700;
-  text-transform: uppercase;
+  font-weight: 400;
+  text-transform: none;
   letter-spacing: normal;
   line-height: 1;
   white-space: nowrap;
@@ -2774,8 +2820,8 @@ body:has(.genealogy-page) {
   bottom: 14px;
   width: 42px;
   height: 1px;
-  background: #6fb6d9;
-  box-shadow: 0 0 9px rgba(111,182,217,.7);
+  background: #6fbcc3;
+  box-shadow: 0 0 9px rgba(111,188,195,.7);
   transform: translateX(-50%);
 }
 
@@ -2794,7 +2840,7 @@ body:has(.genealogy-page) {
   grid-template-columns: 1fr 1fr 1.05fr;
   gap: 26px;
   transform: translateX(-50%);
-  border: 1px solid rgba(111,182,217,.62);
+  border: 1px solid rgba(111,188,195,.62);
   border-radius: 0 0 14px 14px;
   background: linear-gradient(135deg, rgba(9,21,32,.98), rgba(4,10,17,.985));
   box-shadow: 0 20px 54px rgba(0,0,0,.65), 0 0 24px rgba(64,157,204,.12);
@@ -2823,7 +2869,7 @@ body:has(.genealogy-page) {
 }
 
 .mega-column + .mega-column {
-  border-left: 1px solid rgba(111,182,217,.25);
+  border-left: 1px solid rgba(111,188,195,.25);
   padding-left: 24px;
 }
 
@@ -2860,7 +2906,7 @@ a.mega-link:hover,
 a.mega-link:focus-visible {
   background: linear-gradient(90deg, rgba(67,139,177,.25), rgba(67,139,177,.07));
   color: #fff;
-  outline: 1px solid rgba(111,182,217,.35);
+  outline: 1px solid rgba(111,188,195,.35);
 }
 
 .mega-link-pending {
@@ -2906,7 +2952,7 @@ a.mega-link:focus-visible {
   height: 138px;
   object-fit: cover;
   object-position: center;
-  border: 1px solid rgba(111,182,217,.22);
+  border: 1px solid rgba(111,188,195,.22);
   border-radius: 8px;
   background: #0e1924;
 }
@@ -3001,7 +3047,7 @@ a.mega-link:focus-visible {
 
   .mega-column + .mega-column {
     border-left: 0;
-    border-top: 1px solid rgba(111,182,217,.25);
+    border-top: 1px solid rgba(111,188,195,.25);
     padding: 14px 0 0;
   }
 
@@ -3026,7 +3072,7 @@ a.mega-link:focus-visible {
 /* Einheitliche Schrift */
 
 .mega-menu-panel {
-  font-family: Arial, sans-serif;
+  font-family: var(--font-body);
   font-size: 13px;
 }
 
@@ -3087,7 +3133,7 @@ a.mega-link:focus-visible {
 .mega-menu-panel a.mega-link:hover,
 .mega-menu-panel a.mega-link:focus-visible {
   color: #ffffff;
-  background: rgba(111, 182, 217, 0.13);
+  background: rgba(111, 188, 195, 0.13);
 }
 
 /* Vorschautext vereinheitlichen */
@@ -3443,17 +3489,17 @@ a.mega-link:focus-visible {
   height: 1px;
 
   box-shadow:
-    0 0 5px rgba(111, 182, 217, 0.85),
-    0 0 12px rgba(111, 182, 217, 0.55),
-    0 0 20px rgba(111, 182, 217, 0.25);
+    0 0 5px rgba(111, 188, 195, 0.85),
+    0 0 12px rgba(111, 188, 195, 0.55),
+    0 0 20px rgba(111, 188, 195, 0.25);
 }
 
 .main-nav a.mega-trigger:hover::after,
 .main-nav a.mega-trigger.mega-hovered::after {
   box-shadow:
-    0 0 7px rgba(111, 182, 217, 0.95),
-    0 0 16px rgba(111, 182, 217, 0.65),
-    0 0 25px rgba(111, 182, 217, 0.35);
+    0 0 7px rgba(111, 188, 195, 0.95),
+    0 0 16px rgba(111, 188, 195, 0.65),
+    0 0 25px rgba(111, 188, 195, 0.35);
 }
 
 /* =========================================
@@ -3489,12 +3535,12 @@ a.mega-link:focus-visible {
   height: 1px;
 
   border-radius: 999px;
-  background: #85c9e5;
+  background: #86cbd1;
 
   box-shadow:
-    0 0 5px rgba(111, 182, 217, .9),
-    0 0 12px rgba(111, 182, 217, .65),
-    0 0 20px rgba(111, 182, 217, .3);
+    0 0 5px rgba(111, 188, 195, .9),
+    0 0 12px rgba(111, 188, 195, .65),
+    0 0 20px rgba(111, 188, 195, .3);
 
   transform: translateX(-50%);
 
@@ -3507,9 +3553,9 @@ a.mega-link:focus-visible {
 .main-nav a.mega-trigger.mega-hovered::after {
   width: 38px;
   box-shadow:
-    0 0 7px rgba(111, 182, 217, 1),
-    0 0 16px rgba(111, 182, 217, .75),
-    0 0 25px rgba(111, 182, 217, .4);
+    0 0 7px rgba(111, 188, 195, 1),
+    0 0 16px rgba(111, 188, 195, .75),
+    0 0 25px rgba(111, 188, 195, .4);
 }
 
 /* Keine Striche bei Menüpunkten ohne Dropdown */
@@ -3691,7 +3737,7 @@ a.mega-link:focus-visible {
   min-width: 0;
   height: 38px;
   padding: 9px 14px;
-  border: 1px solid rgba(111, 182, 217, .5);
+  border: 1px solid rgba(111, 188, 195, .5);
   border-radius: 8px;
   background: transparent;
   color: #fff;
@@ -3714,7 +3760,7 @@ a.mega-link:focus-visible {
 /* Pfeile */
 .portfolio-card-button span,
 .portfolio-wide-button span {
-  color: #85c9e5;
+  color: #86cbd1;
   font-size: 23px;
   font-weight: 300;
   line-height: .7;
@@ -3723,10 +3769,10 @@ a.mega-link:focus-visible {
 /* Hover */
 .portfolio-card-button:hover,
 .portfolio-wide-button:hover {
-  background: rgba(111, 182, 217, .13);
-  border-color: #85c9e5;
+  background: rgba(111, 188, 195, .13);
+  border-color: #86cbd1;
   color: #fff;
-  box-shadow: 0 0 16px rgba(111, 182, 217, .15);
+  box-shadow: 0 0 16px rgba(111, 188, 195, .15);
   transform: translateY(-2px);
 }
 
@@ -4118,7 +4164,7 @@ a.mega-link:focus-visible {
 .mega-portfolio-group + .mega-link {
   margin-top: 10px;
   padding-top: 12px;
-  border-top: 1px solid rgba(200, 136, 233, .22);
+  border-top: 1px solid rgba(242, 239, 234, .10);
 }
 
 /* Kompakte Vorschau */
@@ -4157,7 +4203,7 @@ a.mega-link:focus-visible {
 
 #richwin-mega-menu[data-menu="portale"]
 .portal-menu-icon {
-  color: #c888e9;
+  color: #E9E5DE;
   font-size: 14px;
 }
 
@@ -4187,7 +4233,7 @@ a.mega-link:focus-visible {
 .mega-portfolio-title::before {
   content: "◇";
   display: inline-block;
-  color: #c888e9;
+  color: #E9E5DE;
   font-size: 14px;
   font-weight: 400;
   line-height: 1;
@@ -4328,9 +4374,9 @@ a.mega-link:focus-visible {
 
 body[data-page="portale"] {
   --header-base: #090b10;
-  --header-accent: #c888e9;
-  --header-border-color: rgba(164, 107, 202, .28);
-  --header-accent-glow: rgba(176, 96, 222, .25);
+  --header-accent: #E9E5DE;
+  --header-border-color: rgba(242, 239, 234, .13);
+  --header-accent-glow: rgba(242, 239, 234, .11);
 }
 
 body[data-page="portale"] .site-header {
@@ -4368,7 +4414,7 @@ body[data-page="portale"] .site-header {
       #090b10 100%
     );
 
-  border-bottom: 1px solid rgba(164, 107, 202, .20);
+  border-bottom: 1px solid rgba(242, 239, 234, .09);
 }
 
 /* Dezente untere Lichtkante */
@@ -4377,7 +4423,7 @@ body[data-page="portale"] .site-header::after {
   background: linear-gradient(
     90deg,
     transparent,
-    rgba(184, 96, 200, .35) 45%,
+    rgba(242, 239, 234, .16) 45%,
     rgba(205, 110, 60, .22) 75%,
     transparent
   );
@@ -4478,7 +4524,7 @@ body:has(.portal-overview) {
 .intro-text h1,
 .portal-intro h1,
 .genealogy-intro h1 {
-  font-family: Arial, sans-serif;
+  font-family: var(--font-body);
   font-size: clamp(28px, 3vw, 34px);
   font-weight: 800;
   line-height: 1.2;
@@ -4489,7 +4535,7 @@ body:has(.portal-overview) {
 .intro-text p,
 .portal-intro-text p,
 .genealogy-intro-text p {
-  font-family: Arial, sans-serif;
+  font-family: var(--font-body);
   font-size: 14px;
   font-weight: 400;
   line-height: 1.55;
@@ -4500,7 +4546,7 @@ body:has(.portal-overview) {
 .portfolio-card-content h2,
 .portal-overview .portal-card-content h2,
 .genealogy-card h3 {
-  font-family: Arial, sans-serif;
+  font-family: var(--font-body);
   font-size: 20px;
   font-weight: 800;
   line-height: 1.2;
@@ -4510,7 +4556,7 @@ body:has(.portal-overview) {
 
 .portfolio-card-content p,
 .genealogy-card p {
-  font-family: Arial, sans-serif;
+  font-family: var(--font-body);
   font-size: 12px;
   font-weight: 400;
   line-height: 1.55;
@@ -4619,7 +4665,7 @@ body:has(.portal-overview) {
 .intro-text h1,
 .portal-intro h1,
 .genealogy-intro h1 {
-  font-family: Arial, sans-serif;
+  font-family: var(--font-body);
   font-size: clamp(28px, 3vw, 34px);
   font-weight: 800;
   line-height: 1.2;
@@ -4630,7 +4676,7 @@ body:has(.portal-overview) {
 .intro-text > p:not(.intro-small),
 .portal-intro-text p,
 .genealogy-intro-text p {
-  font-family: Arial, sans-serif;
+  font-family: var(--font-body);
   font-size: 14px;
   font-weight: 400;
   font-style: normal;
@@ -5133,19 +5179,19 @@ body[data-page="portfolio"] .portfolio-theme-toggle {
   height: 32px;
   margin-left: 5px;
   padding: 5px;
-  color: var(--header-accent, #89d7f1);
-  background: rgba(143, 189, 217, .08);
-  border: 1px solid var(--header-border-color, rgba(143,189,217,.35));
+  color: var(--header-accent, #8fd3d8);
+  background: rgba(143, 200, 206, .08);
+  border: 1px solid var(--header-border-color, rgba(143,200,206,.35));
   border-radius: 50%;
   cursor: pointer;
   transition: background .2s ease, transform .2s ease, border-color .2s ease;
 }
 body[data-page="portfolio"] .portfolio-theme-toggle:hover {
-  background: rgba(143, 189, 217, .2);
+  background: rgba(143, 200, 206, .2);
   transform: translateY(-1px);
 }
 body[data-page="portfolio"] .portfolio-theme-toggle:focus-visible {
-  outline: 2px solid var(--header-accent, #89d7f1);
+  outline: 2px solid var(--header-accent, #8fd3d8);
   outline-offset: 3px;
 }
 body[data-page="portfolio"] .portfolio-theme-toggle svg { width: 17px; height: 17px; }
@@ -5154,11 +5200,11 @@ body[data-page="portfolio"] .portfolio-theme-toggle [hidden] { display: none; }
 /* Zentrale Light-Farben */
 body[data-page="portfolio"][data-theme="light"] {
   --header-base: #f4f7f9;
-  --header-light-left: rgba(157, 203, 227, .28);
-  --header-light-right: rgba(194, 217, 229, .24);
-  --header-accent: #276b91;
-  --header-border-color: rgba(64, 112, 139, .30);
-  --header-accent-glow: rgba(80, 154, 198, .2);
+  --header-light-left: rgba(150, 205, 210, .28);
+  --header-light-right: rgba(190, 220, 222, .24);
+  --header-accent: #0d383e;
+  --header-border-color: rgba(55, 112, 118, .30);
+  --header-accent-glow: rgba(70, 155, 165, .2);
   --menu-hint: #536c7c;
   background: #f1f4f6;
   color: #202f39;
@@ -5174,7 +5220,7 @@ body[data-page="portfolio"][data-theme="light"] .site-header {
   box-shadow: 0 5px 18px rgba(31, 69, 89, .05);
 }
 body[data-page="portfolio"][data-theme="light"] .site-header .header-logo {
-  color: #24475c;
+  color: #0b3a41;
 }
 body[data-page="portfolio"][data-theme="light"] .site-header .main-nav a,
 body[data-page="portfolio"][data-theme="light"] .main-nav a {
@@ -5182,7 +5228,7 @@ body[data-page="portfolio"][data-theme="light"] .main-nav a {
 }
 body[data-page="portfolio"][data-theme="light"] .site-header .main-nav a:hover,
 body[data-page="portfolio"][data-theme="light"] .site-header .main-nav a.active {
-  color: #0c3857;
+  color: #0b3e46;
 }
 /* Bestehende weiße Social-Icons bleiben sichtbar auf zart getönter Fläche. */
 body[data-page="portfolio"][data-theme="light"] .social-links > a {
@@ -5220,11 +5266,11 @@ body[data-page="portfolio"][data-theme="light"] .intro-text .intro-small {
   color: #172b38;
 }
 body[data-page="portfolio"][data-theme="light"] .intro-text h1 span {
-  color: #2e789f;
+  color: #0d383e;
   text-shadow: none;
 }
 body[data-page="portfolio"][data-theme="light"] .intro-text p:not(.intro-small) {
-  color: #3d5261;
+  color: #2f414d;
 }
 /* Kartenbilder behalten bewusst ihre dunklen Verläufe und weiße Typografie. */
 body[data-page="portfolio"][data-theme="light"] .portfolio-card,
@@ -5282,7 +5328,7 @@ body[data-page="portfolio"][data-theme="light"] .photo-project-grid h2 {
    Zum Schluss der bestehenden style.css hinzufügen. */
 body[data-page="portfolio"][data-theme="light"] {
   --header-base: #c6d2da;
-  --header-light-left: rgba(134, 177, 198, .46);
+  --header-light-left: rgba(128, 180, 186, .46);
   --header-light-right: rgba(185, 200, 213, .40);
   background-color: #c9d3d9;
   background-image:
@@ -5420,9 +5466,9 @@ body[data-page="portfolio"][data-theme="light"] .site-header .main-nav a.active 
    ============================================================ */
 body[data-page="portfolio"][data-theme="light"] {
   --portfolio-light-ink: #172b38;
-  --portfolio-light-muted: #3d5261;
+  --portfolio-light-muted: #2f414d;
   --portfolio-light-subtle: #506b7d;
-  --portfolio-light-accent: #276b91;
+  --portfolio-light-accent: #0d383e;
   --portfolio-light-panel: rgba(231, 238, 242, .66);
   --portfolio-light-panel-strong: rgba(240, 245, 248, .83);
   --portfolio-light-edge: rgba(50, 86, 108, .23);
@@ -5593,11 +5639,72 @@ body[data-page="portfolio"][data-theme="light"] .site-header #richwin-mega-menu 
 /* Farbige Hover-/Fokuszustaende erhalten. */
 body[data-page="portfolio"][data-theme="light"] .site-header #richwin-mega-menu a:hover,
 body[data-page="portfolio"][data-theme="light"] .site-header #richwin-mega-menu a:focus-visible {
-  color: #21688c;
+  color: #185f68;
 }
 
 /* Wordmark: keep the existing header and navigation intact. */
-.site-header .header-logo{white-space:nowrap;letter-spacing:normal;font-size:16px;font-weight:700;text-transform:uppercase;text-shadow:none}
+.site-header .header-logo{white-space:nowrap;letter-spacing:normal;font-size:16px;font-weight:400;text-transform:none;text-shadow:none;font-family:var(--font-brand)}
+.site-header .header-logo .wordmark-richwin{font-weight:700}
 .site-header .header-logo::after{content:none}
 @media(min-width:951px){.header-inner{grid-template-columns:minmax(155px,max-content) 1fr 180px}}
 @media(max-width:480px){.site-header .header-logo{font-size:16px}}
+
+/* ==========================================================
+   RICHWINDESIGN CORPORATE DESIGN – PORTALE: NEUTRALER RAHMEN
+   Anthrazit und gebrochenes Weiß. Die individuellen
+   Farbwelten der Portalboxen (--portal-accent) bleiben erhalten.
+   ========================================================== */
+body[data-page="portale"] {
+  --header-base: #141517;
+  --header-accent: #E9E5DE;
+  --header-border-color: rgba(242, 239, 234, .22);
+  --header-accent-glow: rgba(242, 239, 234, .12);
+  --menu-hint: #B9B3AA;
+}
+
+body[data-page="portale"] .site-header {
+  background-color: #141517;
+  background-image:
+    radial-gradient(ellipse 30% 140% at 18% 0%, rgba(242, 239, 234, .05), transparent 90%),
+    radial-gradient(ellipse 30% 140% at 80% 0%, rgba(242, 239, 234, .04), transparent 90%),
+    linear-gradient(to bottom, #1a1b1e 0%, #161719 65%, #141517 100%);
+  border-bottom: 1px solid rgba(242, 239, 234, .16);
+}
+
+body[data-page="portale"] .site-header::after {
+  background: linear-gradient(90deg, transparent, rgba(242, 239, 234, .32) 45%, rgba(242, 239, 234, .18) 75%, transparent);
+  opacity: .45;
+}
+
+body[data-page="portale"] .header-logo::after {
+  background: linear-gradient(90deg, transparent, rgba(242, 239, 234, .45), transparent);
+  opacity: .6;
+}
+
+body[data-page="portale"] .site-header .header-logo { color: #F2EFEA; }
+
+body:has(.portal-overview) {
+  background-color: #121315;
+  background-image:
+    radial-gradient(ellipse 250px 190px at 15% 20%, rgba(242, 239, 234, .035), transparent 100%),
+    radial-gradient(ellipse 280px 230px at 85% 50%, rgba(242, 239, 234, .03), transparent 100%),
+    linear-gradient(#121315, #121315);
+}
+
+.portal-overview .portal-card {
+  background:
+    radial-gradient(ellipse at 16% 15%, var(--portal-glow-strong), transparent 75%),
+    radial-gradient(ellipse at 95% 90%, var(--portal-glow-soft), transparent 70%),
+    linear-gradient(155deg, #1c1e21, #121315);
+}
+
+.portal-intro-text p,
+.portal-note { color: #D9D5CE; }
+
+/* Corporate Design: Lesbarkeit der Hero-Texte auf Portal-Bildern.
+   Farben bleiben unverändert, ein dunkler Schatten trennt die Schrift vom Motiv. */
+.portal-detail-hero-text h1,
+.portal-detail-hero-text p,
+.portal-detail-number {
+  text-shadow: 0 1px 2px rgba(0, 0, 0, .9), 0 0 14px rgba(0, 0, 0, .75), 0 0 28px rgba(0, 0, 0, .55);
+}
