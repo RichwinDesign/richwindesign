@@ -2,7 +2,7 @@
 (() => {
   'use strict';
   const base = new URL('./', document.currentScript.src);
-  const files = {"index.wasm":[{"path":"parts/index.wasm.00.bin","size":5000000},{"path":"parts/index.wasm.01.bin","size":10000000},{"path":"parts/index.wasm.02.bin","size":10000000},{"path":"parts/index.wasm.03.bin","size":10000000},{"path":"parts/index.wasm.04.bin","size":4509339}],"index.pck":[{"path":"parts/index.pck.00.bin","size":10000000},{"path":"parts/index.pck.01.bin","size":10000000},{"path":"parts/index.pck.02.bin","size":10000000},{"path":"parts/index.pck.03.bin","size":10000000},{"path":"parts/index.pck.04.bin","size":10000000},{"path":"parts/index.pck.05.bin","size":10000000},{"path":"parts/index.pck.06.bin","size":10000000},{"path":"parts/index.pck.07.bin","size":10000000},{"path":"parts/index.pck.08.bin","size":6440676}]};
+  const files = {"index.wasm":[{"path":"parts/index.wasm.00.bin","size":5000000},{"path":"parts/index.wasm.01.bin","size":10000000},{"path":"parts/index.wasm.02.bin","size":10000000},{"path":"parts/index.wasm.03.bin","size":10000000},{"path":"parts/index.wasm.04.bin","size":4509339}],"index.pck":[{"path":"parts/index.pck.00.bin","size":10000000},{"path":"parts/index.pck.01.bin","size":10000000},{"path":"parts/index.pck.02.bin","size":10000000},{"path":"parts/index.pck.03.bin","size":10000000},{"path":"parts/index.pck.04.bin","size":10000000},{"path":"parts/index.pck.05.bin","size":10000000},{"path":"parts/index.pck.06.bin","size":10000000},{"path":"parts/index.pck.07.bin","size":10000000},{"path":"parts/index.pck.08.bin","size":6441412}]};
   const realFetch = window.fetch.bind(window);
   const matches = new Map(Object.keys(files).map(name=>[new URL(name,base).href,name]));
   window.fetch = function(input, init) {
