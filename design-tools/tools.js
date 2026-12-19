@@ -10,8 +10,17 @@ function unmountStream(){if(streamObserver){streamObserver.disconnect();streamOb
 window.addEventListener('message',e=>{if(e.origin!==location.origin||!streamFrame||e.source!==streamFrame.contentWindow)return;const m=e.data;if(m?.type==='rwd-stream-size'&&Number.isFinite(m.height)&&m.height>=0){streamFrame.style.height=Math.ceil(m.height+12)+'px'}});
 const categories=[...document.querySelectorAll('[data-category]')],groups=[...document.querySelectorAll('[data-group]')];
 const show=n=>{const group=buttons.find(b=>b.dataset.tool===n)?.closest('[data-group]');if(!group)return;categories.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.category===group.dataset.group)));groups.forEach(g=>g.hidden=g!==group);buttons.forEach(b=>{const active=b.dataset.tool===n;b.setAttribute('aria-pressed',String(active));$(b.dataset.tool).hidden=!active});if(n==='stream')mountStream();else unmountStream()};
-buttons.forEach(b=>b.onclick=()=>show(b.dataset.tool));categories.forEach(b=>b.onclick=()=>{const group=groups.find(g=>g.dataset.group===b.dataset.category);if(!group.hidden)return;group.querySelector("[data-tool]").click()});
-show("stream");
+/* Eigene, teilbare URL je Werkzeug (z. B. /design-tools/#kontrast) inkl. Vor/Zurück im Browser */
+const toolSlugs={stream:'stream-check','overlay-maker':'stream-overlay',designer:'designer-auge','color-image':'farbe-aus-bild',palette:'farbpaletten',contrast:'kontrast',type:'typografie',print:'druckrechner','print-template':'druckvorlagen',certificate:'echtheitszertifikat',pdf:'pdf-tools','favicon-maker':'favicon','qr-code':'qr-code-generator'};
+const defaultTool='stream',baseTitle=document.title;
+const toolFromHash=()=>{const slug=decodeURIComponent(location.hash.slice(1)).toLowerCase();return Object.keys(toolSlugs).find(k=>toolSlugs[k]===slug)||null};
+const setToolTitle=n=>{const b=buttons.find(x=>x.dataset.tool===n);document.title=location.hash&&b?`${b.textContent.trim()} – ${baseTitle}`:baseTitle};
+const openTool=n=>{if(!toolSlugs[n])return;show(n);const url=location.pathname+location.search+'#'+toolSlugs[n];if(location.hash!=='#'+toolSlugs[n])history.pushState({tool:n},'',url);setToolTitle(n)};
+/* URL-Aufruf verhält sich wie ein Klick auf das Werkzeug, damit dessen Initialisierung (z. B. QR-Code) mitläuft */
+const syncFromUrl=()=>{const n=toolFromHash(),b=n&&buttons.find(x=>x.dataset.tool===n);if(b){b.click()}else{show(defaultTool);setToolTitle(defaultTool)}};
+window.addEventListener('popstate',syncFromUrl);window.addEventListener('hashchange',syncFromUrl);
+buttons.forEach(b=>b.onclick=()=>openTool(b.dataset.tool));categories.forEach(b=>b.onclick=()=>{const group=groups.find(g=>g.dataset.group===b.dataset.category);if(!group.hidden)return;group.querySelector("[data-tool]").click()});
+syncFromUrl();
 const rgb=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16));
 const lum=h=>rgb(h).map(v=>{v/=255;return v<=.04045?v/12.92:((v+.055)/1.055)**2.4}).reduce((s,v,i)=>s+v*[.2126,.7152,.0722][i],0);
 const valid=h=>/^#[\da-f]{6}$/i.test(h);
@@ -40,3 +49,18 @@ const p=schemes[mode];$('palette-explanation').textContent=p.desc+' Mathematisch
 function type(){const b=Number($('ts').value),r=Number($('ratio').value);if(!Number.isFinite(b)||b<8||b>32){$('css-status').textContent='Bitte eine Basis zwischen 8 und 32 px eingeben. Die Vorschau zeigt den letzten gültigen Wert.';$('copy-css').disabled=true;return}$('css-status').textContent='';$('scale').replaceChildren();$('copy-css').disabled=false;const values=[['h1',4],['h2',3],['h3',2],['h4',1],['p',0],['small',-1]].map(([t,e])=>[t,b*r**e]);values.forEach(([tag,px])=>{const row=document.createElement('div'),label=document.createElement('small'),sample=document.createElement('span');label.textContent=tag.toUpperCase()+' · '+px.toFixed(1)+' px';sample.style.fontSize=px+'px';sample.textContent='Gestaltung';row.append(label,sample);$('scale').append(row)});$('css').textContent=values.map(([tag,px])=>tag+' { font-size: '+(px/16).toFixed(3)+'rem; }').join('\n')}
 syncColor('fg',contrast);syncColor('bg',contrast);syncColor('base',palette);$('palette-harmony').onchange=$('palette-mood').onchange=palette;['pw','ph','ppi','mw','mh'].forEach(i=>$(i).oninput=print);$('ts').oninput=$('ratio').onchange=type;$('copy-css').onclick=()=>copy($('css').textContent,$('css-status'));contrast();print();palette();type();
 })();
+/* Einheitliche deutsche Dateiauswahl statt „Choose File / No file chosen“.
+   Das native Feld bleibt erhalten (Tastatur, Screenreader, bestehende Funktionen). */
+(()=>{const fileInputs=[...document.querySelectorAll('.design-tools-page input[type=file]:not([hidden])')];
+const label=input=>input.multiple?'Dateien auswählen':'Datei auswählen';
+const empty=input=>input.multiple?'Keine Dateien ausgewählt':'Keine Datei ausgewählt';
+fileInputs.forEach(input=>{if(input.closest('.rd-file'))return;
+  const wrap=document.createElement('span');wrap.className='rd-file';
+  const btn=document.createElement('label');btn.className='rd-file-button';btn.htmlFor=input.id;btn.setAttribute('aria-hidden','true');btn.textContent=label(input);
+  const name=document.createElement('span');name.className='rd-file-name';name.setAttribute('aria-live','polite');name.textContent=empty(input);
+  input.classList.add('rd-file-input');input.parentNode.insertBefore(wrap,input);wrap.append(input,btn,name);
+  const update=()=>{const n=input.files?input.files.length:0;name.textContent=n===0?empty(input):n===1?input.files[0].name:`${n} Dateien ausgewählt`};
+  input.addEventListener('change',update);input._rdFileReset=()=>{name.textContent=empty(input)};});
+const reset=(btnId,inputId)=>{const b=document.getElementById(btnId),i=document.getElementById(inputId);if(b&&i)b.addEventListener('click',()=>i._rdFileReset&&i._rdFileReset())};
+reset('nt-cert-remove-logo','nt-cert-logo');reset('pdf-back','pdf-files');
+document.querySelectorAll('[data-pdf-mode]').forEach(b=>b.addEventListener('click',()=>{const i=document.getElementById('pdf-files');i&&i._rdFileReset&&i._rdFileReset()}));})();

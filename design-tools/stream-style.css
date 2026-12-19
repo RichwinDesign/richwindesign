@@ -67,3 +67,12 @@
 
 /* Layout-Raster: Inhalt beginnt im gemeinsamen Abstand zur Header-Trennlinie */
 .design-tools-page main > .intro:first-child > h1:first-child{margin-top:0}
+
+/* Einheitliche deutsche Dateiauswahl */
+.design-tools-page .rd-file{position:relative;display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;max-width:100%;min-width:0}
+.design-tools-page .rd-file-input{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap;border:0;opacity:0}
+.design-tools-page .rd-file .rd-file-button,.design-tools-page .mt-upload .rd-file .rd-file-button,.design-tools-page .pdf-upload .rd-file .rd-file-button{display:inline-flex;align-items:center;justify-content:center;min-height:44px;margin:0;padding:8px 16px;border:1px solid var(--line);border-radius:8px;background:var(--panel);color:var(--text);font:inherit;font-weight:600;cursor:pointer}
+.design-tools-page .rd-file .rd-file-button:hover{border-color:var(--accent)}
+.design-tools-page .rd-file-input:focus-visible+.rd-file-button{outline:3px solid var(--focus);outline-offset:3px}
+.design-tools-page .rd-file-name{min-width:0;color:var(--muted);font-size:.92rem;overflow-wrap:anywhere}
+.design-tools-page .pdf-upload .rd-file{justify-content:center}
