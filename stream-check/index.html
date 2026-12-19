@@ -3,7 +3,7 @@
 <head>
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <meta charset="utf-8">
-<title>Stream-Check</title>
+<title>Stream-Check</title><link rel="stylesheet" href="/assets/css/rd-header.css">
 <meta name="claude:search" content="Browser-Tool für Streamer: Sprech-Coach mit Score (Tempo, Füllwörter, Pausen, Betonung, Pegel, Rauschen, Licht) und Stream-Generalprobe mit Mikro-, Kamera-, Ton- und Verbindungstest plus Checkliste. Es werden keine Aufnahmen gespeichert, nur Nutzungszähler. Eine Transparenz-Seite erklärt alles. Ähnlich wie ein Setup- oder Speech-Analyzer.">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="description" content="Stream-Check von Richwin Design: Teste Stimme, Licht, Mikro, Kamera und Setup, bevor du live gehst. Kostenlos, im Browser, ohne Aufnahmen zu speichern.">
@@ -71,12 +71,12 @@ html.embedded-stream{padding:0;min-height:0;background:var(--card);overflow-x:hi
 :root[data-theme="light"]{--bg:#f3f7f7;--card:#fff;--c2:#e9f1f1;--ink:#10292c;--mute:#2f4a4d;--line:#5f7c7f;--acc:#06473f;--accfg:#fff;--vio:#06473f;--track:#d5e3e4}
 @media(prefers-color-scheme:light){:root:not([data-theme="dark"]){--bg:#f3f7f7;--card:#fff;--c2:#e9f1f1;--ink:#10292c;--mute:#2f4a4d;--line:#5f7c7f;--acc:#06473f;--accfg:#fff;--vio:#06473f;--track:#d5e3e4}}
 body{font-family:"Manrope",Arial,sans-serif}
-.rd-brand{display:inline-flex;flex-direction:column;gap:3px;text-decoration:none;color:var(--ink);line-height:1.05}.rd-brand-wordmark{font-size:20px;font-weight:400;letter-spacing:-.3px}.rd-brand-wordmark b{font-weight:700}.rd-brand-area{font-size:12px;font-weight:700;letter-spacing:.6px;line-height:1;color:var(--acc)}
+:root{--rd-header-line:var(--line)}.rd-header .rd-wordmark{color:var(--ink)}.rd-header .rd-wordmark-area{color:var(--acc)}
 </style>
 </head>
 <body>
+<header class="rd-header topline"><div class="rd-header-inner"><a href="/" class="rd-wordmark" aria-label="RichwinDesign Tools – zur Startseite richwindesign.com"><b>Richwin</b>Design<span class="rd-wordmark-area">Tools</span></a><button class="sub" id="theme" type="button" aria-label="Farbschema wechseln">◐ Design wechseln</button></div></header>
 <main>
-<div class="topline"><a href="/" class="rd-brand" aria-label="RichwinDesign Tools – zur Startseite richwindesign.com"><span class="rd-brand-wordmark"><b>Richwin</b>Design</span><span class="rd-brand-area">Tools</span></a><button class="sub" id="theme" type="button" aria-label="Farbschema wechseln">◐ Design wechseln</button></div>
 <h1>Stream-Check</h1>
 <p class="lead">Teste Stimme, Bild, Technik und Setup, bevor du live gehst. Jedes Ergebnis kommt mit einer Erklärung und einem konkreten Tipp.</p>
 <div class="pills"><span>läuft im Browser</span><span>keine Aufnahmen gespeichert</span><span>alles offen erklärt</span></div>

@@ -444,11 +444,11 @@ if (activePage === "kontakt") {
     <div class="header-inner">
 
       <a
-        class="header-logo"
+        class="header-logo rd-wordmark"
         href="${logoDestination}"
         aria-label="Zur Bereichsübersicht"
       >
-        <span class="wordmark-richwin">Richwin</span>Design${logoArea ? `<span class="header-logo-area">${logoArea}</span>` : ""}
+        <span class="wordmark-richwin">Richwin</span>Design${logoArea ? `<span class="header-logo-area rd-wordmark-area">${logoArea}</span>` : ""}
       </a>
 
       <nav class="main-nav" aria-label="Hauptnavigation">

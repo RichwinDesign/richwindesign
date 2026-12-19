@@ -59,9 +59,9 @@
 .stream-sources li{font-size:.95rem}
 @media(max-width:540px){.stream-swatches{grid-template-columns:repeat(2,minmax(0,1fr))}.stream-task-list>div{display:grid;gap:4px}.stream-task-list strong{text-align:left}.stream-cta{align-items:flex-start;flex-direction:column}.stream-formats{gap:8px}.stream-formats figure{padding:9px}}
 
-/* Corporate Design: Logo „RichwinDesign / Journal“ */
-.rd-brand{display:flex;flex-direction:column;gap:3px;line-height:1.05}
-header .rd-brand a{text-decoration:none}
-header .rd-brand-wordmark{font-size:20px;font-weight:400;letter-spacing:-.3px;color:var(--fg)}
-header .rd-brand-wordmark b{font-weight:700}
-header a.rd-brand-area{font-size:12px;font-weight:700;letter-spacing:.6px;line-height:1;color:var(--accent)}
+/* Corporate Design: Wortmarke „RichwinDesign / Journal“ – Geometrie in /assets/css/rd-header.css */
+:root{--rd-header-line:var(--line)}
+header.rd-header .rd-wordmark{color:var(--fg);font-weight:400}
+header.rd-header .rd-wordmark b{font-weight:700}
+header.rd-header .rd-wordmark a{color:inherit;font-weight:inherit;text-decoration:none}
+header.rd-header a.rd-wordmark-area{color:var(--accent);font-weight:700}
