@@ -11,9 +11,9 @@
 /* HAUPTBEREICH */
 
 .contact-section {
-  max-width: 1200px;
+  max-width: var(--rd-max, 1200px);
   margin: 0 auto;
-  padding: 75px 32px 110px;
+  padding: var(--rd-top, 55px) var(--rd-pad, 32px) 110px;
 }
 
 /* SEITENÜBERSCHRIFT */
@@ -196,7 +196,7 @@
 @media (max-width: 700px) {
 
   .contact-section {
-    padding: 50px 20px 80px;
+    padding: var(--rd-top, 50px) var(--rd-pad, 20px) 80px;
   }
 
   .contact-heading {
