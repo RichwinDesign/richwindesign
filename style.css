@@ -1,3 +1,4 @@
+@import url("assets/css/rd-header.css");
 /* =========================================
    RICHWINDESIGN CORPORATE DESIGN – SCHRIFT & FARBEN
    Manrope lokal (SIL OFL 1.1), keine externen Schriftdateien.
@@ -5746,27 +5747,7 @@ body:has(.portal-overview) {
   }
 }
 
-/* Wortmarke auf derselben Grundlinie wie die Menüpunkte */
-@media (min-width: 951px) {
-  .site-header .header-logo {
-    top: 1.5px;
-  }
-}
-
-/* Untertitel der Wortmarke – einheitlich mit Tools und Journal */
-.site-header .header-logo-area {
-  position: absolute;
-  left: 0;
-  top: 100%;
-  margin-top: 3px;
-  font-family: var(--font-brand);
-  font-size: 12px;
-  font-weight: 700;
-  letter-spacing: .6px;
-  line-height: 1;
-  white-space: nowrap;
-  text-shadow: none;
-}
+/* Wortmarke und Untertitel: gemeinsame Regeln in assets/css/rd-header.css */
 
 body[data-page="portale"] .site-header .header-logo-area { color: #CFCAC2; }
 

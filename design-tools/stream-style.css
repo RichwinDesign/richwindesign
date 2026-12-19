@@ -58,9 +58,9 @@
 @media (min-width:481px) and (max-width:850px){.design-tools-page .tool-navigation{grid-template-columns:repeat(4,minmax(0,1fr))}}
 
 
-/* Corporate Design: Logo „RichwinDesign / Tools“ */
-.design-tools-page .rd-brand{display:inline-flex;flex-direction:column;gap:3px;text-decoration:none;color:var(--text);line-height:1.05}
-.design-tools-page .rd-brand-wordmark{font-size:20px;font-weight:400;letter-spacing:-.3px}
-.design-tools-page .rd-brand-wordmark b{font-weight:700}
-.design-tools-page .rd-brand-area{font-size:12px;font-weight:700;letter-spacing:.6px;line-height:1;color:var(--accent)}
-.design-tools-page .rd-brand:focus-visible{outline:3px solid var(--focus);outline-offset:4px;border-radius:4px}
+/* Corporate Design: Wortmarke „RichwinDesign / Tools“ – Geometrie in /assets/css/rd-header.css */
+.design-tools-page{--rd-header-line:var(--line)}
+.design-tools-page header.rd-header{background:transparent}
+.design-tools-page .rd-header .rd-wordmark{color:var(--text)}
+.design-tools-page .rd-header .rd-wordmark-area{color:var(--accent)}
+.design-tools-page .rd-header .rd-wordmark:focus-visible{outline:3px solid var(--focus);outline-offset:4px;border-radius:4px}
