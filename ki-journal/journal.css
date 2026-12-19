@@ -64,4 +64,4 @@
 header .rd-brand a{text-decoration:none}
 header .rd-brand-wordmark{font-size:20px;font-weight:400;letter-spacing:-.3px;color:var(--fg)}
 header .rd-brand-wordmark b{font-weight:700}
-header a.rd-brand-area{font-size:13px;font-weight:700;letter-spacing:.6px;color:var(--accent)}
+header a.rd-brand-area{font-size:12px;font-weight:700;letter-spacing:.6px;line-height:1;color:var(--accent)}
