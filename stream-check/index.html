@@ -64,11 +64,19 @@ html{min-height:100%;background:var(--bg)}body{min-height:100vh;background-attac
 
 /* Inline tool view: no duplicate page header, theme controls, or footer. */
 html.embedded-stream{padding:0;min-height:0;background:var(--card);overflow-x:hidden}html.embedded-stream body{min-height:0;background:var(--card);background-attachment:initial}html.embedded-stream main{display:flow-root;width:100%;max-width:none;padding:0;margin:0}html.embedded-stream .topline,html.embedded-stream h1,html.embedded-stream .pills,html.embedded-stream .sc-footer{display:none!important}html.embedded-stream .lead{max-width:none;font-size:1rem}html.embedded-stream .tabs{margin:16px 0}html.embedded-stream .tabs button{white-space:normal;min-width:0;padding:10px 6px}html.embedded-stream .box{padding:0;background:transparent;border:0;border-radius:0;margin-bottom:12px}html.embedded-stream .box+.box{border-top:1px solid var(--line);padding-top:16px;margin-top:18px}html.embedded-stream .device-grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr))}html.embedded-stream .grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr))}html.embedded-stream .ring{max-width:100%}
+
+/* Corporate Design: RichwinDesign Tools – Petrol-Grund, Türkis-Akzent, Manrope lokal. */
+@font-face{font-family:"Manrope";src:url("/assets/fonts/manrope/Manrope-Variable-latin.woff") format("woff");font-weight:200 800;font-style:normal;font-display:swap}
+:root{--bg:#0a1416;--card:#0f1f22;--c2:#15292d;--ink:#eef6f6;--mute:#c9dcdd;--line:#6f8e91;--acc:#4FD1C5;--accfg:#06201d;--vio:#8FD3D8;--track:#1d3438}
+:root[data-theme="light"]{--bg:#f3f7f7;--card:#fff;--c2:#e9f1f1;--ink:#10292c;--mute:#2f4a4d;--line:#5f7c7f;--acc:#06473f;--accfg:#fff;--vio:#06473f;--track:#d5e3e4}
+@media(prefers-color-scheme:light){:root:not([data-theme="dark"]){--bg:#f3f7f7;--card:#fff;--c2:#e9f1f1;--ink:#10292c;--mute:#2f4a4d;--line:#5f7c7f;--acc:#06473f;--accfg:#fff;--vio:#06473f;--track:#d5e3e4}}
+body{font-family:"Manrope",Arial,sans-serif}
+.rd-brand{display:inline-flex;flex-direction:column;gap:3px;text-decoration:none;color:var(--ink);line-height:1.05}.rd-brand-wordmark{font-size:20px;font-weight:400;letter-spacing:-.3px}.rd-brand-wordmark b{font-weight:700}.rd-brand-area{font-size:13px;font-weight:700;letter-spacing:.6px;color:var(--acc)}
 </style>
 </head>
 <body>
 <main>
-<div class="topline"><a href="/" style="color:var(--mute)">← richwindesign.com</a><button class="sub" id="theme" type="button" aria-label="Farbschema wechseln">◐ Design wechseln</button></div>
+<div class="topline"><a href="/" class="rd-brand" aria-label="RichwinDesign Tools – zur Startseite richwindesign.com"><span class="rd-brand-wordmark"><b>Richwin</b>Design</span><span class="rd-brand-area">Tools</span></a><button class="sub" id="theme" type="button" aria-label="Farbschema wechseln">◐ Design wechseln</button></div>
 <h1>Stream-Check</h1>
 <p class="lead">Teste Stimme, Bild, Technik und Setup, bevor du live gehst. Jedes Ergebnis kommt mit einer Erklärung und einem konkreten Tipp.</p>
 <div class="pills"><span>läuft im Browser</span><span>keine Aufnahmen gespeichert</span><span>alles offen erklärt</span></div>
@@ -226,7 +234,7 @@ function render(el,lt,session){
 var prev=null;try{prev=JSON.parse(localStorage.getItem("sc_score"))}catch(e){}if(prev&&typeof prev.score==="number")$("#compare").textContent="Letzter gespeicherter Score: "+prev.score+" · Veränderung: "+(score-prev.score);
 $("#again").onclick=function(){$("#go").focus();$("#coach").scrollIntoView({behavior:"smooth"})};
 $("#saveScore").onclick=function(){try{localStorage.setItem("sc_score",JSON.stringify({score:score}));$("#compare").textContent="Score lokal gespeichert."}catch(e){$("#compare").textContent="Speichern nicht möglich."}};
-$("#exportScore").onclick=function(){var cv=document.createElement("canvas");cv.width=1080;cv.height=600;var x=cv.getContext("2d");x.fillStyle="#17161f";x.fillRect(0,0,1080,600);x.fillStyle="#c8f542";x.font="bold 180px system-ui";x.textAlign="center";x.fillText(score,540,340);x.fillStyle="#f3f2fa";x.font="bold 48px system-ui";x.fillText("Mein Stream-Score",540,130);x.font="30px system-ui";x.fillText("richwindesign.com/stream-check/",540,490);var a=document.createElement("a");a.download="stream-score.png";a.href=cv.toDataURL("image/png");a.click()};
+$("#exportScore").onclick=function(){var cv=document.createElement("canvas");cv.width=1080;cv.height=600;var x=cv.getContext("2d");x.fillStyle="#0f1f22";x.fillRect(0,0,1080,600);x.fillStyle="#4FD1C5";x.font="bold 180px Manrope, Arial, sans-serif";x.textAlign="center";x.fillText(score,540,340);x.fillStyle="#eef6f6";x.font="bold 48px Manrope, Arial, sans-serif";x.fillText("Mein Stream-Score",540,130);x.font="30px Manrope, Arial, sans-serif";x.fillText("richwindesign.com/stream-check/",540,490);var a=document.createElement("a");a.download="stream-score.png";a.href=cv.toDataURL("image/png");a.click()};
 track("rec");out.scrollIntoView({behavior:"smooth",block:"start"});
 }
 

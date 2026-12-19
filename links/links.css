@@ -1,10 +1,11 @@
+@font-face{font-family:"Manrope";src:url("../assets/fonts/manrope/Manrope-Variable-latin.woff") format("woff");font-weight:200 800;font-style:normal;font-display:swap}
 /* =========================================================
    RICHWINDESIGN – LINKS V20 · FULL-PAGE SPOTLIGHT
    Originalhintergrund + bewegte Aurora aus V19 bleiben.
    Maus-Spotlight jetzt auf der gesamten sichtbaren Seite.
    Nur links/links.html und links/links.css.
    ========================================================= */
-:root { color-scheme: dark; font-family: Arial, Helvetica, sans-serif; }
+:root { color-scheme: dark; font-family: "Manrope", Arial, Helvetica, sans-serif; }
 * { box-sizing: border-box; }
 html { min-height: 100%; }
 body {
@@ -19,7 +20,7 @@ body {
     linear-gradient(#090b10, #090b10);
   background-attachment: fixed;
   color: #f7f7fa;
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: "Manrope", Arial, Helvetica, sans-serif;
 }
 /* Die neue Ebene liegt ueber dem Original-Hintergrund, unter dem Kasten. */
 .page-spotlight {
@@ -100,10 +101,10 @@ body {
 .link-title {
   margin: 16px 0 34px;
   color: #f5f2f8;
-  font-family: system-ui, sans-serif;
+  font-family: "Manrope", Arial, sans-serif;
   font-size: 37px;
-  font-weight: 700;
-  text-transform: uppercase;
+  font-weight: 400;
+  text-transform: none;
   line-height: 1.2;
   letter-spacing: normal;
   text-align: center;

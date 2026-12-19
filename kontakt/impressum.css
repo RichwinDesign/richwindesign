@@ -22,7 +22,7 @@
 
 .legal-eyebrow {
   margin: 0 0 18px;
-  color: #85c9e5;
+  color: #86cbd1;
   font-size: 11px;
   font-weight: 700;
   letter-spacing: 2px;
@@ -36,7 +36,7 @@
 }
 
 .legal-heading h1 span {
-  color: #85c9e5;
+  color: #86cbd1;
 }
 
 .legal-heading > p:last-child {
@@ -50,7 +50,7 @@
 .legal-card {
   max-width: 760px;
   padding: 40px;
-  border: 1px solid rgba(111, 182, 217, .32);
+  border: 1px solid rgba(111, 188, 195, .32);
   border-radius: 14px;
   background: linear-gradient(
     145deg,
@@ -60,7 +60,7 @@
   );
   box-shadow:
     0 18px 45px rgba(0, 0, 0, .25),
-    0 0 25px rgba(111, 182, 217, .035);
+    0 0 25px rgba(111, 188, 195, .035);
 }
 
 .legal-block h2 {
@@ -78,7 +78,7 @@
 }
 
 .legal-block a {
-  color: #85c9e5;
+  color: #86cbd1;
   text-decoration: none;
   overflow-wrap: anywhere;
   transition: color .2s ease;
@@ -91,7 +91,7 @@
 
 .legal-block .legal-reference {
   margin-bottom: 10px;
-  color: #85c9e5;
+  color: #86cbd1;
   font-size: 13px;
 }
 
@@ -102,7 +102,7 @@
   margin: 32px 0;
   background: linear-gradient(
     90deg,
-    rgba(111, 182, 217, .38),
+    rgba(111, 188, 195, .38),
     transparent
   );
 }

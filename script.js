@@ -3,7 +3,9 @@ if (!document.querySelector('link[rel~="icon"]')) {
   const icon = document.createElement('link');
   icon.rel = 'icon';
   icon.type = 'image/svg+xml';
-  icon.href = new URL('favicon.svg', document.currentScript.src).href;
+  /* Portale nutzen ihr eigenes Portal-Symbol, alle anderen Bereiche das „R.“ von RichwinDesign. */
+  const isPortalArea = /(^|\/)portale(\.html|\/)/.test(window.location.pathname);
+  icon.href = new URL(isPortalArea ? 'portale/favicon-portal.svg' : 'favicon.svg', document.currentScript.src).href;
   document.head.append(icon);
 }
 
