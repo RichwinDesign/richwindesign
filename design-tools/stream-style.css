@@ -4,7 +4,7 @@
 :root.design-tools-page {color-scheme:dark;--bg:#0a1416;--panel:#0f1f22;--control:#15292d;--text:#eef6f6;--muted:#c9dcdd;--line:#6f8e91;--accent:#4FD1C5;--accent-ink:#06201d;--focus:#8FD3D8;--good:#79efb8;--bad:#ff9da8;min-height:100%;background:var(--bg);scrollbar-gutter:stable}
 :root.design-tools-page.light {color-scheme:light;--bg:#f3f7f7;--panel:#fff;--control:#e9f1f1;--text:#10292c;--muted:#2f4a4d;--line:#5f7c7f;--accent:#06473f;--accent-ink:#fff;--focus:#06473f;--good:#00563b;--bad:#9b1230}
 .design-tools-page body {min-height:100vh;font:16px/1.55 "Manrope",Arial,sans-serif;background:radial-gradient(60rem 30rem at 85% -10%,color-mix(in srgb,var(--focus) 28%,transparent),transparent),radial-gradient(40rem 24rem at -10% 10%,color-mix(in srgb,var(--accent) 14%,transparent),transparent),var(--bg);background-attachment:fixed}
-.design-tools-page main {max-width:1060px;margin:auto;padding:28px 16px 64px}
+.design-tools-page main {max-width:var(--rd-max);margin:auto;padding:var(--rd-top) var(--rd-pad) 64px}
 .design-tools-page a {color:var(--muted)}
 .topline {display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
 .design-tools-page h1 {font-size:clamp(2.4rem,9vw,4.2rem);line-height:.98;margin:10px 0;font-weight:800;letter-spacing:-.035em}
@@ -64,3 +64,6 @@
 .design-tools-page .rd-header .rd-wordmark{color:var(--text)}
 .design-tools-page .rd-header .rd-wordmark-area{color:var(--accent)}
 .design-tools-page .rd-header .rd-wordmark:focus-visible{outline:3px solid var(--focus);outline-offset:4px;border-radius:4px}
+
+/* Layout-Raster: Inhalt beginnt im gemeinsamen Abstand zur Header-Trennlinie */
+.design-tools-page main > .intro:first-child > h1:first-child{margin-top:0}

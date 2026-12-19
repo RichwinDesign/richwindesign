@@ -4,9 +4,9 @@
    ========================================= */
 
 .about-page {
-  max-width: 1200px;
+  max-width: var(--rd-max, 1200px);
   margin: 0 auto;
-  padding: 76px 32px 105px;
+  padding: var(--rd-top, 55px) var(--rd-pad, 32px) 105px;
   overflow-x: clip;
 }
 
@@ -699,7 +699,7 @@
 @media (max-width: 700px) {
 
   .about-page {
-    padding: 50px 20px 80px;
+    padding: var(--rd-top, 50px) var(--rd-pad, 20px) 80px;
   }
 
   .about-hero {

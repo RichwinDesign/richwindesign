@@ -1,13 +1,11 @@
+@import url("rd-layout.css");
+
 /* ==========================================================
    RICHWINDESIGN – GEMEINSAME WORTMARKE UND HEADER-GEOMETRIE
    Referenz ist der Portfolio-Header. Gilt für alle Bereiche:
    Portfolio, Portale, Genealogie, Design-Tools, Stream-Check, Journal.
    Nur Untertitel und Bereichsfarben unterscheiden sich.
    ========================================================== */
-
-html {
-  scrollbar-gutter: stable;
-}
 
 /* Header-Rahmen für Bereiche ohne zentralen Seiten-Header */
 header.rd-header {
@@ -26,10 +24,10 @@ header.rd-header {
   align-items: center;
   justify-content: space-between;
   gap: 9px 18px;
-  max-width: 1200px;
-  min-height: 72px;
+  max-width: var(--rd-max);
+  min-height: var(--rd-header-h);
   margin: 0 auto;
-  padding: 0 32px;
+  padding: 0 var(--rd-pad);
 }
 
 /* Wortmarke: Schrift, Größe, Gewicht, Laufweite, Zeilenhöhe, Grundlinie */
@@ -73,7 +71,7 @@ header.rd-header {
     flex-wrap: wrap;
     align-items: flex-start;
     min-height: 0;
-    padding: 12px 20px;
+    padding: 12px var(--rd-pad);
   }
 
   .rd-wordmark {

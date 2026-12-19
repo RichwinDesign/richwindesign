@@ -1,0 +1,37 @@
+/* ==========================================================
+   RICHWINDESIGN – GEMEINSAMES LAYOUT-RASTER
+   Zentrale Werte für alle Bereiche. Referenz ist das Portfolio.
+   Bereichsfarben, Navigationen und inhaltliche Layouts bleiben
+   in den jeweiligen Dateien.
+   ========================================================== */
+
+:root {
+  --rd-max: 1200px;          /* maximale Breite inkl. Außenabstand */
+  --rd-pad: 32px;            /* linker und rechter Außenabstand */
+  --rd-header-h: 72px;       /* Header-Höhe auf Desktop (ohne Trennlinie) */
+  --rd-top: 55px;            /* Abstand Header-Trennlinie → Seiteninhalt */
+}
+
+/* Einziger Layout-Breakpoint für Header und Inhaltsraster */
+@media (max-width: 950px) {
+  :root {
+    --rd-pad: 20px;
+    --rd-top: 50px;
+  }
+}
+
+/* Kein horizontales Springen beim Seitenwechsel */
+html {
+  scrollbar-gutter: stable;
+}
+
+/* Hilfsklasse für zentrierte Inhaltsbereiche */
+.rd-container {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: var(--rd-max);
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: var(--rd-pad);
+  padding-right: var(--rd-pad);
+}

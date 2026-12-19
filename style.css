@@ -5757,3 +5757,42 @@ body[data-page="genealogie"] .site-header .header-logo {
   text-shadow: none;
 }
 body[data-page="genealogie"] .site-header .header-logo-area { color: #d8b890; }
+
+/* ==========================================================
+   GEMEINSAMES LAYOUT-RASTER
+   Werte zentral in assets/css/rd-layout.css (--rd-max, --rd-pad,
+   --rd-header-h, --rd-top). Gilt für Portfolio, Über mich, Kontakt,
+   Portale und Genealogie.
+   ========================================================== */
+.header-inner {
+  max-width: var(--rd-max);
+  min-height: var(--rd-header-h);
+  padding-left: var(--rd-pad);
+  padding-right: var(--rd-pad);
+}
+
+.intro-inner,
+.portfolio-overview,
+.portfolio-back-nav,
+.portal-intro-inner,
+.portal-overview,
+.portal-note,
+.portal-detail-hero-inner,
+.portal-detail-navigation,
+.portal-detail-content,
+.genealogy-page {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: var(--rd-max);
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: var(--rd-pad);
+  padding-right: var(--rd-pad);
+}
+
+/* Abstand zwischen Header-Trennlinie und Seiteninhalt */
+.intro-section .intro-inner,
+.portal-intro-inner,
+.genealogy-page {
+  padding-top: var(--rd-top);
+}
