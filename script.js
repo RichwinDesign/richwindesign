@@ -351,9 +351,8 @@ document.addEventListener("DOMContentLoaded", () => {
 
   function navLink(label, target, key) {
 
-    const active = activePage === "ueber-mich"
-      ? key === "portfolio"
-      : activePage === key;
+    // Nur der Menüpunkt der aktuellen Seite ist aktiv.
+    const active = activePage === key;
 
     return `
       <a
@@ -434,6 +433,13 @@ if (activePage === "kontakt") {
   logoDestination = backDestination || homeURL;
 }
 
+  /* Untertitel der Wortmarke je Bereich, analog zu Tools und Journal. */
+  const logoArea = activePage === "portale"
+    ? "Portale"
+    : activePage === "genealogie"
+      ? "Hobby"
+      : "";
+
   header.innerHTML = `
     <div class="header-inner">
 
@@ -442,7 +448,7 @@ if (activePage === "kontakt") {
         href="${logoDestination}"
         aria-label="Zur Bereichsübersicht"
       >
-        <span class="wordmark-richwin">Richwin</span>Design
+        <span class="wordmark-richwin">Richwin</span>Design${logoArea ? `<span class="header-logo-area">${logoArea}</span>` : ""}
       </a>
 
       <nav class="main-nav" aria-label="Hauptnavigation">

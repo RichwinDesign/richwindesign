@@ -62,5 +62,5 @@
 .design-tools-page .rd-brand{display:inline-flex;flex-direction:column;gap:3px;text-decoration:none;color:var(--text);line-height:1.05}
 .design-tools-page .rd-brand-wordmark{font-size:20px;font-weight:400;letter-spacing:-.3px}
 .design-tools-page .rd-brand-wordmark b{font-weight:700}
-.design-tools-page .rd-brand-area{font-size:13px;font-weight:700;letter-spacing:.6px;color:var(--accent)}
+.design-tools-page .rd-brand-area{font-size:12px;font-weight:700;letter-spacing:.6px;line-height:1;color:var(--accent)}
 .design-tools-page .rd-brand:focus-visible{outline:3px solid var(--focus);outline-offset:4px;border-radius:4px}
