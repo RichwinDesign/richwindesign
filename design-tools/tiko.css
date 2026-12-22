@@ -1,5 +1,7 @@
-/* Tiko: isolated from tools and page layout. */
-#tiko-assistant{--tiko-sheet:url("./tiko-sheet.webp");position:fixed;right:max(12px,env(safe-area-inset-right));bottom:max(12px,env(safe-area-inset-bottom));display:flex;align-items:flex-end;gap:6px;max-width:calc(100vw - 24px);z-index:35;pointer-events:none;color:var(--text);font-family:inherit}
+/* Tiko: fixed widget; the sibling toggle remains available when the assistant is hidden. */
+#tiko-widget{position:fixed;right:max(12px,env(safe-area-inset-right));bottom:max(12px,env(safe-area-inset-bottom));display:flex;flex-direction:column;align-items:flex-end;gap:4px;max-width:calc(100vw - 24px);z-index:35;pointer-events:none;color:var(--text);font-family:inherit}
+#tiko-assistant{--tiko-sheet:url("./tiko-sheet.webp");position:relative;display:flex;align-items:flex-end;gap:6px;max-width:100%;pointer-events:none;color:var(--text);font-family:inherit}
+#tiko-widget [hidden]{display:none!important}
 #tiko-assistant *{box-sizing:border-box}
 #tiko-assistant button{font:inherit;pointer-events:auto}
 #tiko-assistant .cat-button{border:0;background:transparent;padding:0;position:relative;flex:0 0 auto;width:120px;height:120px;display:grid;place-items:center;min-height:0;overflow:visible}
@@ -11,9 +13,11 @@
 #tiko-assistant .tiko-actions button,#tiko-assistant .tiko-close{padding:4px 8px;min-height:32px;font-size:12px;border:0;background:transparent;color:var(--muted)}
 #tiko-assistant .tiko-close{font-size:20px;line-height:1}
 #tiko-assistant .tiko-actions button:hover,#tiko-assistant .tiko-close:hover{color:var(--accent);text-decoration:underline}
-#tiko-toggle{font-size:.82rem;margin-top:10px}
+#tiko-toggle{font-size:.82rem;font-weight:600;line-height:1.35;margin:0;padding:7px 12px;min-height:44px;border:1px solid var(--line);border-radius:999px;color:var(--text);background:var(--panel);box-shadow:0 2px 8px #0002;pointer-events:auto}
+#tiko-toggle:hover{border-color:var(--accent);color:var(--accent)}
+#tiko-toggle:focus-visible{outline:2px solid var(--focus);outline-offset:3px}
 #tiko-assistant .cat{background-image:var(--tiko-sheet)}
-@media(max-width:600px){#tiko-assistant{right:max(6px,env(safe-area-inset-right));bottom:max(8px,env(safe-area-inset-bottom));gap:4px;max-width:calc(100vw - 12px)}#tiko-assistant .cat-button{width:78px;height:78px}#tiko-assistant .tiko-bubble{padding:9px 10px;margin-bottom:5px;max-width:min(242px,calc(100vw - 100px))}#tiko-assistant .tiko-message{font-size:12px}#tiko-assistant .confetti{width:4px;height:6px}#tiko-assistant .question{font-size:calc(var(--size)*.65)}#tiko-assistant .spark{font-size:12px}}
+@media(max-width:600px){#tiko-widget{right:max(6px,env(safe-area-inset-right));bottom:max(8px,env(safe-area-inset-bottom));max-width:calc(100vw - 12px)}#tiko-assistant{gap:4px;max-width:100%}#tiko-assistant .cat-button{width:78px;height:78px}#tiko-assistant .tiko-bubble{padding:9px 10px;margin-bottom:5px;max-width:min(242px,calc(100vw - 100px))}#tiko-assistant .tiko-message{font-size:12px}#tiko-assistant .confetti{width:4px;height:6px}#tiko-assistant .question{font-size:calc(var(--size)*.65)}#tiko-assistant .spark{font-size:12px}}
 @media(prefers-reduced-motion:reduce){#tiko-assistant .cat{animation:none!important}#tiko-assistant .blink,#tiko-assistant .fx{display:none!important}}
 #tiko-assistant .cat{position:relative;width:100%;height:100%;background-image:var(--tiko-sheet);background-size:300% 200%;background-repeat:no-repeat;transform-origin:50% 92%;will-change:transform}
 #tiko-assistant .cat.neutral{background-position:0 0;animation:tiko-breathe 3.8s ease-in-out infinite}

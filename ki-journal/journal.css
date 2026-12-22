@@ -69,3 +69,27 @@ header.rd-header a.rd-wordmark-area{color:var(--accent);font-weight:700}
 /* Layout-Raster: Inhalt beginnt im gemeinsamen Abstand zur Header-Trennlinie */
 main > :first-child{margin-top:0;padding-top:0}
 main > :first-child > :first-child{margin-top:0}
+
+/* Journal-Übersicht: eine echte, vollständig anklickbare Verlinkung je Kachel. */
+.cards .journal-linked-card { display: block; }
+.journal-linked-card > .journal-card-link {
+  display:flex;
+  flex-direction:column;
+  height:100%;
+  color:var(--fg);
+  text-decoration:none;
+}
+.journal-linked-card.featured > .journal-card-link {
+  display:grid;
+  grid-template-columns:1.1fr 1fr;
+  align-items:center;
+}
+.journal-card-link > .copy { flex:1; }
+.journal-card-link h2,.journal-card-link .card-cta { color:var(--accent); }
+.journal-card-link .card-cta { margin-top:auto; padding-top:8px; }
+.journal-linked-card > .journal-card-link:hover { text-decoration:none; }
+.journal-card-link:hover h2,.journal-card-link:hover .card-cta { text-decoration:underline; }
+.journal-linked-card:focus-within { outline:3px solid var(--accent); outline-offset:4px; }
+@media(max-width:760px) {
+  .journal-linked-card.featured > .journal-card-link { grid-template-columns:1fr; }
+}
