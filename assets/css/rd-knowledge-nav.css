@@ -1,0 +1,65 @@
+/* Eigene Bereichsnavigation nur für Journal, Design-Tools und Tutorials.
+   Das Portfolio-Menü, die Wortmarke und das gemeinsame Raster bleiben unverändert. */
+header.rd-header .rd-knowledge-header {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  align-items: center;
+}
+header.rd-header .rd-knowledge-header > .rd-wordmark {
+  justify-self: start;
+}
+header.rd-header .rd-knowledge-header > #theme {
+  justify-self: end;
+  max-width: 100%;
+  white-space: normal;
+}
+header.rd-header .rd-knowledge-nav {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(18px, 2.5vw, 32px);
+  min-width: 0;
+  white-space: nowrap;
+}
+header.rd-header .rd-knowledge-nav a {
+  position: relative;
+  padding: 12px 0;
+  color: var(--fg, var(--text));
+  font-family: "Manrope", Arial, sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.5;
+  text-decoration: none;
+}
+header.rd-header .rd-knowledge-nav a:hover,
+header.rd-header .rd-knowledge-nav a[aria-current] {
+  color: var(--accent);
+}
+header.rd-header .rd-knowledge-nav a[aria-current]::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 5px;
+  height: 2px;
+  background: var(--accent);
+  border-radius: 2px;
+}
+header.rd-header .rd-knowledge-nav a:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+@media (max-width: 950px) {
+  header.rd-header .rd-knowledge-header {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 8px 12px;
+  }
+  header.rd-header .rd-knowledge-header > .rd-wordmark { grid-area: 1 / 1; }
+  header.rd-header .rd-knowledge-header > #theme { grid-area: 1 / 2; }
+  header.rd-header .rd-knowledge-nav {
+    grid-area: 2 / 1 / 3 / -1;
+    gap: clamp(16px, 5vw, 28px);
+  }
+  header.rd-header .rd-knowledge-nav a { font-size: 13px; }
+}
