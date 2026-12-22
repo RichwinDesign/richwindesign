@@ -8,7 +8,6 @@
   const navigation = document.querySelector('.tool-navigation');
   const toolButtons = [...navigation.querySelectorAll('[data-tool]')];
   const mobile = matchMedia('(max-width: 600px)');
-  const storageKey = 'rwd-tiko-hidden';
   const tips = {
     stream: 'Teste Bild und Ton vor dem Stream. Die Stream-Check-Daten bleiben in deinem Browser.',
     'overlay-maker': 'Lass für wichtige Stream-Elemente etwas Abstand zum Bildrand. Prüfe das Overlay in der tatsächlichen Auflösung.',
@@ -29,7 +28,6 @@
   const seen = new Set();
   let active = null, state = 'neutral', idleTimer, returnTimer, errorTimer, resumeBubble = false;
   let hidden = false;
-  try { hidden = localStorage.getItem(storageKey) === '1'; } catch {}
   function activeTool() { return toolButtons.find(b => b.getAttribute('aria-pressed') === 'true')?.dataset.tool || 'stream'; }
   function tip() { return tips[active] || 'Prüfe dein Ergebnis vor dem Download.'; }
   function setBubble(open) {
@@ -72,21 +70,22 @@
     const current=activeTool();
     if(current===active) return;
     clearTimeout(errorTimer);
+    const entering=active===null;
     active=current;
     const fresh=!seen.has(current);seen.add(current);
     if(hidden)return;
-    pose(fresh&&!mobile.matches?'tip':'neutral',tip());
-    setBubble(fresh&&!mobile.matches);
+    const showTip=fresh&&(entering||!mobile.matches);
+    pose(showTip?'tip':'neutral',tip());
+    setBubble(showTip);
     scheduleIdle();
   }
-  function setHidden(value, persist=true) {
+  function setHidden(value) {
     hidden=value;
     root.hidden=value;
     toggle.textContent=value?'Tiko einblenden':'Tiko ausblenden';
-    toggle.setAttribute('aria-pressed',String(!value));
-    if(persist)try{localStorage.setItem(storageKey,value?'1':'0')}catch{}
+    toggle.setAttribute('aria-expanded',String(!value));
     if(value){clearTimeout(idleTimer);clearTimeout(returnTimer);clearTimeout(errorTimer);fx.replaceChildren();setBubble(false)}
-    else{pose('neutral',tip());setBubble(!mobile.matches);scheduleIdle()}
+    else{pose('neutral',tip());setBubble(true);scheduleIdle()}
   }
   catButton.addEventListener('click',()=>{
     const wasOpen=!bubble.hidden;
@@ -137,8 +136,8 @@
     const a=e.target.closest?.('a[download]');
     if(a&&a.closest('.tool-panel')?.id===active&&a.getAttribute('href'))feedback('success','Schnurr! Dein Download wurde gestartet.');
   });
-  // Small screens start with the bubble closed; users can open it themselves.
+  // A new visit starts with Tiko visible; hiding lasts only for this visit.
   mobile.addEventListener?.('change',()=>{if(mobile.matches)setBubble(false)});
-  root.hidden=hidden;switchTool();
-  if(hidden)setHidden(true,false);else scheduleIdle();
+  window.addEventListener('pageshow',e=>{if(e.persisted)setHidden(false)});
+  root.hidden=false;toggle.hidden=false;switchTool();
 })();
