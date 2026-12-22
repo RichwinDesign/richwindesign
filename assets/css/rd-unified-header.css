@@ -179,24 +179,26 @@ header.rd-unified-header :is(.rd-wordmark,.rd-header-nav > a,.rd-header-actions 
   outline-offset:3px;
   border-radius:4px;
 }
+/* Portal artwork supplies the colors; the surrounding chrome stays neutral.
+   A restrained slate highlight fades into the anthracite page background. */
 body[data-page="portale"] header.rd-unified-header {
-  --rd-nav-accent:#c7b5d8;
-  --rd-nav-edge:#686172;
+  --rd-nav-accent:#d1d6dc;
+  --rd-nav-edge:#535a61;
   background:
-    radial-gradient(ellipse 42% 175% at 15% 50%, #423248 0%, transparent 95%),
-    radial-gradient(ellipse 45% 155% at 85% 50%, #3b3038 0%, transparent 95%),
-    linear-gradient(100deg,#19171e,#17161a 48%,#232027);
-  border-bottom-color:#514856;
+    radial-gradient(ellipse 42% 100% at 20% 0%, rgba(87,105,121,.18), transparent 100%),
+    radial-gradient(ellipse 40% 100% at 82% 0%, rgba(123,128,137,.09), transparent 100%),
+    linear-gradient(to bottom,#20242a 0%,#191c20 55%,#151719 100%);
+  border-bottom-color:#393c40;
 }
-body[data-page="portale"] header.rd-unified-header::after {background:var(--rd-nav-accent);opacity:.12}
+body[data-page="portale"] header.rd-unified-header::after {background:var(--rd-nav-accent);opacity:.08}
 body[data-page="portale"][data-theme="light"] header.rd-unified-header {
-  --rd-nav-accent:#704a80;
-  --rd-nav-edge:#9c8da7;
+  --rd-nav-accent:#4e5965;
+  --rd-nav-edge:#a5adb5;
   background:
-    radial-gradient(ellipse 40% 170% at 18% 50%,#d9cbe1,transparent 95%),
-    radial-gradient(ellipse 45% 150% at 82% 50%,#e0cfd3,transparent 95%),
-    linear-gradient(100deg,#e9e3eb,#eeeaf0,#e5dce5);
-  border-bottom-color:#b9aaba;
+    radial-gradient(ellipse 42% 100% at 20% 0%, rgba(125,145,164,.13), transparent 100%),
+    radial-gradient(ellipse 40% 100% at 82% 0%, rgba(145,151,160,.07), transparent 100%),
+    linear-gradient(to bottom,#e1e4e9 0%,#e9eaee 55%,#efeef2 100%);
+  border-bottom-color:#c5c8cf;
 }
 body[data-theme="light"] header.site-header.rd-unified-header .header-logo,
 body[data-theme="light"] header.site-header.rd-unified-header .rd-header-nav > a {

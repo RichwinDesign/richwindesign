@@ -67,7 +67,7 @@
       window.addEventListener('storage', event => { if (event.key === 'rwd-theme') syncPreference(); });
     }
     const css = document.createElement('link');
-    css.rel = 'stylesheet'; css.href = asset('assets/css/rd-unified-header.css?v=1');
+    css.rel = 'stylesheet'; css.href = asset('assets/css/rd-unified-header.css?v=2');
     document.head.append(css);
     header.classList.add('rd-unified-header');
   }
