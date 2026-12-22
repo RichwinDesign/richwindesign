@@ -5,6 +5,7 @@
   const cat = root.querySelector('.cat'), catButton = root.querySelector('.cat-button');
   const bubble = root.querySelector('.tiko-bubble'), message = root.querySelector('.tiko-message');
   const fx = root.querySelector('.fx'), toggle = document.getElementById('tiko-toggle');
+  const restore = document.getElementById('tiko-restore');
   const navigation = document.querySelector('.tool-navigation');
   const toolButtons = [...navigation.querySelectorAll('[data-tool]')];
   const mobile = matchMedia('(max-width: 600px)');
@@ -82,6 +83,7 @@
   function setHidden(value, persist=true) {
     hidden=value;
     root.hidden=value;
+    if(restore)restore.hidden=!value;
     toggle.textContent=value?'Tiko einblenden':'Tiko ausblenden';
     toggle.setAttribute('aria-pressed',String(!value));
     if(persist)try{localStorage.setItem(storageKey,value?'1':'0')}catch{}
@@ -95,7 +97,8 @@
     else{setBubble(true);pose('tip',tip())}
   });
   root.querySelector('.tiko-close').addEventListener('click',()=>{setBubble(false);pose('neutral',tip())});
-  root.querySelector('.tiko-hide').addEventListener('click',()=>{setHidden(true);toggle.focus({preventScroll:true})});
+  root.querySelector('.tiko-hide').addEventListener('click',()=>{setHidden(true);(restore||toggle).focus({preventScroll:true})});
+  if(restore)restore.addEventListener('click',()=>{setHidden(false);catButton.focus({preventScroll:true})});
   toggle.addEventListener('click',()=>setHidden(!hidden));
   document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!bubble.hidden){setBubble(false);pose('neutral',tip())}});
   for(const name of ['pointerdown','keydown','input','scroll']) document.addEventListener(name,activity,{capture:true,passive:true});
