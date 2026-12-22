@@ -1,0 +1,52 @@
+/* Tiko: isolated from tools and page layout. */
+#tiko-assistant{--tiko-sheet:url("./tiko-sheet.webp");position:fixed;right:max(12px,env(safe-area-inset-right));bottom:max(12px,env(safe-area-inset-bottom));display:flex;align-items:flex-end;gap:6px;max-width:calc(100vw - 24px);z-index:35;pointer-events:none;color:var(--text);font-family:inherit}
+#tiko-assistant *{box-sizing:border-box}
+#tiko-assistant button{font:inherit;pointer-events:auto}
+#tiko-assistant .cat-button{border:0;background:transparent;padding:0;position:relative;flex:0 0 auto;width:120px;height:120px;display:grid;place-items:center;min-height:0;overflow:visible}
+#tiko-assistant .tiko-bubble{position:relative;max-width:270px;min-width:0;background:var(--panel);color:var(--text);border:1px solid var(--accent);border-radius:14px 14px 4px 14px;padding:12px 14px;margin-bottom:15px;box-shadow:0 5px 22px #0003;pointer-events:auto}
+#tiko-assistant .tiko-bubble:after{content:"";position:absolute;width:8px;height:8px;right:-5px;bottom:15px;transform:rotate(45deg);background:var(--panel);border-top:1px solid var(--accent);border-right:1px solid var(--accent)}
+#tiko-assistant .tiko-top{display:flex;align-items:center;justify-content:space-between;gap:8px;color:var(--accent);font-weight:700;font-size:13px}
+#tiko-assistant .tiko-message{margin:5px 0 0;font-size:13px;line-height:1.55;color:var(--text);overflow-wrap:anywhere}
+#tiko-assistant .tiko-actions{display:flex;justify-content:flex-end;gap:5px;margin-top:8px}
+#tiko-assistant .tiko-actions button,#tiko-assistant .tiko-close{padding:4px 8px;min-height:32px;font-size:12px;border:0;background:transparent;color:var(--muted)}
+#tiko-assistant .tiko-close{font-size:20px;line-height:1}
+#tiko-assistant .tiko-actions button:hover,#tiko-assistant .tiko-close:hover{color:var(--accent);text-decoration:underline}
+#tiko-toggle{font-size:.82rem;margin-top:10px}
+#tiko-assistant .cat{background-image:var(--tiko-sheet)}
+@media(max-width:600px){#tiko-assistant{right:max(6px,env(safe-area-inset-right));bottom:max(8px,env(safe-area-inset-bottom));gap:4px;max-width:calc(100vw - 12px)}#tiko-assistant .cat-button{width:78px;height:78px}#tiko-assistant .tiko-bubble{padding:9px 10px;margin-bottom:5px;max-width:min(242px,calc(100vw - 100px))}#tiko-assistant .tiko-message{font-size:12px}#tiko-assistant .confetti{width:4px;height:6px}#tiko-assistant .question{font-size:calc(var(--size)*.65)}#tiko-assistant .spark{font-size:12px}}
+@media(prefers-reduced-motion:reduce){#tiko-assistant .cat{animation:none!important}#tiko-assistant .blink,#tiko-assistant .fx{display:none!important}}
+#tiko-assistant .cat{position:relative;width:100%;height:100%;background-image:var(--tiko-sheet);background-size:300% 200%;background-repeat:no-repeat;transform-origin:50% 92%;will-change:transform}
+#tiko-assistant .cat.neutral{background-position:0 0;animation:tiko-breathe 3.8s ease-in-out infinite}
+#tiko-assistant .cat.tip{background-position:50% 0;clip-path:polygon(0 0,100% 0,100% 25%,94% 25%,94% 44%,100% 44%,100% 100%,0 100%);animation:tiko-idea 1.1s cubic-bezier(.22,.8,.25,1) both,tiko-breathe 3.8s 1.1s ease-in-out infinite}
+#tiko-assistant .cat.success{background-position:100% 0;clip-path:polygon(5% 0,74% 0,74% 27%,72% 27%,72% 43%,79% 45%,79% 100%,4% 100%,4% 45%,10.5% 42%,10.5% 27%,5% 27%);animation:tiko-celebrate 1.15s cubic-bezier(.36,.03,.35,1) both,tiko-breathe 3.8s 1.15s infinite}
+#tiko-assistant .cat.confused{background-position:23% 100%;animation:none}
+#tiko-assistant .cat.sleep{background-position:76% 100%;clip-path:polygon(0 0,60% 0,60% 40%,100% 40%,100% 100%,0 100%);animation:tiko-sleep 3s ease-in-out infinite}
+@keyframes tiko-breathe{0%,100%{transform:scale(1)}50%{transform:scale(1.015,1.035)}}
+@keyframes tiko-idea{0%,100%{transform:translateY(0)}18%{transform:translateY(3%) scale(1.025,.965)}43%{transform:translateY(-8%) scale(.98,1.04)}64%{transform:translateY(0) scale(1.03,.96)}83%{transform:translateY(-2%)}}
+@keyframes tiko-celebrate{0%,100%{transform:translateY(0)}12%{transform:scale(1.07,.92)}38%{transform:translateY(-22px) scale(.96,1.04) rotate(-5deg)}63%{transform:scale(1.07,.94)}80%{transform:translateY(-5px)}}
+@keyframes tiko-confused{0%,100%{transform:rotate(0)}30%,60%{transform:rotate(5deg)}}
+@keyframes tiko-sleep{0%,100%{transform:scale(1)}50%{transform:scale(1.025,1.045) translateY(-1px)}}
+#tiko-assistant .blink{position:absolute;display:none;background:#2c2a2a;border-radius:49%;height:12%;width:11%;top:34.5%;transform:scaleY(0);animation:tiko-blink 5.6s ease infinite;box-shadow:inset 0 -1.5px #171616}
+#tiko-assistant .blink.left{left:39%}#tiko-assistant .blink.right{left:63.2%}#tiko-assistant .cat.neutral .blink{display:block}
+@keyframes tiko-blink{0%,37%,42%,86%,91%,100%{transform:scaleY(0);opacity:0}39%,40%,88%,89%{transform:scaleY(1);opacity:1}}
+#tiko-assistant .fx{position:absolute;inset:0;pointer-events:none;overflow:visible}
+#tiko-assistant .confetti{position:absolute;left:54%;top:38%;width:6px;height:10px;border-radius:1.5px;background:var(--color);opacity:0;animation:tiko-confetti var(--duration) var(--delay) cubic-bezier(.12,.58,.41,1) both}
+@keyframes tiko-confetti{0%{opacity:0;transform:translate(0,0) rotate(0)}8%{opacity:1}37%{opacity:1;transform:translate(var(--x),var(--y)) rotate(var(--r))}85%{opacity:1}100%{opacity:0;transform:translate(calc(var(--x) * 1.12),calc(var(--y) + 115px)) rotate(calc(var(--r) + 210deg))}}
+#tiko-assistant .ray{position:absolute;width:8%;height:2.6%;background:#21a899;border-radius:3px;opacity:0;left:var(--l);top:var(--t);transform-origin:center;animation:tiko-ray 1.05s var(--delay) cubic-bezier(.15,.7,.25,1) both;box-shadow:0 0 8px #21a89945}
+@keyframes tiko-ray{0%{opacity:0;transform:translate(0,0) rotate(var(--angle)) scale(.25)}22%{opacity:1;transform:translate(calc(var(--dx) * .35),calc(var(--dy) * .35)) rotate(var(--angle)) scale(1.2)}45%{opacity:1;transform:translate(calc(var(--dx) * .7),calc(var(--dy) * .7)) rotate(var(--angle)) scale(1)}100%{opacity:0;transform:translate(var(--dx),var(--dy)) rotate(var(--angle)) scale(.45)}}
+#tiko-assistant .idea-glow{position:absolute;top:15.5%;left:76%;width:28%;aspect-ratio:1;border-radius:50%;border:2px solid #46c7b5;box-shadow:0 0 18px #3fc4b34d;opacity:0;animation:tiko-ring 1.3s .25s ease-out 2}
+@keyframes tiko-ring{0%{opacity:0;transform:translate(-50%,-50%) scale(.25)}22%{opacity:.9}100%{opacity:0;transform:translate(-50%,-50%) scale(1.4)}}
+#tiko-assistant .spark{position:absolute;color:var(--accent);font-size:18px;line-height:1;top:12%;left:77%;opacity:0;animation:tiko-spark 1.5s var(--delay) ease-out 2}
+@keyframes tiko-spark{0%{opacity:0;transform:translate(0,0) scale(.2)}25%{opacity:1;transform:translate(calc(var(--dx) * .5),calc(var(--dy) * .5)) scale(1)}100%{opacity:0;transform:translate(var(--dx),var(--dy)) scale(.4) rotate(45deg)}}
+#tiko-assistant .sleep-z{position:absolute;left:67%;top:31%;color:var(--accent);font-size:17px;font-weight:700;opacity:0;animation:tiko-zz 2.7s ease-out infinite;animation-delay:var(--delay,0s)}
+@keyframes tiko-zz{0%{opacity:0;transform:translate(0,10px) scale(.55)}25%{opacity:.95}100%{opacity:0;transform:translate(18px,-42px) scale(1.3)}}
+#tiko-assistant .cat.tip{clip-path:polygon(0 0,70% 0,70% 30%,94% 30%,94% 43%,100% 43%,100% 100%,0 100%)}
+#tiko-assistant .cat.confused{clip-path:polygon(0 0,67% 0,67% 23%,100% 23%,100% 100%,0 100%)}
+#tiko-assistant .idea-emblem{position:absolute;inset:0;background-image:var(--tiko-sheet);background-size:300% 200%;background-position:50% 0;background-repeat:no-repeat;clip-path:polygon(70.5% 0,90% 0,90% 31%,70.5% 31%);transform-origin:76% 16%;animation:tiko-emblem 2.15s ease-in-out infinite}
+@keyframes tiko-emblem{0%{opacity:0;transform:translateY(4px) scale(.15) rotate(-18deg)}22%{opacity:1;transform:translateY(-9px) scale(1.2) rotate(9deg)}43%,68%{opacity:1;transform:translateY(-3px) scale(1) rotate(0)}85%,100%{opacity:0;transform:translateY(-11px) scale(.65) rotate(-6deg)}}
+#tiko-assistant .question{position:absolute;left:var(--left);top:var(--top);font-size:var(--size);font-weight:800;line-height:1;color:var(--accent);text-shadow:0 0 8px #2aa69b30;opacity:0;transform-origin:50% 100%;animation:tiko-question 2.7s var(--delay) ease-in-out infinite}
+@keyframes tiko-question{0%,7%{opacity:0;transform:translateY(9px) scale(.1) rotate(-18deg)}23%{opacity:1;transform:translateY(-2px) scale(1.18) rotate(var(--angle))}39%,65%{opacity:1;transform:translateY(-4px) scale(1) rotate(var(--angle))}90%,100%{opacity:0;transform:translateY(-16px) scale(.7) rotate(var(--angle))}}
+
+#tiko-assistant .fx{transform:scale(.82);transform-origin:center}
+#tiko-assistant .question{font-size:calc(var(--size)*.8)}
+@media(max-width:600px){#tiko-assistant .fx{transform:scale(.65)}#tiko-assistant .question{font-size:calc(var(--size)*.65)}}
