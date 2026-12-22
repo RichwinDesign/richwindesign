@@ -83,10 +83,3 @@ header.rd-header {
     margin-top: 2px;
   }
 }
-
-/* Navigation zwischen Journal, Tutorials und Tools; nur in Wissensbereichen. */
-header.rd-header .rd-knowledge-nav{display:flex;align-items:center;justify-content:center;gap:clamp(12px,2.2vw,28px);flex-wrap:wrap}
-header.rd-header .rd-knowledge-nav a{color:inherit;text-decoration:none;font-size:.92rem;font-weight:600;white-space:nowrap;line-height:1.35;padding:9px 0;border-bottom:2px solid transparent}
-header.rd-header .rd-knowledge-nav a[aria-current="page"]{color:var(--accent);border-bottom-color:currentColor}
-header.rd-header .rd-knowledge-nav a:hover{text-decoration:underline;text-underline-offset:4px}
-@media(max-width:950px){header.rd-header .rd-knowledge-nav{order:3;flex:0 0 100%;justify-content:flex-start;gap:20px}}
