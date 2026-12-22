@@ -76,6 +76,7 @@ body{font-family:"Manrope",Arial,sans-serif}
 /* Layout-Raster: Inhalt beginnt im gemeinsamen Abstand zur Header-Trennlinie */
 main > h1:first-child{margin-top:0}
 </style>
+<link rel="stylesheet" href="/stream-check/workspace.css?v=1">
 </head>
 <body>
 <header class="rd-header topline"><div class="rd-header-inner"><a href="/" class="rd-wordmark" aria-label="RichwinDesign Tools – zur Startseite richwindesign.com"><b>Richwin</b>Design<span class="rd-wordmark-area">Tools</span></a><button class="sub" id="theme" type="button" aria-label="Farbschema wechseln">◐ Design wechseln</button></div></header>
@@ -94,14 +95,14 @@ main > h1:first-child{margin-top:0}
 <div class="box">
 <h2>Wie wirke ich?</h2>
 <p class="mute">Sprich bis zu 2 Minuten frei, zum Beispiel deine Begrüßung. Du kannst früher stoppen.</p>
-<div class="device-grid"><label>Mikrofon<select id="micDevice"><option value="">Standardmikrofon</option></select></label><label>Kamera<select id="camDevice"><option value="">Standardkamera</option></select></label></div><button class="sub" id="devices">Geräte erkennen</button><p class="mute" id="deviceStatus" aria-live="polite">Für Gerätenamen ist ggf. eine Browserfreigabe nötig.</p><p class="mute">Die Messung erfolgt lokal. Bei aktivierter Spracherkennung kann dein Browser Audio an seinen Anbieter übertragen. <a style="color:var(--ink)" href="datenschutz.html">Datenschutz</a></p><label class="row mute"><input type="checkbox" id="speechConsent"> Spracherkennung für Tempo und Füllwörter aktivieren</label><label class="row mute"><input type="checkbox" id="useCam"> Webcam für den Licht-Check einschließen</label>
-<div class="row" style="margin-top:14px">
+<div class="coach-workspace"><div class="coach-settings"><h3 class="embedded-only">Geräte & Einstellungen</h3><div class="device-grid"><label>Mikrofon<select id="micDevice"><option value="">Standardmikrofon</option></select></label><label>Kamera<select id="camDevice"><option value="">Standardkamera</option></select></label></div><button class="sub" id="devices">Geräte erkennen</button><p class="mute" id="deviceStatus" aria-live="polite">Für Gerätenamen ist ggf. eine Browserfreigabe nötig.</p><p class="mute">Die Messung erfolgt lokal. Bei aktivierter Spracherkennung kann dein Browser Audio an seinen Anbieter übertragen. <a style="color:var(--ink)" href="datenschutz.html">Datenschutz</a></p><label class="row mute"><input type="checkbox" id="speechConsent"> Spracherkennung für Tempo und Füllwörter aktivieren</label><label class="row mute"><input type="checkbox" id="useCam"> Webcam für den Licht-Check einschließen</label>
+</div><div class="coach-monitor"><h3 class="embedded-only">Aufnahme & Live-Pegel</h3><div class="row" style="margin-top:14px">
 <button class="main" id="go">Aufnahme starten</button>
 <button class="sub" id="stop" disabled>Stoppen und auswerten</button>
 <video id="cam" muted playsinline></video>
 </div>
 <div class="meter" aria-hidden="true"><i id="bar"></i></div>
-<div class="row" style="justify-content:space-between"><span class="mute">Leise · Optimal · Laut</span><span id="level" class="mute">– dBFS</span></div><progress class="progress" id="progress" max="120" value="0" aria-label="Aufnahmefortschritt"></progress><div class="row"><span class="clock" id="clock">0:00</span><span class="mute">/ 2:00</span><span class="mute" id="status" role="status">Bereit.</span></div><p class="mute">Mindestens 15 Sekunden sprechen.</p>
+<div class="row" style="justify-content:space-between"><span class="mute">Leise · Optimal · Laut</span><span id="level" class="mute">– dBFS</span></div><progress class="progress" id="progress" max="120" value="0" aria-label="Aufnahmefortschritt"></progress><div class="row"><span class="clock" id="clock">0:00</span><span class="mute">/ 2:00</span><span class="mute" id="status" role="status">Bereit.</span></div><p class="mute">Mindestens 15 Sekunden sprechen.</p></div></div>
 </div>
 <div class="box" id="out" hidden></div>
 </section>
@@ -308,3 +309,4 @@ window.addEventListener('load',size);window.addEventListener('resize',size);size
 </script>
 </body>
 </html>
+

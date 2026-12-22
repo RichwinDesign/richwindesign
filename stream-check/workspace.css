@@ -1,0 +1,113 @@
+/* Standalone Stream-Check retains its original layout. */
+.coach-workspace,.coach-settings,.coach-monitor {display:contents}
+.embedded-only {display:none}
+
+/* Embedded view: clear task selection, settings, and recording controls. */
+html.embedded-stream {
+  --sc-edge:color-mix(in srgb,var(--line) 34%,transparent);
+  --sc-tint:color-mix(in srgb,var(--acc) 10%,var(--card));
+}
+html.embedded-stream .tabs {
+  border:0;
+  border-bottom:1px solid var(--sc-edge);
+  border-radius:0;
+  padding:0;
+  gap:4px;
+  margin:22px 0 24px;
+  background:transparent;
+  overflow:visible;
+}
+html.embedded-stream .tabs button {
+  position:relative;
+  border-radius:8px 8px 0 0;
+  min-height:48px;
+  padding:12px 8px;
+  color:var(--mute);
+}
+html.embedded-stream .tabs button[aria-selected="true"] {
+  background:var(--sc-tint);
+  color:var(--acc);
+  box-shadow:inset 0 -3px var(--acc);
+}
+html.embedded-stream .tabs button:hover:not([aria-selected="true"]) {background:var(--c2)}
+html.embedded-stream #coach h2,
+html.embedded-stream #probe h2,
+html.embedded-stream #open h2 {font-size:1.35rem;margin:0 0 8px}
+html.embedded-stream .coach-workspace {
+  display:grid;
+  grid-template-columns:minmax(0,1fr) minmax(0,1fr);
+  align-items:start;
+  gap:24px;
+  margin-top:24px;
+}
+html.embedded-stream .coach-settings,
+html.embedded-stream .coach-monitor {display:block;min-width:0}
+html.embedded-stream .embedded-only {
+  display:block;
+  font-size:1rem;
+  margin:0 0 16px;
+  line-height:1.35;
+  font-weight:700;
+}
+html.embedded-stream .coach-monitor {
+  background:var(--c2);
+  border:1px solid var(--sc-edge);
+  border-radius:14px;
+  padding:22px;
+  display:flex;
+  flex-direction:column;
+}
+html.embedded-stream .coach-settings .device-grid {
+  grid-template-columns:minmax(0,1fr);
+  gap:14px;
+  margin:0 0 14px;
+}
+html.embedded-stream .device-grid label {font-weight:600}
+html.embedded-stream select {min-height:46px;border-radius:8px}
+html.embedded-stream button.main,
+html.embedded-stream button.sub {border-radius:8px;min-height:44px}
+html.embedded-stream .coach-settings .mute {margin:8px 0 14px}
+html.embedded-stream .coach-settings label.row {
+  display:flex;
+  flex-wrap:nowrap;
+  min-height:44px;
+  align-items:center;
+  font-weight:500;
+  gap:10px;
+  margin:0;
+}
+html.embedded-stream .coach-settings input[type=checkbox] {
+  flex:none;
+  width:20px;
+  height:20px;
+  accent-color:var(--acc);
+  margin:0;
+}
+html.embedded-stream .coach-monitor > .row:first-of-type {
+  order:4;
+  display:grid;
+  grid-template-columns:1fr;
+  gap:8px;
+  width:100%;
+}
+html.embedded-stream .coach-monitor > .row:first-of-type button {width:100%;padding:12px}
+html.embedded-stream .coach-monitor > .row:first-of-type video {width:100%;max-width:100%;margin:4px 0 0}
+html.embedded-stream .coach-monitor > .meter {margin:22px 0 8px;height:12px;order:1}
+html.embedded-stream .coach-monitor > .row:nth-of-type(3) {order:2}
+html.embedded-stream .coach-monitor > .progress {order:3;margin:16px 0 4px;height:8px}
+html.embedded-stream .coach-monitor > .row:has(.clock) {order:0;gap:6px;align-items:baseline}
+html.embedded-stream .coach-monitor .clock {font-size:clamp(2.6rem,6vw,4rem);line-height:1.15}
+html.embedded-stream .coach-monitor #status {
+  flex-basis:100%;
+  margin:6px 0 0;
+  min-height:1.5em;
+}
+html.embedded-stream .coach-monitor > p.mute {order:3;margin:6px 0 2px}
+html.embedded-stream .box+.box {border-color:var(--sc-edge)}
+html.embedded-stream :is(.chk,.m) {border-color:var(--sc-edge);padding:16px 0}
+html.embedded-stream .cell {border-radius:12px}
+@media(max-width:650px) {
+  html.embedded-stream .coach-workspace {grid-template-columns:minmax(0,1fr);gap:22px}
+  html.embedded-stream .coach-monitor {padding:16px}
+  html.embedded-stream .tabs button {font-size:.9rem;padding-inline:5px}
+}
