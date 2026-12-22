@@ -4,7 +4,7 @@ const buttons=[...document.querySelectorAll('[data-tool]')];
 let streamFrame=null,streamObserver=null;
 const streamTheme=()=>root.classList.contains('light')?'light':'dark';
 function syncStreamTheme(){if(streamFrame?.contentWindow)streamFrame.contentWindow.postMessage({type:'rwd-stream-theme',theme:streamTheme()},location.origin)}
-function mountStream(){if(streamFrame)return;const frame=document.createElement('iframe');frame.title='Stream-Check: Sprech-Coach und Generalprobe';frame.className='stream-frame';frame.allow="camera 'self'; microphone 'self'";frame.src='/stream-check/?embed=1&v=5&theme='+streamTheme();frame.addEventListener('load',()=>{syncStreamTheme();observeStream(frame)});streamFrame=frame;$('stream-host').append(frame)}
+function mountStream(){if(streamFrame)return;const frame=document.createElement('iframe');frame.title='Stream-Check: Sprech-Coach und Generalprobe';frame.className='stream-frame';frame.allow="camera 'self'; microphone 'self'";frame.src='/stream-check/?embed=1&v=6&theme='+streamTheme();frame.addEventListener('load',()=>{syncStreamTheme();observeStream(frame)});streamFrame=frame;$('stream-host').append(frame)}
 function observeStream(frame){if(streamObserver)streamObserver.disconnect();try{const main=frame.contentDocument?.querySelector('main');if(!main)return;const resize=()=>{if(frame!==streamFrame)return;const h=Math.ceil(main.getBoundingClientRect().height+12);if(h>0&&frame.style.height!==h+'px')frame.style.height=h+'px'};resize();streamObserver=new ResizeObserver(resize);streamObserver.observe(main)}catch{}}
 function unmountStream(){if(streamObserver){streamObserver.disconnect();streamObserver=null}if(streamFrame){streamFrame.remove();streamFrame=null}}
 window.addEventListener('message',e=>{if(e.origin!==location.origin||!streamFrame||e.source!==streamFrame.contentWindow)return;const m=e.data;if(m?.type==='rwd-stream-size'&&Number.isFinite(m.height)&&m.height>=0){streamFrame.style.height=Math.ceil(m.height+12)+'px'}});
@@ -14,7 +14,7 @@ const show=n=>{const group=buttons.find(b=>b.dataset.tool===n)?.closest('[data-g
 const toolSlugs={stream:'stream-check','overlay-maker':'stream-overlay',designer:'designer-auge','color-image':'farbe-aus-bild',palette:'farbpaletten',contrast:'kontrast',type:'typografie',print:'druckrechner','print-template':'druckvorlagen',certificate:'echtheitszertifikat',pdf:'pdf-tools','favicon-maker':'favicon','qr-code':'qr-code-generator'};
 const defaultTool='stream',baseTitle=document.title;
 const toolFromHash=()=>{const slug=decodeURIComponent(location.hash.slice(1)).toLowerCase();return Object.keys(toolSlugs).find(k=>toolSlugs[k]===slug)||null};
-const setToolTitle=n=>{const b=buttons.find(x=>x.dataset.tool===n);document.title=location.hash&&b?`${b.textContent.trim()} – ${baseTitle}`:baseTitle};
+const setToolTitle=n=>{const b=buttons.find(x=>x.dataset.tool===n);document.title=location.hash&&b?`${b.querySelector(".tool-name")?.textContent.trim()||b.textContent.trim()} – ${baseTitle}`:baseTitle};
 const openTool=n=>{if(!toolSlugs[n])return;show(n);const url=location.pathname+location.search+'#'+toolSlugs[n];if(location.hash!=='#'+toolSlugs[n])history.pushState({tool:n},'',url);setToolTitle(n)};
 /* URL-Aufruf verhält sich wie ein Klick auf das Werkzeug, damit dessen Initialisierung (z. B. QR-Code) mitläuft */
 const syncFromUrl=()=>{const n=toolFromHash(),b=n&&buttons.find(x=>x.dataset.tool===n);if(b){b.click()}else{show(defaultTool);setToolTitle(defaultTool)}};
@@ -64,3 +64,4 @@ fileInputs.forEach(input=>{if(input.closest('.rd-file'))return;
 const reset=(btnId,inputId)=>{const b=document.getElementById(btnId),i=document.getElementById(inputId);if(b&&i)b.addEventListener('click',()=>i._rdFileReset&&i._rdFileReset())};
 reset('nt-cert-remove-logo','nt-cert-logo');reset('pdf-back','pdf-files');
 document.querySelectorAll('[data-pdf-mode]').forEach(b=>b.addEventListener('click',()=>{const i=document.getElementById('pdf-files');i&&i._rdFileReset&&i._rdFileReset()}));})();
+
