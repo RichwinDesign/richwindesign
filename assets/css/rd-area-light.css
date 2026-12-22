@@ -1,0 +1,847 @@
+/* RichwinDesign light-mode palettes. Only color properties are overridden;
+   the established layout, photographs, illustrations and portal heroes remain.
+   The original dark-mode styles are untouched. */
+body[data-page="portale"][data-theme="light"] {
+  --header-accent:#704a80;--header-base:#e9e3eb;--header-border-color:#a89aad;
+  --menu-hint:#5f5269;color-scheme:light;background:#efedf1;color:#2c2632;
+}
+body[data-page="genealogie"][data-theme="light"] {
+  --header-accent:#80552d;--header-base:#e9decf;--header-light-left:rgba(196,156,111,.32);--header-light-right:rgba(215,187,154,.25);
+  --header-border-color:#bca58b;--menu-hint:#654f39;color-scheme:light;background:#f2ede4;color:#352a20;
+}
+body:is([data-page="ueber-mich"],[data-page="kontakt"])[data-theme="light"] {
+  --header-base:#c6d2da;--header-light-left:rgba(128,180,186,.46);--header-light-right:rgba(185,200,213,.4);
+  --header-accent:#0d383e;--header-border-color:#8ba9ae;--menu-hint:#415767;
+  color-scheme:light;background:#e4ebee;color:#172b38;
+}
+body[data-page][data-theme="light"]:not([data-page="portfolio"])::before {background:none}
+body[data-page][data-theme="light"]:not([data-page="portfolio"]) #richwin-mega-menu {
+  background:color-mix(in srgb,var(--header-base) 32%,#fff);color:#242b33;border-color:var(--header-border-color);box-shadow:0 12px 32px #0002;
+}
+body[data-page][data-theme="light"]:not([data-page="portfolio"]) #richwin-mega-menu :is(a,.mega-heading,.mega-group-title,.mega-portfolio-title,.mega-link) {color:#273039}
+body[data-page][data-theme="light"]:not([data-page="portfolio"]) #richwin-mega-menu :is(.mega-portfolio-hint,.mega-portfolio-hint span,.mega-link-pending) {color:var(--menu-hint)}
+body[data-page][data-theme="light"]:not([data-page="portfolio"]) #richwin-mega-menu a:hover {color:var(--header-accent)}
+body[data-page][data-theme="light"]:not([data-page="portfolio"]) .about-back-link {color:var(--header-accent);background:#ffffffa8;border-color:var(--header-border-color);text-shadow:none}
+body[data-page="genealogie"][data-theme="light"] .genealogy-card-icon img {filter:brightness(.65)}
+
+
+/* portale: gemeinsame Oberflächen */
+body[data-page="portale"][data-theme="light"]:has(.portal-overview){background:#efeef2}
+body[data-page="portale"][data-theme="light"] .portal-intro-text p{color:#424a57}
+body[data-page="portale"][data-theme="light"] .portal-overview .portal-card{--portal-text:#424a57;--portal-glow-strong:rgba(125,135,147,0.13);--portal-glow-soft:rgba(125,135,147,0.10);border:1px solid rgba(92,94,138,0.34);background:radial-gradient(ellipse at 16% 15%, var(--portal-glow-strong), transparent 75%),
+    radial-gradient(ellipse at 95% 90%, var(--portal-glow-soft), transparent 70%),
+    linear-gradient(155deg, #eeeff1, #efeef2);box-shadow:0 14px 35px rgba(54,55,78,0.13)}
+body[data-page="portale"][data-theme="light"] .portal-overview .portal-card-merch{--portal-text:#775a2a;--portal-glow-strong:rgba(203,151,64,0.13);--portal-glow-soft:rgba(203,151,64,0.13)}
+body[data-page="portale"][data-theme="light"] .portal-overview .portal-card-01{--portal-text:#496c35;--portal-glow-strong:rgba(111,176,74,0.13);--portal-glow-soft:rgba(111,176,74,0.13)}
+body[data-page="portale"][data-theme="light"] .portal-overview .portal-card-02{--portal-text:#552869;--portal-glow-strong:rgba(161,74,201,0.13);--portal-glow-soft:rgba(161,74,201,0.13)}
+body[data-page="portale"][data-theme="light"] .portal-overview .portal-card-03{--portal-text:#7e4923;--portal-glow-strong:rgba(217,122,52,0.13);--portal-glow-soft:rgba(217,122,52,0.13)}
+body[data-page="portale"][data-theme="light"] .portal-overview .portal-card-04{--portal-text:#424a57;--portal-glow-strong:rgba(125,135,147,0.13);--portal-glow-soft:rgba(125,135,147,0.13)}
+body[data-page="portale"][data-theme="light"] .portal-overview .portal-card-05{--portal-text:#1b3d76;--portal-glow-strong:rgba(75,132,230,0.13);--portal-glow-soft:rgba(75,132,230,0.13)}
+body[data-page="portale"][data-theme="light"] .portal-overview .portal-card-06{--portal-text:#662b33;--portal-glow-strong:rgba(184,63,80,0.13);--portal-glow-soft:rgba(184,63,80,0.11)}
+body[data-page="portale"][data-theme="light"] .portal-overview .portal-card-07{--portal-text:#267a74;--portal-glow-strong:rgba(39,169,160,0.13);--portal-glow-soft:rgba(39,169,160,0.11)}
+body[data-page="portale"][data-theme="light"] .portal-overview .portal-card-08{--portal-text:#775a2a;--portal-glow-strong:rgba(203,151,64,0.13);--portal-glow-soft:rgba(203,151,64,0.13)}
+body[data-page="portale"][data-theme="light"] .portal-overview .portal-card-09{--portal-text:#642d45;--portal-glow-strong:rgba(199,105,146,0.13);--portal-glow-soft:rgba(199,105,146,0.13)}
+body[data-page="portale"][data-theme="light"] .portal-overview .portal-card-10{--portal-text:#5a6838;--portal-glow-strong:rgba(120,142,67,0.13);--portal-glow-soft:rgba(120,142,67,0.13)}
+body[data-page="portale"][data-theme="light"] .portal-overview .portal-card-11{--portal-text:#2e6873;--portal-glow-strong:rgba(105,191,207,0.13);--portal-glow-soft:rgba(105,191,207,0.13)}
+body[data-page="portale"][data-theme="light"] .portal-overview .portal-card-12{--portal-text:#603e31;--portal-glow-strong:rgba(172,101,75,0.13);--portal-glow-soft:rgba(172,101,75,0.13)}
+body[data-page="portale"][data-theme="light"] .portal-overview .portal-card-13{--portal-text:#622f57;--portal-glow-strong:rgba(173,70,151,0.13);--portal-glow-soft:rgba(173,70,151,0.13)}
+body[data-page="portale"][data-theme="light"] .portal-overview .portal-card-14{--portal-text:#2f2d65;--portal-glow-strong:rgba(101,98,198,0.13);--portal-glow-soft:rgba(101,98,198,0.13)}
+body[data-page="portale"][data-theme="light"] .portal-overview .portal-card-15{--portal-text:#28785d;--portal-glow-strong:rgba(39,156,117,0.13);--portal-glow-soft:rgba(39,156,117,0.13)}
+body[data-page="portale"][data-theme="light"] .portal-overview .portal-card-content h2{color:#2a2f37}
+body[data-page="portale"][data-theme="light"] .portal-overview .portal-card-type{color:#424a57}
+body[data-page="portale"][data-theme="light"] .portal-overview .portal-card-title{color:var(--portal-text, color-mix(in srgb,var(--portal-accent) 54%,#28202d))}
+body[data-page="portale"][data-theme="light"] .portal-overview .portal-card-status{color:#424a57}
+body[data-page="portale"][data-theme="light"] .portal-overview .portal-card-work{color:#424a57}
+body[data-page="portale"][data-theme="light"] .portal-overview .portal-card-button{color:#2a2f37}
+body[data-page="portale"][data-theme="light"] .portal-overview .portal-card-button::after{color:color-mix(in srgb,var(--portal-accent) 54%,#28202d)}
+body[data-page="portale"][data-theme="light"] .portal-overview .portal-card-button:not(.disabled):hover{color:#2a2f37}
+body[data-page="portale"][data-theme="light"] .portal-overview .portal-card-button:not(.disabled):focus-visible{color:#2a2f37}
+body[data-page="portale"][data-theme="light"] .portal-overview .portal-card-placeholder{color:rgba(42,47,55,0.85)}
+body[data-page="portale"][data-theme="light"] .portal-overview .portal-card:not(:has(.portal-card-button.disabled)):hover{box-shadow:0 16px 38px rgba(54,55,78,0.13), 0 0 22px var(--portal-glow-soft)}
+body[data-page="portale"][data-theme="light"] .portal-note{color:#35485c}
+body[data-page="portale"][data-theme="light"] .portal-detail-navigation a{border:1px solid #76994d;color:#53752c}
+body[data-page="portale"][data-theme="light"] .portal-detail-navigation a:hover{background:#e2e7dc}
+body[data-page="portale"][data-theme="light"] .portal-detail-section-heading h2{color:#53752c}
+body[data-page="portale"][data-theme="light"] .portal-detail-section-heading p{color:#424a57}
+body[data-page="portale"][data-theme="light"] .portal-process-card{background:#efeef2;border:1px solid rgba(92,94,138,0.33)}
+body[data-page="portale"][data-theme="light"] .portal-process-card p{color:#424a57}
+body[data-page="portale"][data-theme="light"] .portal-process-card p span{color:#53752c}
+body[data-page="portale"][data-theme="light"] .portal-detail-navigation-02 a{border-color:#9e43a3;color:#7a227f}
+body[data-page="portale"][data-theme="light"] .portal-detail-navigation-02 a:hover{background:#e8dbe8}
+body[data-page="portale"][data-theme="light"] .portal-detail-hero-02 + .portal-detail-navigation
++ .portal-detail-content
+.portal-detail-section-heading h2{color:#7a227f}
+body[data-page="portale"][data-theme="light"] .portal-detail-hero-02 + .portal-detail-navigation
++ .portal-detail-content
+.portal-process-card p span{color:#7a227f}
+body[data-page="portale"][data-theme="light"] .portal-detail-navigation-03 a{border-color:#aa5d3c;color:#783619}
+body[data-page="portale"][data-theme="light"] .portal-detail-navigation-03 a:hover{background:#e8dfdb}
+body[data-page="portale"][data-theme="light"] .portal-detail-hero-03 + .portal-detail-navigation
++ .portal-detail-content
+.portal-detail-section-heading h2{color:#783619}
+body[data-page="portale"][data-theme="light"] .portal-detail-hero-03 + .portal-detail-navigation
++ .portal-detail-content
+.portal-process-card p span{color:#783619}
+body[data-page="portale"][data-theme="light"] .portal-detail-navigation-04 a{border-color:#5c5e8a;color:#424a57}
+body[data-page="portale"][data-theme="light"] .portal-detail-navigation-04 a:hover{background:#e1dee6}
+body[data-page="portale"][data-theme="light"] .portal-detail-hero-04 + .portal-detail-navigation
++ .portal-detail-content
+.portal-detail-section-heading h2{color:#424a57}
+body[data-page="portale"][data-theme="light"] .portal-detail-hero-04 + .portal-detail-navigation
++ .portal-detail-content
+.portal-process-card p span{color:#424a57}
+body[data-page="portale"][data-theme="light"] .portal-detail-navigation-05 a{border-color:#3c73aa;color:#1c5185}
+body[data-page="portale"][data-theme="light"] .portal-detail-navigation-05 a:hover{background:#dbe2e8}
+body[data-page="portale"][data-theme="light"] .portal-detail-hero-05 + .portal-detail-navigation
++ .portal-detail-content
+.portal-detail-section-heading h2{color:#1c5185}
+body[data-page="portale"][data-theme="light"] .portal-detail-hero-05 + .portal-detail-navigation
++ .portal-detail-content
+.portal-process-card p span{color:#1c5185}
+body[data-page="portale"][data-theme="light"] .portal-award-card{border:2px solid #aa923c;background:#efeef2}
+body[data-page="portale"][data-theme="light"] .portal-award-card a{color:#856e1c}
+body[data-page="portale"][data-theme="light"]:has(.portal-overview){background-color:#efeef2;background-image:radial-gradient(
+      ellipse 250px 190px at 15% 20%,
+      rgba(157,85,195,0.16),
+      transparent 100%
+    ),
+    radial-gradient(
+      ellipse 280px 230px at 85% 50%,
+      rgba(195,85,129,0.12),
+      transparent 100%
+    ),
+    radial-gradient(
+      ellipse 260px 210px at 20% 85%,
+      rgba(195,130,85,0.11),
+      transparent 100%
+    ),
+    linear-gradient(#efeef2, #efeef2)}
+body[data-page="portale"][data-theme="light"] .portal-intro-text p{color:#424a57}
+body[data-page="portale"][data-theme="light"]:has(.portal-overview){background-color:#efeef2;background-image:radial-gradient(ellipse 250px 190px at 15% 20%, rgba(216,207,192,0.04), transparent 100%),
+    radial-gradient(ellipse 280px 230px at 85% 50%, rgba(216,207,192,0.03), transparent 100%),
+    linear-gradient(#efeef2, #efeef2)}
+body[data-page="portale"][data-theme="light"] .portal-overview .portal-card{background:radial-gradient(ellipse at 16% 15%, var(--portal-glow-strong), transparent 75%),
+    radial-gradient(ellipse at 95% 90%, var(--portal-glow-soft), transparent 70%),
+    linear-gradient(155deg, #efeef2, #efeef2)}
+body[data-page="portale"][data-theme="light"] .portal-intro-text p{color:#424a57}
+body[data-page="portale"][data-theme="light"] .portal-note{color:#424a57}
+
+/* portale/merch/merch.css */
+body[data-page="portale"][data-theme="light"] .merch-page{background:radial-gradient(
+      ellipse at 15% 15%,
+      rgba(95,159,185,0.08),
+      transparent 40%
+    ),
+    #efeef2;color:#2a2f37}
+body[data-page="portale"][data-theme="light"] .merch-intro > p:last-child{color:#354b5c}
+body[data-page="portale"][data-theme="light"] .merch-eyebrow{color:#275d6a}
+body[data-page="portale"][data-theme="light"] .merch-eyebrow a{color:#275d6a}
+body[data-page="portale"][data-theme="light"] .merch-local-nav a{color:#2e5164;border:1px solid #7c99a7;background:#edf0f2}
+body[data-page="portale"][data-theme="light"] .merch-local-nav a:hover{border-color:#538b92;background:#edf1f2;color:#2a2f37}
+body[data-page="portale"][data-theme="light"] .merch-local-nav a:focus-visible{border-color:#538b92;background:#edf1f2;color:#2a2f37}
+body[data-page="portale"][data-theme="light"] .merch-local-nav a.active{border-color:#538b92;background:#edf1f2;color:#2a2f37}
+body[data-page="portale"][data-theme="light"] .merch-card{--merch-accent:#2e5e64;border:1px solid color-mix(
+    in srgb,
+    var(--merch-accent) 42%,
+    #7b98a7
+  );background:radial-gradient(
+      ellipse 120% 88% at 53% 24%,
+      color-mix(
+        in srgb,
+        color-mix(in srgb,var(--merch-accent) 18%,#fff) 31%,
+        transparent
+      ) 0%,
+      transparent 73%
+    ),
+    linear-gradient(160deg, #eef0f2, #efeef2 90%);box-shadow:0 15px 34px rgba(54,55,78,0.13)}
+body[data-page="portale"][data-theme="light"] .merch-card:hover{box-shadow:0 18px 40px rgba(54,55,78,0.13),
+    0 0 30px color-mix(
+      in srgb,
+      var(--merch-accent) 16%,
+      transparent
+    )}
+body[data-page="portale"][data-theme="light"] .merch-card-status{color:#354a5c}
+body[data-page="portale"][data-theme="light"] .merch-button{border:1px solid #5e7a88;color:#2a2f37}
+body[data-page="portale"][data-theme="light"] .merch-button:hover{background:color-mix(
+    in srgb,
+    color-mix(in srgb,var(--merch-accent) 18%,#fff) 20%,
+    #edf0f3
+  )}
+body[data-page="portale"][data-theme="light"] .merch-button:focus-visible{background:color-mix(
+    in srgb,
+    color-mix(in srgb,var(--merch-accent) 18%,#fff) 20%,
+    #edf0f3
+  )}
+body[data-page="portale"][data-theme="light"] .merch-note{color:#354b5c}
+body[data-page="portale"][data-theme="light"] .merch-pending{background:linear-gradient(
+    140deg,
+    #edf0f2,
+    #efeef2
+  );border:1px solid #7e97a5}
+body[data-page="portale"][data-theme="light"] .merch-pending p{color:#354a5c}
+body[data-page="portale"][data-theme="light"] .merch-page > .about-back-link{border:1px solid rgba(94,135,96,0.48);background:rgba(216,211,222,0.19);color:#2a2f37}
+body[data-page="portale"][data-theme="light"] .merch-page > .about-back-link:hover{border-color:#4c8a99;background:rgba(239,238,241,0.88)}
+body[data-page="portale"][data-theme="light"] .merch-page > .about-back-link:focus-visible{border-color:#4c8a99;background:rgba(239,238,241,0.88)}
+body[data-page="portale"][data-theme="light"]:has(.merch-page){background-color:#efeef2;background-image:radial-gradient(ellipse 250px 190px at 15% 20%, rgba(157,85,195,0.16), transparent 100%),
+    radial-gradient(ellipse 280px 230px at 85% 50%, rgba(195,85,129,0.12), transparent 100%),
+    radial-gradient(ellipse 260px 210px at 20% 85%, rgba(195,130,85,0.11), transparent 100%),
+    linear-gradient(#efeef2, #efeef2)}
+
+/* portale/portal-01-showcase.css */
+body[data-page="portale"][data-theme="light"] .portal01-page{--portal-muted:#424a57;--portal-text:#496c35}
+body[data-page="portale"][data-theme="light"] .portal01-content{color:#2a2f37}
+body[data-page="portale"][data-theme="light"] .portal01-intro h2{color:#2a2f37}
+body[data-page="portale"][data-theme="light"] .portal01-intro p:last-child{color:#424a57}
+body[data-page="portale"][data-theme="light"] .portal01-section-description{color:#424a57}
+body[data-page="portale"][data-theme="light"] .portal01-section-top{border-bottom:1px solid rgba(93,127,136,0.33)}
+body[data-page="portale"][data-theme="light"] .portal01-section-top h2{color:#2a2f37}
+body[data-page="portale"][data-theme="light"] .portal01-index{color:#3b5b66}
+body[data-page="portale"][data-theme="light"] .portal01-gallery-main{background:linear-gradient(150deg,#edf0f2,#efeef2);border:1px solid rgba(90,126,139,0.33)}
+body[data-page="portale"][data-theme="light"] .portal01-step-feature{background:linear-gradient(150deg,#edf0f2,#efeef2);border:1px solid rgba(90,126,139,0.33)}
+body[data-page="portale"][data-theme="light"] .portal01-gallery-arrows button:hover{background:#f4f6f5}
+body[data-page="portale"][data-theme="light"] .portal01-image-caption h3{color:#2a2f37}
+body[data-page="portale"][data-theme="light"] .portal01-step-feature h3{color:#2a2f37}
+body[data-page="portale"][data-theme="light"] .portal01-image-caption p{color:#424a57}
+body[data-page="portale"][data-theme="light"] .portal01-gallery-arrows button{color:#2a2f37;border:1px solid rgba(87,129,142,0.33);background:#eef1f2}
+body[data-page="portale"][data-theme="light"] .portal01-thumb{border:1px solid rgba(94,125,136,0.33);background:#eef0f2}
+body[data-page="portale"][data-theme="light"] .portal01-step-tab{background:#edf0f2;border:1px solid rgba(92,130,137,0.33);color:#35575c}
+body[data-page="portale"][data-theme="light"] .portal01-step-tab:hover{background:#eef1f0}
+body[data-page="portale"][data-theme="light"] .portal01-step-tab.is-active{background:#eef1f0}
+body[data-page="portale"][data-theme="light"] .portal01-outro{border-top:1px solid rgba(94,135,129,0.33);border-bottom:1px solid rgba(94,135,129,0.33)}
+body[data-page="portale"][data-theme="light"] .portal01-outro p{color:#355c49}
+body[data-page="portale"][data-theme="light"] .portal01-page{background:radial-gradient(ellipse 80% 58% at 1% 30%, rgba(162,103,178,0.18), transparent 72%),
+    radial-gradient(ellipse 75% 58% at 98% 85%, rgba(216,211,222,0.17), transparent 70%),
+    #efeef2}
+body[data-page="portale"][data-theme="light"] .portal01-page .portal01-gallery-main{background:linear-gradient(150deg,#eeeef1,#efeef2);border-color:rgba(92,94,138,0.33)}
+body[data-page="portale"][data-theme="light"] .portal01-page .portal01-step-feature{background:linear-gradient(150deg,#eeeef1,#efeef2);border-color:rgba(92,94,138,0.33)}
+body[data-page="portale"][data-theme="light"] .portal01-page .portal01-thumb{background:#eeeff1;border-color:rgba(92,94,138,0.33)}
+body[data-page="portale"][data-theme="light"] .portal01-page .portal01-step-tab{background:#eeeff1;border-color:rgba(92,94,138,0.33)}
+body[data-page="portale"][data-theme="light"] .portal01-page .portal01-step-tab.is-active{background:#efeef2}
+body[data-page="portale"][data-theme="light"] .portal01-page .portal01-gallery-arrows button{background:#eeeff1;border-color:rgba(92,94,138,0.33)}
+body[data-page="portale"][data-theme="light"] .portal01-page .portal01-section-top{border-color:rgba(92,94,138,0.33)}
+body[data-page="portale"][data-theme="light"] .portal01-page .portal01-outro{border-color:rgba(92,94,138,0.33)}
+body[data-page="portale"][data-theme="light"]:has(.portal01-page){background-color:#efeef2;background-image:radial-gradient(
+      ellipse 250px 190px at 15% 20%,
+      rgba(157,85,195,0.16),
+      transparent 100%
+    ),
+    radial-gradient(
+      ellipse 280px 230px at 85% 50%,
+      rgba(195,85,129,0.12),
+      transparent 100%
+    ),
+    radial-gradient(
+      ellipse 260px 210px at 20% 85%,
+      rgba(195,130,85,0.11),
+      transparent 100%
+    ),
+    linear-gradient(#efeef2, #efeef2)}
+body[data-page="portale"][data-theme="light"] .portal01-merch-heading h2{color:#2a2f37}
+body[data-page="portale"][data-theme="light"] .portal01-merch-heading p{color:#424a57}
+body[data-page="portale"][data-theme="light"] .portal01-merch-card{background:rgba(238,238,241,0.83);border:1px solid rgba(92,94,138,0.33);color:#2a2f37}
+body[data-page="portale"][data-theme="light"] .portal01-merch-card:hover{border-color:#6b8f57}
+body[data-page="portale"][data-theme="light"] .portal01-merch-photo{background:radial-gradient(circle at center,rgba(151,119,161,0.13),transparent 72%)}
+body[data-page="portale"][data-theme="light"] .portal01-merch-info h3{color:#2a2f37}
+body[data-page="portale"][data-theme="light"] .portal01-merch-info p{color:#424a57}
+body[data-page="portale"][data-theme="light"] .portal01-merch-cta{color:#496c35}
+body[data-page="portale"][data-theme="light"] .portal01-page .portal01-eyebrow{color:color-mix(in srgb,var(--portal-highlight) 54%,#28202d)}
+body[data-page="portale"][data-theme="light"] .portal01-page .portal01-index span{color:color-mix(in srgb,var(--portal-highlight) 54%,#28202d)}
+body[data-page="portale"][data-theme="light"] .portal01-page .portal-detail-navigation a{color:color-mix(in srgb,var(--portal-highlight) 54%,#28202d)}
+body[data-page="portale"][data-theme="light"] .portal01-page .portal01-merch-cta{color:color-mix(in srgb,var(--portal-highlight) 54%,#28202d)}
+
+/* portale/portal-02-showcase.css */
+body[data-page="portale"][data-theme="light"] .portal02-page{--portal-muted:#424a57;--portal-text:#552869}
+body[data-page="portale"][data-theme="light"] .portal02-content{color:#2a2f37}
+body[data-page="portale"][data-theme="light"] .portal02-intro h2{color:#2a2f37}
+body[data-page="portale"][data-theme="light"] .portal02-intro p:last-child{color:#424a57}
+body[data-page="portale"][data-theme="light"] .portal02-section-description{color:#424a57}
+body[data-page="portale"][data-theme="light"] .portal02-section-top{border-bottom:1px solid rgba(93,127,136,0.33)}
+body[data-page="portale"][data-theme="light"] .portal02-section-top h2{color:#2a2f37}
+body[data-page="portale"][data-theme="light"] .portal02-index{color:#3b5b66}
+body[data-page="portale"][data-theme="light"] .portal02-gallery-main{background:linear-gradient(150deg,#edf0f2,#efeef2);border:1px solid rgba(90,126,139,0.33)}
+body[data-page="portale"][data-theme="light"] .portal02-step-feature{background:linear-gradient(150deg,#edf0f2,#efeef2);border:1px solid rgba(90,126,139,0.33)}
+body[data-page="portale"][data-theme="light"] .portal02-gallery-arrows button:hover{background:#f4f6f5}
+body[data-page="portale"][data-theme="light"] .portal02-image-caption h3{color:#2a2f37}
+body[data-page="portale"][data-theme="light"] .portal02-step-feature h3{color:#2a2f37}
+body[data-page="portale"][data-theme="light"] .portal02-image-caption p{color:#424a57}
+body[data-page="portale"][data-theme="light"] .portal02-gallery-arrows button{color:#2a2f37;border:1px solid rgba(87,129,142,0.33);background:#eef1f2}
+body[data-page="portale"][data-theme="light"] .portal02-thumb{border:1px solid rgba(94,125,136,0.33);background:#eef0f2}
+body[data-page="portale"][data-theme="light"] .portal02-step-tab{background:#edf0f2;border:1px solid rgba(92,130,137,0.33);color:#35575c}
+body[data-page="portale"][data-theme="light"] .portal02-step-tab:hover{background:#eef1f0}
+body[data-page="portale"][data-theme="light"] .portal02-step-tab.is-active{background:#eef1f0}
+body[data-page="portale"][data-theme="light"] .portal02-outro{border-top:1px solid rgba(94,135,129,0.33);border-bottom:1px solid rgba(94,135,129,0.33)}
+body[data-page="portale"][data-theme="light"] .portal02-outro p{color:#355c49}
+body[data-page="portale"][data-theme="light"] .portal02-page{background:radial-gradient(ellipse 80% 58% at 1% 30%, rgba(162,103,178,0.18), transparent 72%),
+    radial-gradient(ellipse 75% 58% at 98% 85%, rgba(216,211,222,0.17), transparent 70%),
+    #efeef2}
+body[data-page="portale"][data-theme="light"] .portal02-page .portal02-gallery-main{background:linear-gradient(150deg,#eeeef1,#efeef2);border-color:rgba(92,94,138,0.33)}
+body[data-page="portale"][data-theme="light"] .portal02-page .portal02-step-feature{background:linear-gradient(150deg,#eeeef1,#efeef2);border-color:rgba(92,94,138,0.33)}
+body[data-page="portale"][data-theme="light"] .portal02-page .portal02-thumb{background:#eeeff1;border-color:rgba(92,94,138,0.33)}
+body[data-page="portale"][data-theme="light"] .portal02-page .portal02-step-tab{background:#eeeff1;border-color:rgba(92,94,138,0.33)}
+body[data-page="portale"][data-theme="light"] .portal02-page .portal02-step-tab.is-active{background:#efeef2}
+body[data-page="portale"][data-theme="light"] .portal02-page .portal02-gallery-arrows button{background:#eeeff1;border-color:rgba(92,94,138,0.33)}
+body[data-page="portale"][data-theme="light"] .portal02-page .portal02-section-top{border-color:rgba(92,94,138,0.33)}
+body[data-page="portale"][data-theme="light"] .portal02-page .portal02-outro{border-color:rgba(92,94,138,0.33)}
+body[data-page="portale"][data-theme="light"]:has(.portal02-page){background-color:#efeef2;background-image:radial-gradient(
+      ellipse 250px 190px at 15% 20%,
+      rgba(157,85,195,0.16),
+      transparent 100%
+    ),
+    radial-gradient(
+      ellipse 280px 230px at 85% 50%,
+      rgba(195,85,129,0.12),
+      transparent 100%
+    ),
+    radial-gradient(
+      ellipse 260px 210px at 20% 85%,
+      rgba(195,130,85,0.11),
+      transparent 100%
+    ),
+    linear-gradient(#efeef2, #efeef2)}
+body[data-page="portale"][data-theme="light"] .portal02-merch-heading h2{color:#2a2f37}
+body[data-page="portale"][data-theme="light"] .portal02-merch-heading p{color:#424a57}
+body[data-page="portale"][data-theme="light"] .portal02-merch-card{background:rgba(238,238,241,0.83);border:1px solid rgba(92,94,138,0.33);color:#2a2f37}
+body[data-page="portale"][data-theme="light"] .portal02-merch-card:hover{border-color:#814e98}
+body[data-page="portale"][data-theme="light"] .portal02-merch-photo{background:radial-gradient(circle at center,rgba(151,119,161,0.13),transparent 72%)}
+body[data-page="portale"][data-theme="light"] .portal02-merch-info h3{color:#2a2f37}
+body[data-page="portale"][data-theme="light"] .portal02-merch-info p{color:#424a57}
+body[data-page="portale"][data-theme="light"] .portal02-merch-cta{color:#5e2c74}
+body[data-page="portale"][data-theme="light"] .portal02-page .portal02-gallery-arrows button:hover{background:color-mix(in srgb, color-mix(in srgb,var(--portal-accent) 18%,#fff) 20%, #eeeff1)}
+body[data-page="portale"][data-theme="light"] .portal02-page .portal02-step-tab:hover{background:color-mix(in srgb, color-mix(in srgb,var(--portal-accent) 18%,#fff) 14%, #eeeff1)}
+body[data-page="portale"][data-theme="light"] .portal02-page .portal02-step-tab.is-active{background:color-mix(in srgb, color-mix(in srgb,var(--portal-accent) 18%,#fff) 14%, #eeeff1)}
+body[data-page="portale"][data-theme="light"] .portal02-page .portal02-eyebrow{color:color-mix(in srgb,var(--portal-highlight) 54%,#28202d)}
+body[data-page="portale"][data-theme="light"] .portal02-page .portal02-index span{color:color-mix(in srgb,var(--portal-highlight) 54%,#28202d)}
+body[data-page="portale"][data-theme="light"] .portal02-page .portal-detail-navigation a{color:color-mix(in srgb,var(--portal-highlight) 54%,#28202d)}
+body[data-page="portale"][data-theme="light"] .portal02-page .portal02-merch-cta{color:color-mix(in srgb,var(--portal-highlight) 54%,#28202d)}
+
+/* portale/portal-03-showcase.css */
+body[data-page="portale"][data-theme="light"] .portal03-page{--portal-muted:#424a57;--portal-text:#7e4923}
+body[data-page="portale"][data-theme="light"] .portal03-content{color:#2a2f37}
+body[data-page="portale"][data-theme="light"] .portal03-intro h2{color:#2a2f37}
+body[data-page="portale"][data-theme="light"] .portal03-intro p:last-child{color:#424a57}
+body[data-page="portale"][data-theme="light"] .portal03-section-description{color:#424a57}
+body[data-page="portale"][data-theme="light"] .portal03-section-top{border-bottom:1px solid rgba(93,127,136,0.33)}
+body[data-page="portale"][data-theme="light"] .portal03-section-top h2{color:#2a2f37}
+body[data-page="portale"][data-theme="light"] .portal03-index{color:#3b5b66}
+body[data-page="portale"][data-theme="light"] .portal03-gallery-main{background:linear-gradient(150deg,#edf0f2,#efeef2);border:1px solid rgba(90,126,139,0.33)}
+body[data-page="portale"][data-theme="light"] .portal03-step-feature{background:linear-gradient(150deg,#edf0f2,#efeef2);border:1px solid rgba(90,126,139,0.33)}
+body[data-page="portale"][data-theme="light"] .portal03-gallery-arrows button:hover{background:#f4f6f5}
+body[data-page="portale"][data-theme="light"] .portal03-image-caption h3{color:#2a2f37}
+body[data-page="portale"][data-theme="light"] .portal03-step-feature h3{color:#2a2f37}
+body[data-page="portale"][data-theme="light"] .portal03-image-caption p{color:#424a57}
+body[data-page="portale"][data-theme="light"] .portal03-gallery-arrows button{color:#2a2f37;border:1px solid rgba(87,129,142,0.33);background:#eef1f2}
+body[data-page="portale"][data-theme="light"] .portal03-thumb{border:1px solid rgba(94,125,136,0.33);background:#eef0f2}
+body[data-page="portale"][data-theme="light"] .portal03-step-tab{background:#edf0f2;border:1px solid rgba(92,130,137,0.33);color:#35575c}
+body[data-page="portale"][data-theme="light"] .portal03-step-tab:hover{background:#eef1f0}
+body[data-page="portale"][data-theme="light"] .portal03-step-tab.is-active{background:#eef1f0}
+body[data-page="portale"][data-theme="light"] .portal03-outro{border-top:1px solid rgba(94,135,129,0.33);border-bottom:1px solid rgba(94,135,129,0.33)}
+body[data-page="portale"][data-theme="light"] .portal03-outro p{color:#355c49}
+body[data-page="portale"][data-theme="light"] .portal03-page{background:radial-gradient(ellipse 80% 58% at 1% 30%, rgba(162,103,178,0.18), transparent 72%),
+    radial-gradient(ellipse 75% 58% at 98% 85%, rgba(216,211,222,0.17), transparent 70%),
+    #efeef2}
+body[data-page="portale"][data-theme="light"] .portal03-page .portal03-gallery-main{background:linear-gradient(150deg,#eeeef1,#efeef2);border-color:rgba(92,94,138,0.33)}
+body[data-page="portale"][data-theme="light"] .portal03-page .portal03-step-feature{background:linear-gradient(150deg,#eeeef1,#efeef2);border-color:rgba(92,94,138,0.33)}
+body[data-page="portale"][data-theme="light"] .portal03-page .portal03-thumb{background:#eeeff1;border-color:rgba(92,94,138,0.33)}
+body[data-page="portale"][data-theme="light"] .portal03-page .portal03-step-tab{background:#eeeff1;border-color:rgba(92,94,138,0.33)}
+body[data-page="portale"][data-theme="light"] .portal03-page .portal03-step-tab.is-active{background:#efeef2}
+body[data-page="portale"][data-theme="light"] .portal03-page .portal03-gallery-arrows button{background:#eeeff1;border-color:rgba(92,94,138,0.33)}
+body[data-page="portale"][data-theme="light"] .portal03-page .portal03-section-top{border-color:rgba(92,94,138,0.33)}
+body[data-page="portale"][data-theme="light"] .portal03-page .portal03-outro{border-color:rgba(92,94,138,0.33)}
+body[data-page="portale"][data-theme="light"]:has(.portal03-page){background-color:#efeef2;background-image:radial-gradient(
+      ellipse 250px 190px at 15% 20%,
+      rgba(157,85,195,0.16),
+      transparent 100%
+    ),
+    radial-gradient(
+      ellipse 280px 230px at 85% 50%,
+      rgba(195,85,129,0.12),
+      transparent 100%
+    ),
+    radial-gradient(
+      ellipse 260px 210px at 20% 85%,
+      rgba(195,130,85,0.11),
+      transparent 100%
+    ),
+    linear-gradient(#efeef2, #efeef2)}
+body[data-page="portale"][data-theme="light"] .portal03-merch-heading h2{color:#2a2f37}
+body[data-page="portale"][data-theme="light"] .portal03-merch-heading p{color:#424a57}
+body[data-page="portale"][data-theme="light"] .portal03-merch-card{background:rgba(238,238,241,0.83);border:1px solid rgba(92,94,138,0.33);color:#2a2f37}
+body[data-page="portale"][data-theme="light"] .portal03-merch-card:hover{border-color:#a26c44}
+body[data-page="portale"][data-theme="light"] .portal03-merch-photo{background:radial-gradient(circle at center,rgba(151,119,161,0.13),transparent 72%)}
+body[data-page="portale"][data-theme="light"] .portal03-merch-info h3{color:#2a2f37}
+body[data-page="portale"][data-theme="light"] .portal03-merch-info p{color:#424a57}
+body[data-page="portale"][data-theme="light"] .portal03-merch-cta{color:#7e4923}
+body[data-page="portale"][data-theme="light"] .portal03-page .portal03-gallery-arrows button:hover{background:color-mix(in srgb, color-mix(in srgb,var(--portal-accent) 18%,#fff) 20%, #eeeff1)}
+body[data-page="portale"][data-theme="light"] .portal03-page .portal03-step-tab:hover{background:color-mix(in srgb, color-mix(in srgb,var(--portal-accent) 18%,#fff) 14%, #eeeff1)}
+body[data-page="portale"][data-theme="light"] .portal03-page .portal03-step-tab.is-active{background:color-mix(in srgb, color-mix(in srgb,var(--portal-accent) 18%,#fff) 14%, #eeeff1)}
+body[data-page="portale"][data-theme="light"] .portal03-page .portal03-eyebrow{color:color-mix(in srgb,var(--portal-highlight) 54%,#28202d)}
+body[data-page="portale"][data-theme="light"] .portal03-page .portal03-index span{color:color-mix(in srgb,var(--portal-highlight) 54%,#28202d)}
+body[data-page="portale"][data-theme="light"] .portal03-page .portal-detail-navigation a{color:color-mix(in srgb,var(--portal-highlight) 54%,#28202d)}
+body[data-page="portale"][data-theme="light"] .portal03-page .portal03-merch-cta{color:color-mix(in srgb,var(--portal-highlight) 54%,#28202d)}
+
+/* portale/portal-04-showcase.css */
+body[data-page="portale"][data-theme="light"] .portal04-page{--portal-muted:#424a57;--portal-text:#424a57}
+body[data-page="portale"][data-theme="light"] .portal04-content{color:#2a2f37}
+body[data-page="portale"][data-theme="light"] .portal04-intro h2{color:#2a2f37}
+body[data-page="portale"][data-theme="light"] .portal04-intro p:last-child{color:#424a57}
+body[data-page="portale"][data-theme="light"] .portal04-section-description{color:#424a57}
+body[data-page="portale"][data-theme="light"] .portal04-section-top{border-bottom:1px solid rgba(93,127,136,0.33)}
+body[data-page="portale"][data-theme="light"] .portal04-section-top h2{color:#2a2f37}
+body[data-page="portale"][data-theme="light"] .portal04-index{color:#3b5b66}
+body[data-page="portale"][data-theme="light"] .portal04-gallery-main{background:linear-gradient(150deg,#edf0f2,#efeef2);border:1px solid rgba(90,126,139,0.33)}
+body[data-page="portale"][data-theme="light"] .portal04-step-feature{background:linear-gradient(150deg,#edf0f2,#efeef2);border:1px solid rgba(90,126,139,0.33)}
+body[data-page="portale"][data-theme="light"] .portal04-gallery-arrows button:hover{background:#f4f6f5}
+body[data-page="portale"][data-theme="light"] .portal04-image-caption h3{color:#2a2f37}
+body[data-page="portale"][data-theme="light"] .portal04-step-feature h3{color:#2a2f37}
+body[data-page="portale"][data-theme="light"] .portal04-image-caption p{color:#424a57}
+body[data-page="portale"][data-theme="light"] .portal04-gallery-arrows button{color:#2a2f37;border:1px solid rgba(87,129,142,0.33);background:#eef1f2}
+body[data-page="portale"][data-theme="light"] .portal04-thumb{border:1px solid rgba(94,125,136,0.33);background:#eef0f2}
+body[data-page="portale"][data-theme="light"] .portal04-step-tab{background:#edf0f2;border:1px solid rgba(92,130,137,0.33);color:#35575c}
+body[data-page="portale"][data-theme="light"] .portal04-step-tab:hover{background:#eef1f0}
+body[data-page="portale"][data-theme="light"] .portal04-step-tab.is-active{background:#eef1f0}
+body[data-page="portale"][data-theme="light"] .portal04-outro{border-top:1px solid rgba(94,135,129,0.33);border-bottom:1px solid rgba(94,135,129,0.33)}
+body[data-page="portale"][data-theme="light"] .portal04-outro p{color:#355c49}
+body[data-page="portale"][data-theme="light"] .portal04-page{background:radial-gradient(ellipse 80% 58% at 1% 30%, rgba(162,103,178,0.18), transparent 72%),
+    radial-gradient(ellipse 75% 58% at 98% 85%, rgba(216,211,222,0.17), transparent 70%),
+    #efeef2}
+body[data-page="portale"][data-theme="light"] .portal04-page .portal04-gallery-main{background:linear-gradient(150deg,#eeeef1,#efeef2);border-color:rgba(92,94,138,0.33)}
+body[data-page="portale"][data-theme="light"] .portal04-page .portal04-step-feature{background:linear-gradient(150deg,#eeeef1,#efeef2);border-color:rgba(92,94,138,0.33)}
+body[data-page="portale"][data-theme="light"] .portal04-page .portal04-thumb{background:#eeeff1;border-color:rgba(92,94,138,0.33)}
+body[data-page="portale"][data-theme="light"] .portal04-page .portal04-step-tab{background:#eeeff1;border-color:rgba(92,94,138,0.33)}
+body[data-page="portale"][data-theme="light"] .portal04-page .portal04-step-tab.is-active{background:#efeef2}
+body[data-page="portale"][data-theme="light"] .portal04-page .portal04-gallery-arrows button{background:#eeeff1;border-color:rgba(92,94,138,0.33)}
+body[data-page="portale"][data-theme="light"] .portal04-page .portal04-section-top{border-color:rgba(92,94,138,0.33)}
+body[data-page="portale"][data-theme="light"] .portal04-page .portal04-outro{border-color:rgba(92,94,138,0.33)}
+body[data-page="portale"][data-theme="light"]:has(.portal04-page){background-color:#efeef2;background-image:radial-gradient(
+      ellipse 250px 190px at 15% 20%,
+      rgba(157,85,195,0.16),
+      transparent 100%
+    ),
+    radial-gradient(
+      ellipse 280px 230px at 85% 50%,
+      rgba(195,85,129,0.12),
+      transparent 100%
+    ),
+    radial-gradient(
+      ellipse 260px 210px at 20% 85%,
+      rgba(195,130,85,0.11),
+      transparent 100%
+    ),
+    linear-gradient(#efeef2, #efeef2)}
+body[data-page="portale"][data-theme="light"] .portal04-merch-heading h2{color:#2a2f37}
+body[data-page="portale"][data-theme="light"] .portal04-merch-heading p{color:#424a57}
+body[data-page="portale"][data-theme="light"] .portal04-merch-card{background:rgba(238,238,241,0.83);border:1px solid rgba(92,94,138,0.33);color:#2a2f37}
+body[data-page="portale"][data-theme="light"] .portal04-merch-card:hover{border-color:#5c5e8a}
+body[data-page="portale"][data-theme="light"] .portal04-merch-photo{background:radial-gradient(circle at center,rgba(151,119,161,0.13),transparent 72%)}
+body[data-page="portale"][data-theme="light"] .portal04-merch-info h3{color:#2a2f37}
+body[data-page="portale"][data-theme="light"] .portal04-merch-info p{color:#424a57}
+body[data-page="portale"][data-theme="light"] .portal04-merch-cta{color:#424a57}
+body[data-page="portale"][data-theme="light"] .portal04-page .portal04-gallery-arrows button:hover{background:color-mix(in srgb, color-mix(in srgb,var(--portal-accent) 18%,#fff) 20%, #eeeff1)}
+body[data-page="portale"][data-theme="light"] .portal04-page .portal04-step-tab:hover{background:color-mix(in srgb, color-mix(in srgb,var(--portal-accent) 18%,#fff) 14%, #eeeff1)}
+body[data-page="portale"][data-theme="light"] .portal04-page .portal04-step-tab.is-active{background:color-mix(in srgb, color-mix(in srgb,var(--portal-accent) 18%,#fff) 14%, #eeeff1)}
+body[data-page="portale"][data-theme="light"] .portal04-page .portal04-eyebrow{color:color-mix(in srgb,var(--portal-highlight) 54%,#28202d)}
+body[data-page="portale"][data-theme="light"] .portal04-page .portal04-index span{color:color-mix(in srgb,var(--portal-highlight) 54%,#28202d)}
+body[data-page="portale"][data-theme="light"] .portal04-page .portal-detail-navigation a{color:color-mix(in srgb,var(--portal-highlight) 54%,#28202d)}
+body[data-page="portale"][data-theme="light"] .portal04-page .portal04-merch-cta{color:color-mix(in srgb,var(--portal-highlight) 54%,#28202d)}
+
+/* portale/portal-05-showcase.css */
+body[data-page="portale"][data-theme="light"] .portal05-page{--portal-muted:#424a57;--portal-text:#1b3c76}
+body[data-page="portale"][data-theme="light"] .portal05-content{color:#2a2f37}
+body[data-page="portale"][data-theme="light"] .portal05-intro h2{color:#2a2f37}
+body[data-page="portale"][data-theme="light"] .portal05-intro p:last-child{color:#424a57}
+body[data-page="portale"][data-theme="light"] .portal05-section-description{color:#424a57}
+body[data-page="portale"][data-theme="light"] .portal05-section-top{border-bottom:1px solid rgba(93,127,136,0.33)}
+body[data-page="portale"][data-theme="light"] .portal05-section-top h2{color:#2a2f37}
+body[data-page="portale"][data-theme="light"] .portal05-index{color:#3b5b66}
+body[data-page="portale"][data-theme="light"] .portal05-gallery-main{background:linear-gradient(150deg,#edf0f2,#efeef2);border:1px solid rgba(90,126,139,0.33)}
+body[data-page="portale"][data-theme="light"] .portal05-step-feature{background:linear-gradient(150deg,#edf0f2,#efeef2);border:1px solid rgba(90,126,139,0.33)}
+body[data-page="portale"][data-theme="light"] .portal05-gallery-arrows button:hover{background:#f4f6f5}
+body[data-page="portale"][data-theme="light"] .portal05-image-caption h3{color:#2a2f37}
+body[data-page="portale"][data-theme="light"] .portal05-step-feature h3{color:#2a2f37}
+body[data-page="portale"][data-theme="light"] .portal05-image-caption p{color:#424a57}
+body[data-page="portale"][data-theme="light"] .portal05-gallery-arrows button{color:#2a2f37;border:1px solid rgba(87,129,142,0.33);background:#eef1f2}
+body[data-page="portale"][data-theme="light"] .portal05-thumb{border:1px solid rgba(94,125,136,0.33);background:#eef0f2}
+body[data-page="portale"][data-theme="light"] .portal05-step-tab{background:#edf0f2;border:1px solid rgba(92,130,137,0.33);color:#35575c}
+body[data-page="portale"][data-theme="light"] .portal05-step-tab:hover{background:#eef1f0}
+body[data-page="portale"][data-theme="light"] .portal05-step-tab.is-active{background:#eef1f0}
+body[data-page="portale"][data-theme="light"] .portal05-outro{border-top:1px solid rgba(94,135,129,0.33);border-bottom:1px solid rgba(94,135,129,0.33)}
+body[data-page="portale"][data-theme="light"] .portal05-outro p{color:#355c49}
+body[data-page="portale"][data-theme="light"] .portal05-page{background:radial-gradient(ellipse 80% 58% at 1% 30%, rgba(162,103,178,0.18), transparent 72%),
+    radial-gradient(ellipse 75% 58% at 98% 85%, rgba(216,211,222,0.17), transparent 70%),
+    #efeef2}
+body[data-page="portale"][data-theme="light"] .portal05-page .portal05-gallery-main{background:linear-gradient(150deg,#eeeef1,#efeef2);border-color:rgba(92,94,138,0.33)}
+body[data-page="portale"][data-theme="light"] .portal05-page .portal05-step-feature{background:linear-gradient(150deg,#eeeef1,#efeef2);border-color:rgba(92,94,138,0.33)}
+body[data-page="portale"][data-theme="light"] .portal05-page .portal05-thumb{background:#eeeff1;border-color:rgba(92,94,138,0.33)}
+body[data-page="portale"][data-theme="light"] .portal05-page .portal05-step-tab{background:#eeeff1;border-color:rgba(92,94,138,0.33)}
+body[data-page="portale"][data-theme="light"] .portal05-page .portal05-step-tab.is-active{background:#efeef2}
+body[data-page="portale"][data-theme="light"] .portal05-page .portal05-gallery-arrows button{background:#eeeff1;border-color:rgba(92,94,138,0.33)}
+body[data-page="portale"][data-theme="light"] .portal05-page .portal05-section-top{border-color:rgba(92,94,138,0.33)}
+body[data-page="portale"][data-theme="light"] .portal05-page .portal05-outro{border-color:rgba(92,94,138,0.33)}
+body[data-page="portale"][data-theme="light"]:has(.portal05-page){background-color:#efeef2;background-image:radial-gradient(
+      ellipse 250px 190px at 15% 20%,
+      rgba(157,85,195,0.16),
+      transparent 100%
+    ),
+    radial-gradient(
+      ellipse 280px 230px at 85% 50%,
+      rgba(195,85,129,0.12),
+      transparent 100%
+    ),
+    radial-gradient(
+      ellipse 260px 210px at 20% 85%,
+      rgba(195,130,85,0.11),
+      transparent 100%
+    ),
+    linear-gradient(#efeef2, #efeef2)}
+body[data-page="portale"][data-theme="light"] .portal05-merch-heading h2{color:#2a2f37}
+body[data-page="portale"][data-theme="light"] .portal05-merch-heading p{color:#424a57}
+body[data-page="portale"][data-theme="light"] .portal05-merch-card{background:rgba(238,238,241,0.83);border:1px solid rgba(92,94,138,0.33);color:#2a2f37}
+body[data-page="portale"][data-theme="light"] .portal05-merch-card:hover{border-color:#3f65a7}
+body[data-page="portale"][data-theme="light"] .portal05-merch-photo{background:radial-gradient(circle at center,rgba(151,119,161,0.13),transparent 72%)}
+body[data-page="portale"][data-theme="light"] .portal05-merch-info h3{color:#2a2f37}
+body[data-page="portale"][data-theme="light"] .portal05-merch-info p{color:#424a57}
+body[data-page="portale"][data-theme="light"] .portal05-merch-cta{color:#1e4383}
+body[data-page="portale"][data-theme="light"] .portal05-award{border:1px solid rgba(170,146,60,0.42);background:rgba(241,240,238,0.80)}
+body[data-page="portale"][data-theme="light"] .portal05-award h2{color:#856e1c}
+body[data-page="portale"][data-theme="light"] .portal05-award p{color:#424a57}
+body[data-page="portale"][data-theme="light"] .portal05-award a{color:#856e1c}
+body[data-page="portale"][data-theme="light"] .portal05-page .portal05-gallery-arrows button:hover{background:color-mix(in srgb, color-mix(in srgb,var(--portal-accent) 18%,#fff) 20%, #eeeff1)}
+body[data-page="portale"][data-theme="light"] .portal05-page .portal05-step-tab:hover{background:color-mix(in srgb, color-mix(in srgb,var(--portal-accent) 18%,#fff) 14%, #eeeff1)}
+body[data-page="portale"][data-theme="light"] .portal05-page .portal05-step-tab.is-active{background:color-mix(in srgb, color-mix(in srgb,var(--portal-accent) 18%,#fff) 14%, #eeeff1)}
+body[data-page="portale"][data-theme="light"] .portal05-page .portal05-eyebrow{color:color-mix(in srgb,var(--portal-highlight) 54%,#28202d)}
+body[data-page="portale"][data-theme="light"] .portal05-page .portal05-index span{color:color-mix(in srgb,var(--portal-highlight) 54%,#28202d)}
+body[data-page="portale"][data-theme="light"] .portal05-page .portal-detail-navigation a{color:color-mix(in srgb,var(--portal-highlight) 54%,#28202d)}
+body[data-page="portale"][data-theme="light"] .portal05-page .portal05-merch-cta{color:color-mix(in srgb,var(--portal-highlight) 54%,#28202d)}
+
+/* genealogie: gemeinsame Oberflächen */
+body[data-page="genealogie"][data-theme="light"]:has(.genealogy-page){background:#f4f0ec}
+body[data-page="genealogie"][data-theme="light"] .genealogy-page{--genealogy-background:#f4f0ec;--genealogy-card:#f4efec;--genealogy-accent:#695238;--genealogy-accent-bright:#664c2c;--genealogy-border:rgba(140,117,89,0.33);--genealogy-text:#634e2f;--genealogy-text-soft:#5c4a35}
+body[data-page="genealogie"][data-theme="light"] .genealogy-card{background:radial-gradient(ellipse at 18% 8%, rgba(187,139,94,0.19), transparent 75%),
+    linear-gradient(150deg, #f4efec, #f4f0ec 98%);box-shadow:0 12px 30px rgba(78,67,54,0.13)}
+body[data-page="genealogie"][data-theme="light"] .genealogy-card-link:hover{background:rgba(183,144,98,0.16)}
+body[data-page="genealogie"][data-theme="light"] .genealogy-line-link:hover{background:rgba(183,144,98,0.16)}
+body[data-page="genealogie"][data-theme="light"] .genealogy-card:hover{box-shadow:0 16px 35px rgba(78,67,54,0.13), 0 0 20px rgba(179,138,90,0.12)}
+body[data-page="genealogie"][data-theme="light"] .genealogy-line-card:hover{box-shadow:0 16px 35px rgba(78,67,54,0.13), 0 0 20px rgba(179,138,90,0.12)}
+body[data-page="genealogie"][data-theme="light"] .genealogy-line-card{background:radial-gradient(ellipse at 18% 8%, rgba(187,139,94,0.17), transparent 75%),
+    linear-gradient(150deg, #f4efec, #f4f0ec 98%);box-shadow:0 12px 30px rgba(78,67,54,0.13)}
+body[data-page="genealogie"][data-theme="light"] .genealogy-intro-text p{color:#574d42}
+
+/* genealogie/bildarchiv/bildarchiv.css */
+body[data-page="genealogie"][data-theme="light"] .art-page{--art-bg:#f4f0ec;--art-surface:#f4efec;--art-border:#a58f7e;--art-gold:#695238;--art-gold-light:#664c2c;--art-text:#634e2f;--art-muted:#5c4935}
+body[data-page="genealogie"][data-theme="light"]:has(.art-page){background:#f4f0ec}
+body[data-page="genealogie"][data-theme="light"] .art-back:hover{background:rgba(183,144,98,0.10)}
+body[data-page="genealogie"][data-theme="light"] .art-quicknav a{border:1px solid rgba(140,117,89,0.40);background:rgba(244,239,236,0.75)}
+body[data-page="genealogie"][data-theme="light"] .art-quicknav a:hover{background:rgba(183,144,98,0.14)}
+body[data-page="genealogie"][data-theme="light"] .art-notice{background:linear-gradient(
+    145deg,
+    #f4efec,
+    #f4efec
+  )}
+body[data-page="genealogie"][data-theme="light"] .art-artist-number{color:rgba(105,82,56,0.85)}
+body[data-page="genealogie"][data-theme="light"] .art-details-dot{background:color-mix(in srgb,var(--art-gold) 18%,#fff)}
+body[data-page="genealogie"][data-theme="light"] .art-gallery-item{background:#f4efec}
+body[data-page="genealogie"][data-theme="light"] .art-gallery-item img{background:#f4efec}
+body[data-page="genealogie"][data-theme="light"] .art-gallery-item figcaption{background:#f4efec}
+body[data-page="genealogie"][data-theme="light"] .art-gallery-item:hover{box-shadow:0 12px 30px rgba(78,67,54,0.13),
+    0 0 16px rgba(179,138,90,0.08)}
+body[data-page="genealogie"][data-theme="light"] .art-carousel-arrow{border:1px solid rgba(140,117,89,0.55);background:rgba(244,239,236,0.96)}
+body[data-page="genealogie"][data-theme="light"] .art-carousel-arrow:hover:not(:disabled){background:#f7f5f2}
+body[data-page="genealogie"][data-theme="light"] .art-ending-line{background:color-mix(in srgb,var(--art-gold) 18%,#fff);box-shadow:0 0 9px rgba(179,138,90,0.13)}
+body[data-page="genealogie"][data-theme="light"] .art-ending a{border:1px solid rgba(140,117,89,0.55)}
+body[data-page="genealogie"][data-theme="light"] .art-ending a:hover{background:rgba(183,144,98,0.12)}
+
+/* genealogie/familienregister/familiennummern.css */
+body[data-page="genealogie"][data-theme="light"]:has(.register-detail-page){background:#f4f0ec}
+body[data-page="genealogie"][data-theme="light"] .register-detail-page{--reg-gold:#695238;--reg-light:#664c2c;--reg-text:#634e2f;--reg-muted:#5c4935;--reg-border:#a58f7e}
+body[data-page="genealogie"][data-theme="light"] .register-back:hover{background:rgba(183,144,98,0.10)}
+body[data-page="genealogie"][data-theme="light"] .register-range-nav a:hover{background:#e9e2da;border-color:#8c7559}
+body[data-page="genealogie"][data-theme="light"] .register-range-nav a[aria-current="page"]{background:#e9e2da;border-color:#8c7559}
+body[data-page="genealogie"][data-theme="light"] .register-privacy{background:#f4efec}
+body[data-page="genealogie"][data-theme="light"] .register-index{background:linear-gradient(
+    145deg,
+    #f4efec,
+    #f4efec
+  )}
+body[data-page="genealogie"][data-theme="light"] .register-number-grid a{border:1px solid #a5907d;background:#f4efec}
+body[data-page="genealogie"][data-theme="light"] .register-number-grid a:hover{background:color-mix(in srgb,var(--reg-light) 18%,#fff)}
+body[data-page="genealogie"][data-theme="light"] .register-number-grid a:focus-visible{background:color-mix(in srgb,var(--reg-light) 18%,#fff)}
+body[data-page="genealogie"][data-theme="light"] .register-entry{background:linear-gradient(
+    145deg,
+    #f4efec,
+    #f4efec
+  )}
+body[data-page="genealogie"][data-theme="light"] .register-entry:target{box-shadow:0 0 0 2px rgba(179,138,90,0.10)}
+body[data-page="genealogie"][data-theme="light"] .register-entry-body em{color:#5c4a35}
+body[data-page="genealogie"][data-theme="light"] .register-private{color:#66523b}
+
+/* genealogie/familienregister/familienregister.css */
+body[data-page="genealogie"][data-theme="light"] .family-register-page{--register-bg:#f4f0ec;--register-surface:#f4efec;--register-border:#a58f7e;--register-gold:#695238;--register-gold-light:#664c2c;--register-text:#634e2f;--register-muted:#5c4935}
+body[data-page="genealogie"][data-theme="light"]:has(.family-register-page){background:#f4f0ec}
+body[data-page="genealogie"][data-theme="light"] .family-register-back:hover{background:rgba(183,144,98,0.10)}
+body[data-page="genealogie"][data-theme="light"] .family-register-card{background:radial-gradient(
+      ellipse at 50% 0%,
+      rgba(183,144,98,0.15),
+      transparent 75%
+    ),
+    linear-gradient(
+      155deg,
+      #f4efec,
+      #f4efec
+    )}
+body[data-page="genealogie"][data-theme="light"] .family-register-card:hover{box-shadow:0 12px 30px rgba(78,67,54,0.13)}
+body[data-page="genealogie"][data-theme="light"] .family-register-card:focus-visible{box-shadow:0 12px 30px rgba(78,67,54,0.13)}
+body[data-page="genealogie"][data-theme="light"] .family-register-card-number{color:rgba(102,76,44,0.85)}
+body[data-page="genealogie"][data-theme="light"] .family-register-card-button{border:1px solid rgba(140,117,89,0.60)}
+body[data-page="genealogie"][data-theme="light"] .family-register-card:hover
+.family-register-card-button{background:rgba(183,144,98,0.12)}
+body[data-page="genealogie"][data-theme="light"] .family-register-info-card{background:linear-gradient(
+    150deg,
+    #f4efec,
+    #f4efec
+  )}
+body[data-page="genealogie"][data-theme="light"] .family-register-info-number{color:rgba(102,76,44,0.85)}
+body[data-page="genealogie"][data-theme="light"] .family-register-notice{border:1px solid rgba(140,117,89,0.35);background:rgba(222,217,211,0.19)}
+
+/* genealogie/genealogie.css */
+body[data-page="genealogie"][data-theme="light"]{--genealogy-bg:#f4f0ec;--genealogy-surface:#f4efec;--genealogy-surface-light:#f4efec;--genealogy-border:#a58f7e;--genealogy-accent:#695238;--genealogy-accent-light:#664c2c;--genealogy-text:#634e2f;--genealogy-text-soft:#5c4935}
+body[data-page="genealogie"][data-theme="light"] .family-lines-page{background:radial-gradient(
+      ellipse at 12% 5%,
+      rgba(186,135,95,0.11),
+      transparent 45%
+    ),
+    var(--genealogy-bg)}
+body[data-page="genealogie"][data-theme="light"] .family-lines-back:hover{background:rgba(183,144,98,0.09)}
+body[data-page="genealogie"][data-theme="light"] .family-lines-overview a:hover{background:rgba(183,144,98,0.12)}
+body[data-page="genealogie"][data-theme="light"] .family-lines-overview a:focus-visible{background:rgba(183,144,98,0.12)}
+body[data-page="genealogie"][data-theme="light"] .family-line-entry{background:linear-gradient(
+    140deg,
+    color-mix(in srgb,var(--genealogy-surface-light) 18%,#fff),
+    var(--genealogy-surface) 65%,
+    #f4efec
+  )}
+body[data-page="genealogie"][data-theme="light"] .family-line-entry:hover{box-shadow:0 12px 35px rgba(78,67,54,0.13),
+    0 0 20px rgba(179,138,90,0.08)}
+body[data-page="genealogie"][data-theme="light"] .family-line-media{background:radial-gradient(
+      ellipse at center,
+      rgba(185,142,95,0.12),
+      transparent 75%
+    ),
+    #f4f0ec}
+body[data-page="genealogie"][data-theme="light"] .family-line-button:hover{background:rgba(183,144,98,0.14);box-shadow:0 0 16px rgba(179,138,90,0.10)}
+body[data-page="genealogie"][data-theme="light"] .family-line-button:focus-visible{background:rgba(183,144,98,0.14);box-shadow:0 0 16px rgba(179,138,90,0.10)}
+body[data-page="genealogie"][data-theme="light"] .family-source-card{background:linear-gradient(
+    150deg,
+    color-mix(in srgb,var(--genealogy-surface-light) 18%,#fff),
+    #f4efec
+  )}
+body[data-page="genealogie"][data-theme="light"] .family-source-card:hover{box-shadow:0 12px 30px rgba(78,67,54,0.13),
+    0 0 15px rgba(179,138,90,0.07)}
+body[data-page="genealogie"][data-theme="light"] .genealogy-quicklinks a{border:1px solid #a58f7e;background:rgba(222,217,211,0.19);color:#67522b}
+body[data-page="genealogie"][data-theme="light"] .genealogy-quicklinks a span{color:#664c2c}
+body[data-page="genealogie"][data-theme="light"] .genealogy-quicklinks a:hover{background:rgba(183,144,98,0.14);border-color:#8c7559}
+body[data-page="genealogie"][data-theme="light"] .genealogy-quicklinks a:focus-visible{background:rgba(183,144,98,0.14);border-color:#8c7559}
+
+/* genealogie/personenverzeichnis/namensverzeichnis.css */
+body[data-page="genealogie"][data-theme="light"]:has(.names-page){background:#f4f0ec}
+body[data-page="genealogie"][data-theme="light"] .names-page{--names-text:#634e2f;--names-muted:#5c4935;--names-accent:#695238;--names-bright:#664c2c;--names-border:#a58f7e}
+body[data-page="genealogie"][data-theme="light"] .names-back:hover{background:rgba(183,144,98,0.10)}
+body[data-page="genealogie"][data-theme="light"] .names-register{background:linear-gradient(145deg,#f4efec,#f4efec)}
+body[data-page="genealogie"][data-theme="light"] .names-alphabet a{border:1px solid #8a725c}
+body[data-page="genealogie"][data-theme="light"] .names-disabled{border:1px solid #8a725c}
+body[data-page="genealogie"][data-theme="light"] .names-alphabet a:hover{background:color-mix(in srgb,var(--names-accent) 18%,#fff)}
+body[data-page="genealogie"][data-theme="light"] .names-alphabet a:focus-visible{background:color-mix(in srgb,var(--names-accent) 18%,#fff)}
+body[data-page="genealogie"][data-theme="light"] .names-disabled{background:#f7f3f2;border-color:#a97f7a;color:#66403b}
+body[data-page="genealogie"][data-theme="light"] .names-notice{background:rgba(222,217,211,0.19)}
+body[data-page="genealogie"][data-theme="light"] .names-section{background:linear-gradient(145deg,#f4efec,#f4efec)}
+body[data-page="genealogie"][data-theme="light"] .names-open{border:1px solid rgba(140,117,89,0.55)}
+body[data-page="genealogie"][data-theme="light"] .names-open:hover{background:rgba(183,144,98,0.15)}
+
+/* genealogie/personenverzeichnis/personenliste.css */
+body[data-page="genealogie"][data-theme="light"]:has(.people-a-page){background:#f4f0ec}
+body[data-page="genealogie"][data-theme="light"] .people-a-page{color:#634e2f}
+body[data-page="genealogie"][data-theme="light"] .people-a-page a{color:#664c2c}
+body[data-page="genealogie"][data-theme="light"] .people-a-back{border:1px solid #a58f7e}
+body[data-page="genealogie"][data-theme="light"] .people-a-back:hover{background:#f4efec;border-color:#8c7559}
+body[data-page="genealogie"][data-theme="light"] .people-a-eyebrow{color:#664c2c}
+body[data-page="genealogie"][data-theme="light"] .people-a-intro h1{color:#634e2f}
+body[data-page="genealogie"][data-theme="light"] .people-a-intro h1 span{color:#664c2c}
+body[data-page="genealogie"][data-theme="light"] .people-a-intro > p:last-child{color:#5c4935}
+body[data-page="genealogie"][data-theme="light"] .people-a-nav a{border:1px solid #8e7257;color:#634e2f;background:#f4efec}
+body[data-page="genealogie"][data-theme="light"] .people-a-subnav a{border:1px solid #8e7257;color:#634e2f;background:#f4efec}
+body[data-page="genealogie"][data-theme="light"] .people-a-disabled{border:1px solid #8e7257;color:#634e2f;background:#f4efec}
+body[data-page="genealogie"][data-theme="light"] .people-a-nav a:hover{background:#e9e2da;border-color:#8c7559}
+body[data-page="genealogie"][data-theme="light"] .people-a-subnav a:hover{background:#e9e2da;border-color:#8c7559}
+body[data-page="genealogie"][data-theme="light"] .people-a-nav a[aria-current="page"]{background:#e9e2da;border-color:#8c7559}
+body[data-page="genealogie"][data-theme="light"] .people-a-disabled{background:#f7f2f2;border-color:#ab7a77}
+body[data-page="genealogie"][data-theme="light"] .people-a-privacy{border:1px solid #a58f7e;background:#f4efec}
+body[data-page="genealogie"][data-theme="light"] .people-a-info{border:1px solid #8c7559;color:#664c2c}
+body[data-page="genealogie"][data-theme="light"] .people-a-privacy h2{color:#664c2c}
+body[data-page="genealogie"][data-theme="light"] .people-a-about h2{color:#664c2c}
+body[data-page="genealogie"][data-theme="light"] .people-a-privacy p{color:#5c4935}
+body[data-page="genealogie"][data-theme="light"] .people-a-about p{color:#5c4935}
+body[data-page="genealogie"][data-theme="light"] .people-a-about{border-bottom:1px solid #a58f7e}
+body[data-page="genealogie"][data-theme="light"] .people-a-list .people-a-group{background:#f4efec;border:1px solid #a58f7e}
+body[data-page="genealogie"][data-theme="light"] .people-a-list .people-a-group strong{color:#634e2f}
+body[data-page="genealogie"][data-theme="light"] .people-a-list .people-a-group a{color:#664c2c}
+body[data-page="genealogie"][data-theme="light"] .people-a-footer{border-top:1px solid #a58f7e}
+
+/* genealogie/personenverzeichnis/personenverzeichnis.css */
+body[data-page="genealogie"][data-theme="light"] .persons-page{--persons-bg:#f4f0ec;--persons-surface:#f4efec;--persons-surface-light:#f4efec;--persons-border:#a58f7e;--persons-gold:#695238;--persons-gold-light:#664c2c;--persons-text:#634e2f;--persons-muted:#5c4935}
+body[data-page="genealogie"][data-theme="light"]:has(.persons-page){background:#f4f0ec}
+body[data-page="genealogie"][data-theme="light"] .persons-back:hover{background:rgba(183,144,98,0.10)}
+body[data-page="genealogie"][data-theme="light"] .persons-register{background:radial-gradient(
+      ellipse at 12% 5%,
+      rgba(189,138,92,0.12),
+      transparent 65%
+    ),
+    linear-gradient(
+      145deg,
+      var(--persons-surface),
+      #f4efec
+    )}
+body[data-page="genealogie"][data-theme="light"] .persons-letter{border:1px solid #8a725c;background:rgba(222,217,211,0.19)}
+body[data-page="genealogie"][data-theme="light"] .persons-letter-start{background:color-mix(in srgb,var(--persons-gold) 18%,#fff)}
+body[data-page="genealogie"][data-theme="light"] .persons-letter:hover{background:color-mix(in srgb,var(--persons-gold) 18%,#fff)}
+body[data-page="genealogie"][data-theme="light"] .persons-letter:focus-visible{background:color-mix(in srgb,var(--persons-gold) 18%,#fff)}
+body[data-page="genealogie"][data-theme="light"] .persons-letter[aria-current="page"]{background:color-mix(in srgb,var(--persons-gold) 18%,#fff)}
+body[data-page="genealogie"][data-theme="light"] .persons-letter-start:hover{background:color-mix(in srgb,var(--persons-gold-light) 18%,#fff)}
+body[data-page="genealogie"][data-theme="light"] .persons-letter-start:focus-visible{background:color-mix(in srgb,var(--persons-gold-light) 18%,#fff)}
+body[data-page="genealogie"][data-theme="light"] .persons-letter-disabled{border-color:#a97f7a;background:#f7f3f2;color:#66403b}
+body[data-page="genealogie"][data-theme="light"] .persons-letter-disabled:hover{background:#f7f3f2;border-color:#a97f7a;color:#66403b}
+body[data-page="genealogie"][data-theme="light"] .persons-name-index{background:linear-gradient(
+    140deg,
+    #f4efec,
+    #f4efec
+  )}
+body[data-page="genealogie"][data-theme="light"] .persons-action:hover{background:rgba(183,144,98,0.14)}
+body[data-page="genealogie"][data-theme="light"] .persons-info-card{background:linear-gradient(
+    150deg,
+    #f4efec,
+    #f4efec
+  )}
+body[data-page="genealogie"][data-theme="light"] .persons-info-number{color:rgba(102,76,44,0.85)}
+body[data-page="genealogie"][data-theme="light"] .persons-notice{border:1px solid rgba(140,117,89,0.35);background:rgba(222,217,211,0.19)}
+
+/* kontakt: gemeinsame Oberflächen */
+
+
+/* kontakt/datenschutz.css */
+body[data-page="kontakt"][data-theme="light"] .privacy-rights{color:#354b5c}
+body[data-page="kontakt"][data-theme="light"] .privacy-rights li::marker{color:#2e5f64}
+
+/* kontakt/impressum.css */
+body[data-page="kontakt"][data-theme="light"] .legal-page{color:#2a2f37}
+body[data-page="kontakt"][data-theme="light"] .legal-eyebrow{color:#2e5f64}
+body[data-page="kontakt"][data-theme="light"] .legal-heading h1 span{color:#2e5f64}
+body[data-page="kontakt"][data-theme="light"] .legal-heading > p:last-child{color:#354b5c}
+body[data-page="kontakt"][data-theme="light"] .legal-card{border:1px solid rgba(86,138,143,0.33);background:linear-gradient(
+    145deg,
+    #edf0f2 0%,
+    #edf0f2 55%,
+    #eef0f2 100%
+  );box-shadow:0 18px 45px rgba(54,55,78,0.13),
+    0 0 25px rgba(111,188,195,0.04)}
+body[data-page="kontakt"][data-theme="light"] .legal-block h2{color:#2a2f37}
+body[data-page="kontakt"][data-theme="light"] .legal-block p{color:#354b5c}
+body[data-page="kontakt"][data-theme="light"] .legal-block a{color:#2e5f64}
+body[data-page="kontakt"][data-theme="light"] .legal-block a:hover{color:#2a2f37}
+body[data-page="kontakt"][data-theme="light"] .legal-block .legal-reference{color:#2e5f64}
+body[data-page="kontakt"][data-theme="light"] .legal-divider{background:linear-gradient(
+    90deg,
+    rgba(111,188,195,0.19),
+    transparent
+  )}
+
+/* kontakt/kontakt.css */
+body[data-page="kontakt"][data-theme="light"] .contact-page{color:#2a2f37}
+body[data-page="kontakt"][data-theme="light"] .contact-eyebrow{color:#2e5f64}
+body[data-page="kontakt"][data-theme="light"] .contact-heading h1 span{color:#2e5f64}
+body[data-page="kontakt"][data-theme="light"] .contact-heading > p:last-child{color:#354b5c}
+body[data-page="kontakt"][data-theme="light"] .contact-information > p{color:#354b5c}
+body[data-page="kontakt"][data-theme="light"] .contact-divider{background:linear-gradient(
+    90deg,
+    rgba(111,188,195,0.19),
+    transparent
+  )}
+body[data-page="kontakt"][data-theme="light"] .contact-method-icon{color:#2e5f64;text-shadow:none}
+body[data-page="kontakt"][data-theme="light"] .contact-method:hover .contact-method-icon{color:#195c78;text-shadow:none}
+body[data-page="kontakt"][data-theme="light"] .contact-method p{color:#354b5c}
+body[data-page="kontakt"][data-theme="light"] .contact-method-link{color:#2e5f64}
+body[data-page="kontakt"][data-theme="light"] .contact-method-link:hover{color:#195e78;text-shadow:none}
+body[data-page="kontakt"][data-theme="light"] .contact-method-link:focus-visible{color:#195e78;text-shadow:none}
+body[data-page="kontakt"][data-theme="light"] .contact-method-link:focus-visible{outline:1px solid #548d92}
+
+/* ueber-mich: gemeinsame Oberflächen */
+
+
+/* ueber-mich/ueber-mich.css */
+body[data-page="ueber-mich"][data-theme="light"] .about-eyebrow{color:#2a5368}
+body[data-page="ueber-mich"][data-theme="light"] .about-hero h1 span{color:#2a5368}
+body[data-page="ueber-mich"][data-theme="light"] .about-hero-copy p:not(.about-eyebrow){color:#354a5c}
+body[data-page="ueber-mich"][data-theme="light"] .about-hero-copy .about-lead{color:#2a2f37 !important}
+body[data-page="ueber-mich"][data-theme="light"] .about-portrait{border:1px solid rgba(86,138,143,0.55);box-shadow:0 16px 40px rgba(54,55,78,0.13),
+    0 0 28px rgba(111,188,195,0.12)}
+body[data-page="ueber-mich"][data-theme="light"] .about-portrait-caption{color:#424a57}
+body[data-page="ueber-mich"][data-theme="light"] .about-section-heading > p:last-child:not(.about-eyebrow){color:#354a5c}
+body[data-page="ueber-mich"][data-theme="light"] .journey-intro-hint{color:#3b5766}
+body[data-page="ueber-mich"][data-theme="light"] .journey-down-arrow{color:#24566e}
+body[data-page="ueber-mich"][data-theme="light"] .journey-track{background:rgba(143,165,181,0.19)}
+body[data-page="ueber-mich"][data-theme="light"] .journey-track-progress{background:linear-gradient(
+    180deg,
+    #dbe4e8,
+    #dde3e6,
+    #dbe4e8
+  );box-shadow:0 0 8px rgba(111,188,195,0.13),
+    0 0 18px rgba(111,188,195,0.13)}
+body[data-page="ueber-mich"][data-theme="light"] .journey-year{color:#22566f}
+body[data-page="ueber-mich"][data-theme="light"] .journey-year::before{background:rgba(151,198,218,0.19)}
+body[data-page="ueber-mich"][data-theme="light"] .journey-entry::before{background:#ecf0f3;border:1px solid #4286a4;box-shadow:0 0 10px rgba(111,188,195,0.13)}
+body[data-page="ueber-mich"][data-theme="light"] .journey-entry.journey-active::before{background:#dbe4e8;box-shadow:0 0 15px rgba(139,201,231,0.13)}
+body[data-page="ueber-mich"][data-theme="light"] .journey-media-inner{border:1px solid rgba(86,138,143,0.33);background:#edf0f2;box-shadow:0 18px 45px rgba(54,55,78,0.13)}
+body[data-page="ueber-mich"][data-theme="light"] .journey-media figcaption{color:#3b5366}
+body[data-page="ueber-mich"][data-theme="light"] .journey-category{color:#2a5567}
+body[data-page="ueber-mich"][data-theme="light"] .journey-copy h3{color:#2a2f37}
+body[data-page="ueber-mich"][data-theme="light"] .journey-place{color:#24566e !important}
+body[data-page="ueber-mich"][data-theme="light"] .journey-copy p{color:#354c5c}
+body[data-page="ueber-mich"][data-theme="light"] .journey-copy strong{color:#2a2f37}
+body[data-page="ueber-mich"][data-theme="light"] .journey-copy .journey-keywords{color:#3b5566}
+body[data-page="ueber-mich"][data-theme="light"] .about-skill-card{border:1px solid rgba(86,138,143,0.33);background:linear-gradient(
+    145deg,
+    #eef0f2,
+    #eef0f2
+  )}
+body[data-page="ueber-mich"][data-theme="light"] .about-skill-card h3{color:#2a2f37}
+body[data-page="ueber-mich"][data-theme="light"] .about-skill-card p{color:#354a5c}
+body[data-page="ueber-mich"][data-theme="light"] .about-project-card{border:1px solid rgba(86,138,143,0.33);background:radial-gradient(
+      ellipse at 0 0,
+      rgba(85,149,195,0.16),
+      transparent 75%
+    ),
+    #edf0f2}
+body[data-page="ueber-mich"][data-theme="light"] .about-project-year{color:#2b5466}
+body[data-page="ueber-mich"][data-theme="light"] .about-project-card p{color:#354c5c}
+body[data-page="ueber-mich"][data-theme="light"] .about-project-card a{color:#2a2f37;border:1px solid rgba(86,138,143,0.42)}
+body[data-page="ueber-mich"][data-theme="light"] .about-project-card a:hover{background:rgba(111,188,195,0.13);border-color:#49829d}
+body[data-page="ueber-mich"][data-theme="light"] .about-project-card a span{color:#24566e}
+
+/* The portal worlds retain their original dark photo heroes and artwork viewers. */
+body[data-page="portale"][data-theme="light"] .portal-detail-hero {color:#f5f2f7}
+body[data-page="portale"][data-theme="light"] .portal-overview .portal-card-button {
+  border-color:color-mix(in srgb,var(--portal-accent) 65%,#322338);
+}
+body[data-page="portale"][data-theme="light"] .portal-overview .portal-card-button::after {
+  color:color-mix(in srgb,var(--portal-accent) 55%,#28202d);
+}
+body[data-page="genealogie"][data-theme="light"] .genealogy-card-icon img {
+  /* The historical/file icons remain recognizable on cream-colored cards. */
+  filter:brightness(.78);
+}
+body[data-page="genealogie"][data-theme="light"] .genealogy-page {
+  --genealogy-text:#362b21;--genealogy-text-soft:#5d4c3b;
+}
+body[data-page="portale"][data-theme="light"] .portal-overview .portal-card {
+  background:
+    radial-gradient(ellipse at 16% 15%, var(--portal-glow-strong), transparent 75%),
+    radial-gradient(ellipse at 95% 90%, var(--portal-glow-soft), transparent 70%),
+    linear-gradient(155deg,#f9f7fa,#efedf1);
+}

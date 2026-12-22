@@ -79,7 +79,7 @@ main > h1:first-child{margin-top:0}
 <link rel="stylesheet" href="/stream-check/workspace.css?v=1">
 </head>
 <body>
-<header class="rd-header topline"><div class="rd-header-inner"><a href="/" class="rd-wordmark" aria-label="RichwinDesign Tools – zur Startseite richwindesign.com"><b>Richwin</b>Design<span class="rd-wordmark-area">Tools</span></a><button class="sub" id="theme" type="button" aria-label="Farbschema wechseln">◐ Design wechseln</button></div></header>
+<header class="rd-header topline rd-stream-header"><div class="rd-header-inner"><a href="/" class="rd-wordmark" aria-label="RichwinDesign Tools – zur Startseite richwindesign.com"><b>Richwin</b>Design<span class="rd-wordmark-area">Tools</span></a><nav class="rd-knowledge-nav" aria-label="Journal, Tools und Tutorials"><a href="/ki-journal/">Journal</a><a href="/design-tools/" aria-current="location">Tools</a><a href="/tutorials/">Tutorials</a></nav><button class="sub" id="theme" type="button" aria-label="Farbschema wechseln">◐ Design wechseln</button></div></header>
 <main>
 <h1>Stream-Check</h1>
 <p class="lead">Teste Stimme, Bild, Technik und Setup, bevor du live gehst. Jedes Ergebnis kommt mit einer Erklärung und einem konkreten Tipp.</p>
@@ -154,8 +154,8 @@ function mic(){var id=$("#micDevice").value;return navigator.mediaDevices.getUse
 function camera(){var id=$("#camDevice").value;return navigator.mediaDevices.getUserMedia({video:id?{deviceId:{exact:id}}:true})}
 async function devices(){var st=null;try{st=await navigator.mediaDevices.getUserMedia({audio:true});var ds=await navigator.mediaDevices.enumerateDevices();[["micDevice","audioinput"],["camDevice","videoinput"]].forEach(function(pair){var el=$("#"+pair[0]),old=el.value;el.length=1;ds.filter(d=>d.kind===pair[1]).forEach(function(d,i){if(d.deviceId)el.add(new Option(d.label||("Gerät "+(i+1)),d.deviceId))});el.value=old||"";if(el.selectedIndex<0)el.selectedIndex=0});$("#deviceStatus").textContent="Geräte aktualisiert."}catch(e){$("#deviceStatus").textContent="Geräte konnten nicht erkannt werden."}finally{stop(st)}}
 $("#devices").addEventListener("click",devices);
-$("#theme").addEventListener("click",function(){var root=document.documentElement;var light=root.dataset.theme==="light"||(!root.dataset.theme&&matchMedia("(prefers-color-scheme:light)").matches);root.dataset.theme=light?"dark":"light";try{localStorage.setItem("sc_theme",root.dataset.theme)}catch(e){}});
-try{var theme=localStorage.getItem("sc_theme");if(!document.documentElement.classList.contains("embedded-stream")&&(theme==="dark"||theme==="light"))document.documentElement.dataset.theme=theme}catch(e){}
+$("#theme").addEventListener("click",function(){var root=document.documentElement;var light=root.dataset.theme==="light"||(!root.dataset.theme&&matchMedia("(prefers-color-scheme:light)").matches);root.dataset.theme=light?"dark":"light";try{localStorage.setItem("rwd-theme",root.dataset.theme);localStorage.setItem("sc_theme",root.dataset.theme)}catch(e){}});
+try{var theme=localStorage.getItem("rwd-theme")||localStorage.getItem("sc_theme");if(!document.documentElement.classList.contains("embedded-stream")&&(theme==="dark"||theme==="light"))document.documentElement.dataset.theme=theme}catch(e){}
 function light(v){var c=document.createElement("canvas");c.width=48;c.height=27;var x=c.getContext("2d");x.drawImage(v,0,0,48,27);var d=x.getImageData(0,0,48,27).data,cs=0,cn=0,bs=0,bn=0;
   for(var py=0;py<27;py++)for(var px=0;px<48;px++){var i=(py*48+px)*4,l=.2126*d[i]+.7152*d[i+1]+.0722*d[i+2];if(px>=16&&px<32&&py>=6&&py<21){cs+=l;cn++}else{bs+=l;bn++}}
   return {c:cs/cn,b:bs/bn}}
@@ -307,6 +307,7 @@ if(window.ResizeObserver)new ResizeObserver(size).observe(main);
 window.addEventListener('load',size);window.addEventListener('resize',size);size();
 })();
 </script>
+<script defer src="/assets/js/rd-header.js?v=1"></script>
 </body>
 </html>
 

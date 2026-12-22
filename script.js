@@ -502,52 +502,43 @@ if (activePage === "kontakt") {
   }
 
 
-  /* =========================================
-     PORTFOLIO – DARK/LIGHT UMSCHALTER V18
-     Nur für Startseite und portfolio/*.
-     Andere Einstiegsbereiche bleiben unangetastet.
-     ========================================= */
-  if (activePage === "portfolio") {
-    const themeKey = "richwindesign-portfolio-theme";
+  /* Global theme preference; keep legacy portfolio preference as a fallback. */
+  {
+    const themeKey = "rwd-theme";
     let savedTheme = "dark";
     try {
-      if (window.localStorage.getItem(themeKey) === "light") {
-        savedTheme = "light";
-      }
-    } catch (_) {
-      // Privater Modus oder gesperrter Speicher: Dark Mode verwenden.
+      const preference = localStorage.getItem(themeKey) || localStorage.getItem("richwindesign-portfolio-theme");
+      if (preference === "light") savedTheme = "light";
+    } catch (_) {}
+    if (activePage !== "portfolio") {
+      const lightCSS = document.createElement("link");
+      lightCSS.rel = "stylesheet";
+      lightCSS.href = url("assets/css/rd-area-light.css?v=1");
+      document.head.append(lightCSS);
     }
-
-    function setPortfolioTheme(theme) {
+    const switcher = document.createElement("button");
+    switcher.type = "button";
+    switcher.className = "portfolio-theme-toggle";
+    function setSiteTheme(theme) {
       const light = theme === "light";
       document.body.dataset.theme = light ? "light" : "dark";
-      const switcher = header.querySelector(".portfolio-theme-toggle");
-      if (switcher) {
-        switcher.setAttribute("aria-pressed", String(light));
-        switcher.setAttribute("aria-label", light ? "Dark Mode einschalten" : "Light Mode einschalten");
-        switcher.setAttribute("title", light ? "Dark Mode" : "Light Mode");
-        switcher.querySelector(".theme-toggle-moon").hidden = !light;
-        switcher.querySelector(".theme-toggle-sun").hidden = light;
-      }
+      switcher.setAttribute("aria-pressed", String(light));
+      switcher.setAttribute("aria-label", light ? "Dark Mode einschalten" : "Light Mode einschalten");
+      switcher.setAttribute("title", light ? "Dark Mode" : "Light Mode");
+      switcher.textContent = light ? "Dark Mode" : "Light Mode";
     }
-
-    const social = header.querySelector(".social-links");
-    if (social) {
-      const switcher = document.createElement("button");
-      switcher.type = "button";
-      switcher.className = "portfolio-theme-toggle";
-      switcher.innerHTML = `
-        <svg class="theme-toggle-sun" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></svg>
-        <svg class="theme-toggle-moon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.5 14.4A8.4 8.4 0 0 1 9.6 3.5 8.5 8.5 0 1 0 20.5 14.4Z"/></svg>`;
-      social.appendChild(switcher);
-      switcher.addEventListener("click", () => {
-        const nextTheme = document.body.dataset.theme === "light" ? "dark" : "light";
-        setPortfolioTheme(nextTheme);
-        try { window.localStorage.setItem(themeKey, nextTheme); } catch (_) {}
-      });
-    }
-    setPortfolioTheme(savedTheme);
+    header.querySelector(".social-links").prepend(switcher);
+    switcher.addEventListener("click", () => {
+      const next = document.body.dataset.theme === "light" ? "dark" : "light";
+      setSiteTheme(next);
+      try { localStorage.setItem(themeKey, next); localStorage.setItem("richwindesign-portfolio-theme", next); } catch (_) {}
+    });
+    setSiteTheme(savedTheme);
   }
+  
+  const rdHeaderScript = document.createElement('script');
+  rdHeaderScript.src = url("assets/js/rd-header.js?v=1");
+  document.head.append(rdHeaderScript);
 
   /* =========================================
      MEGA-MENÜ – LINKS
