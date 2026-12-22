@@ -1,0 +1,259 @@
+/* One header geometry for the full RichwinDesign site.
+   The original section navigation, destination links and content remain local. */
+header.rd-unified-header {
+  --rd-nav-accent: var(--header-accent, var(--accent, var(--acc, #8fd3d8)));
+  --rd-nav-ink: var(--fg, var(--text, var(--ink, #f1f3f5)));
+  --rd-nav-muted: color-mix(in srgb, var(--rd-nav-ink) 88%, transparent);
+  --rd-nav-edge: var(--header-border-color, var(--line, #6f8e91));
+  box-sizing:border-box;
+  width:100%;
+  max-width:none;
+  margin:0;
+  padding:0;
+}
+header.rd-unified-header[data-mode="light"] {
+  --rd-nav-ink: var(--fg, var(--text, var(--ink, #172b38)));
+}
+header.rd-unified-header > :is(.header-inner,.rd-header-inner) {
+  display:grid;
+  grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);
+  align-items:center;
+  gap:16px;
+  min-height:var(--rd-header-h);
+  width:100%;
+  max-width:var(--rd-max);
+  box-sizing:border-box;
+  margin:0 auto;
+  padding:0 var(--rd-pad);
+}
+header.rd-unified-header > :is(.header-inner,.rd-header-inner) > .rd-wordmark {
+  grid-area:auto;
+  justify-self:start;
+  margin:0;
+  top:1.5px;
+  color:var(--rd-nav-ink);
+  text-shadow:none;
+}
+header.rd-unified-header .rd-wordmark-area {color:var(--rd-nav-accent)}
+header.rd-unified-header > :is(.header-inner,.rd-header-inner) > .rd-header-nav {
+  display:flex;
+  grid-area:auto;
+  justify-content:center;
+  align-items:center;
+  flex-wrap:nowrap;
+  gap:34px;
+  width:auto;
+  min-width:0;
+  padding:0;
+  margin:0;
+  white-space:nowrap;
+}
+header.rd-unified-header .rd-header-nav > a,
+header.rd-unified-header .rd-header-nav > a[data-nav] {
+  position:relative;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  grid-area:auto;
+  left:auto;
+  transform:none;
+  height:48px;
+  padding:0;
+  margin:0;
+  border:0;
+  color:var(--rd-nav-muted);
+  font:400 15px/1.35 "Manrope",Arial,sans-serif;
+  letter-spacing:normal;
+  text-decoration:none;
+  text-shadow:none;
+}
+header.rd-unified-header .rd-header-nav > a:is(:hover,:focus-visible,.active,[aria-current]),
+header.rd-unified-header .rd-header-nav > a[data-nav]:is(:hover,:focus-visible,.active,[aria-current]) {
+  color:var(--rd-nav-ink);
+}
+header.rd-unified-header .rd-header-nav > a::after,
+header.rd-unified-header .rd-header-nav > a:hover::after,
+header.rd-unified-header .rd-header-nav > a.mega-hovered::after,
+header.rd-unified-header .rd-header-nav > a.mega-trigger::after {
+  content:none;
+}
+header.rd-unified-header .rd-header-nav > a:is(.active,[aria-current])::after,
+header.rd-unified-header .rd-header-nav > a.mega-trigger:is(.active,[aria-current])::after {
+  content:"";
+  position:absolute;
+  width:30px;
+  height:1px;
+  left:50%;
+  right:auto;
+  bottom:5px;
+  transform:translateX(-50%);
+  background:var(--rd-nav-accent);
+  border-radius:1px;
+  box-shadow:none;
+  transition:none;
+}
+header.rd-unified-header .rd-header-actions {
+  display:flex;
+  grid-area:auto;
+  justify-self:end;
+  align-items:center;
+  justify-content:flex-end;
+  gap:13px;
+  width:max-content;
+  max-width:100%;
+  margin:0;
+  padding:0;
+}
+header.rd-unified-header .rd-header-actions > a {
+  display:inline-flex;
+  flex:0 0 20px;
+  align-items:center;
+  justify-content:center;
+  width:20px;
+  height:32px;
+  padding:0;
+  margin:0;
+  background:transparent;
+  border:0;
+  box-shadow:none;
+  text-decoration:none;
+}
+header.rd-unified-header .rd-header-actions > a img {
+  display:block;
+  width:20px;
+  height:20px;
+  object-fit:contain;
+}
+header.rd-unified-header[data-mode="light"] .rd-header-actions > a img {
+  filter:brightness(0) saturate(100%);
+  opacity:.86;
+}
+header.rd-unified-header .rd-header-actions > .rd-theme-toggle,
+body[data-page] header.rd-unified-header .rd-header-actions > .rd-theme-toggle,
+html.design-tools-page header.rd-unified-header .rd-header-actions > #theme {
+  appearance:none;
+  box-sizing:border-box;
+  position:static;
+  inset:auto;
+  transform:none;
+  display:inline-flex;
+  flex:0 0 32px;
+  align-items:center;
+  justify-content:center;
+  width:32px;
+  height:32px;
+  min-height:32px;
+  max-width:none;
+  padding:0;
+  margin:0;
+  border:1px solid var(--rd-nav-edge);
+  border-radius:50%;
+  background:color-mix(in srgb, var(--rd-nav-accent) 8%, transparent);
+  color:var(--rd-nav-accent);
+  font-size:0;
+  line-height:0;
+  cursor:pointer;
+  box-shadow:none;
+}
+header.rd-unified-header .rd-header-actions > .rd-theme-toggle:hover,
+body[data-page] header.rd-unified-header .rd-header-actions > .rd-theme-toggle:hover,
+html.design-tools-page header.rd-unified-header .rd-header-actions > #theme:hover {
+  background:color-mix(in srgb, var(--rd-nav-accent) 18%, transparent);
+  border-color:var(--rd-nav-accent);
+  transform:none;
+}
+header.rd-unified-header .rd-theme-toggle svg {display:none!important}
+header.rd-unified-header .rd-theme-toggle::before {
+  content:"";
+  flex:none;
+  width:17px;
+  height:17px;
+  background:currentColor;
+  mask:center/contain no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='4'/%3E%3Cpath d='M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42'/%3E%3C/svg%3E");
+}
+header.rd-unified-header[data-mode="light"] .rd-theme-toggle::before {
+  mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20.5 14.4A8.4 8.4 0 0 1 9.6 3.5 8.5 8.5 0 1 0 20.5 14.4Z'/%3E%3C/svg%3E");
+}
+header.rd-unified-header :is(.rd-wordmark,.rd-header-nav > a,.rd-header-actions > a,.rd-theme-toggle):focus-visible {
+  outline:2px solid var(--rd-nav-accent);
+  outline-offset:3px;
+  border-radius:4px;
+}
+body[data-page="portale"] header.rd-unified-header {
+  --rd-nav-accent:#c7b5d8;
+  --rd-nav-edge:#686172;
+  background:
+    radial-gradient(ellipse 42% 175% at 15% 50%, #423248 0%, transparent 95%),
+    radial-gradient(ellipse 45% 155% at 85% 50%, #3b3038 0%, transparent 95%),
+    linear-gradient(100deg,#19171e,#17161a 48%,#232027);
+  border-bottom-color:#514856;
+}
+body[data-page="portale"] header.rd-unified-header::after {background:var(--rd-nav-accent);opacity:.12}
+body[data-page="portale"][data-theme="light"] header.rd-unified-header {
+  --rd-nav-accent:#704a80;
+  --rd-nav-edge:#9c8da7;
+  background:
+    radial-gradient(ellipse 40% 170% at 18% 50%,#d9cbe1,transparent 95%),
+    radial-gradient(ellipse 45% 150% at 82% 50%,#e0cfd3,transparent 95%),
+    linear-gradient(100deg,#e9e3eb,#eeeaf0,#e5dce5);
+  border-bottom-color:#b9aaba;
+}
+body[data-theme="light"] header.site-header.rd-unified-header .header-logo,
+body[data-theme="light"] header.site-header.rd-unified-header .rd-header-nav > a {
+  color:var(--rd-nav-ink);
+}
+/* Desktop positions stay identical; on mobile the nav becomes a centered second row. */
+@media(max-width:950px) {
+  header.rd-unified-header > :is(.header-inner,.rd-header-inner) {
+    grid-template-columns:minmax(0,1fr) auto;
+    gap:10px 12px;
+    min-height:0;
+    padding:12px var(--rd-pad) 6px;
+  }
+  header.rd-unified-header > :is(.header-inner,.rd-header-inner) > .rd-wordmark {
+    grid-area:1/1;top:0;align-self:center;
+  }
+  header.rd-unified-header > :is(.header-inner,.rd-header-inner) > .rd-header-actions {grid-area:1/2;gap:8px}
+  header.rd-unified-header > :is(.header-inner,.rd-header-inner) > .rd-header-nav {
+    grid-area:2/1/3/-1;
+    gap:26px;
+    width:100%;
+  }
+  header.rd-unified-header .rd-header-nav > a,
+  header.rd-unified-header .rd-header-nav > a[data-nav] {height:40px;font-size:13px}
+}
+@media(max-width:380px) {
+  header.rd-unified-header > :is(.header-inner,.rd-header-inner) {gap:10px 6px}
+  header.rd-unified-header > :is(.header-inner,.rd-header-inner) > .rd-header-actions {gap:6px}
+  header.rd-unified-header .rd-header-actions > a {width:18px;flex-basis:18px}
+  header.rd-unified-header .rd-header-actions > a img {width:18px;height:18px}
+  header.rd-unified-header > :is(.header-inner,.rd-header-inner) > .rd-header-nav {gap:19px}
+}
+@media(max-width:300px) {
+  header.rd-unified-header > :is(.header-inner,.rd-header-inner) {grid-template-columns:1fr;gap:16px}
+  header.rd-unified-header > :is(.header-inner,.rd-header-inner) > .rd-wordmark {grid-area:1/1;justify-self:center}
+  header.rd-unified-header > :is(.header-inner,.rd-header-inner) > .rd-header-actions {grid-area:2/1;justify-self:center}
+  header.rd-unified-header > :is(.header-inner,.rd-header-inner) > .rd-header-nav {grid-area:3/1}
+}
+/* Override legacy portfolio-only social spacing and hit areas, not their assets. */
+body[data-page] header.site-header.rd-unified-header .rd-header-actions {gap:13px}
+body[data-page] header.site-header.rd-unified-header .rd-header-actions > a {
+  flex:0 0 20px;width:20px;height:32px;padding:0;margin:0;
+}
+body[data-page][data-theme="light"] header.site-header.rd-unified-header .rd-header-actions > a img {
+  filter:brightness(0) saturate(100%);opacity:.86;
+}
+@media(max-width:950px) {
+  body[data-page] header.site-header.rd-unified-header .rd-header-actions {gap:8px}
+}
+@media(max-width:380px) {
+  body[data-page] header.site-header.rd-unified-header .rd-header-actions {gap:6px}
+  body[data-page] header.site-header.rd-unified-header .rd-header-actions > a {width:18px;flex-basis:18px}
+  body[data-page] header.site-header.rd-unified-header .rd-header-actions > a img {width:18px;height:18px}
+}
+body[data-page] header.site-header.rd-unified-header .rd-wordmark-area {color:var(--rd-nav-accent)}
+/* Ensure the icon itself, rather than a legacy text or SVG, is the only visible glyph. */
+body[data-page="portfolio"][data-theme="light"] header.site-header.rd-unified-header .rd-theme-toggle {color:var(--rd-nav-accent)}
+/* Common wordmark and nav baseline, including standalone Tools pages. */
+header.rd-unified-header .rd-wordmark a {color:inherit;text-decoration:none}
+header.rd-unified-header .rd-wordmark a.rd-wordmark-area {color:var(--rd-nav-accent)}

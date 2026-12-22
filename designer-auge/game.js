@@ -1,7 +1,7 @@
 (()=>{'use strict';
 const widget=document.querySelector('[data-game]');if(!widget)return;
 const root=document.documentElement,theme=document.querySelector('#theme');
-if(!root.classList.contains('design-tools-page')&&theme){try{const saved=localStorage.getItem('sc_theme')||localStorage.getItem('rwd-tools-theme');root.classList.toggle('light',saved==='light'||(!saved&&matchMedia('(prefers-color-scheme: light)').matches))}catch{}const label=()=>theme.textContent=root.classList.contains('light')?'Dark Mode':'Light Mode';label();theme.onclick=()=>{root.classList.toggle('light');label();try{localStorage.setItem('sc_theme',root.classList.contains('light')?'light':'dark')}catch{}}}
+if(!root.classList.contains('design-tools-page')&&theme){try{const saved=localStorage.getItem('rwd-theme')||localStorage.getItem('sc_theme')||localStorage.getItem('rwd-tools-theme');root.classList.toggle('light',saved==='light'||(!saved&&matchMedia('(prefers-color-scheme: light)').matches))}catch{}const label=()=>theme.textContent=root.classList.contains('light')?'Dark Mode':'Light Mode';label();theme.onclick=()=>{root.classList.toggle('light');label();try{localStorage.setItem('rwd-theme',root.classList.contains('light')?'light':'dark');localStorage.setItem('sc_theme',root.classList.contains('light')?'light':'dark')}catch{}}}
 const $=id=>widget.querySelector('#'+id),key='rwd-designer-highscores-v1',playerKey='rwd-designer-player-v1';
 const grid=$('grid'),points=$('points'),record=$('best'),message=$('game-result'),form=$('score-form'),nameInput=$('score-name'),status=$('score-status');
 const clean=v=>typeof v==='string'?v.trim().replace(/\s+/g,' ').slice(0,24):'';

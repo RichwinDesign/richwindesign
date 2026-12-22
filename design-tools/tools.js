@@ -1,4 +1,4 @@
-(()=>{'use strict';const root=document.documentElement,theme=document.querySelector('#theme');try{const saved=localStorage.getItem('sc_theme')||localStorage.getItem('rwd-tools-theme');root.classList.toggle('light',saved==='light'||(!saved&&matchMedia('(prefers-color-scheme: light)').matches))}catch{}const updateThemeLabel=()=>{theme.textContent=root.classList.contains('light')?'Dark Mode':'Light Mode'};updateThemeLabel();theme.onclick=()=>{root.classList.toggle('light');updateThemeLabel();try{localStorage.setItem('sc_theme',root.classList.contains('light')?'light':'dark')}catch{};syncStreamTheme()};
+(()=>{'use strict';const root=document.documentElement,theme=document.querySelector('#theme');try{const saved=localStorage.getItem('rwd-theme')||localStorage.getItem('sc_theme')||localStorage.getItem('rwd-tools-theme');root.classList.toggle('light',saved==='light'||(!saved&&matchMedia('(prefers-color-scheme: light)').matches))}catch{}const updateThemeLabel=()=>{theme.textContent=root.classList.contains('light')?'Dark Mode':'Light Mode'};updateThemeLabel();theme.onclick=()=>{root.classList.toggle('light');updateThemeLabel();try{localStorage.setItem('rwd-theme',root.classList.contains('light')?'light':'dark');localStorage.setItem('sc_theme',root.classList.contains('light')?'light':'dark')}catch{};syncStreamTheme()};
 const $=id=>document.getElementById(id);
 const buttons=[...document.querySelectorAll('[data-tool]')];
 let streamFrame=null,streamObserver=null;
@@ -65,3 +65,8 @@ const reset=(btnId,inputId)=>{const b=document.getElementById(btnId),i=document.
 reset('nt-cert-remove-logo','nt-cert-logo');reset('pdf-back','pdf-files');
 document.querySelectorAll('[data-pdf-mode]').forEach(b=>b.addEventListener('click',()=>{const i=document.getElementById('pdf-files');i&&i._rdFileReset&&i._rdFileReset()}));})();
 
+
+
+  const rdHeaderScript = document.createElement('script');
+  rdHeaderScript.src = "/assets/js/rd-header.js?v=1";
+  document.head.append(rdHeaderScript);
