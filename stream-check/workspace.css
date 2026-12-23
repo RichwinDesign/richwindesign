@@ -111,3 +111,56 @@ html.embedded-stream .cell {border-radius:12px}
   html.embedded-stream .coach-monitor {padding:16px}
   html.embedded-stream .tabs button {font-size:.9rem;padding-inline:5px}
 }
+
+/* Always visible, local camera check. No camera permission until the user starts it. */
+.camera-check {
+  min-width:0;
+  display:grid;
+  gap:12px;
+  margin:20px 0;
+  padding:16px;
+  border:1px solid color-mix(in srgb,var(--line) 55%,transparent);
+  border-radius:14px;
+  background:color-mix(in srgb,var(--c2) 85%,var(--card));
+}
+.camera-check h3 {font-size:1rem;margin:0;line-height:1.4}
+.camera-frame {
+  position:relative;
+  display:grid;
+  place-items:center;
+  width:100%;
+  aspect-ratio:16/9;
+  min-height:100px;
+  overflow:hidden;
+  border-radius:10px;
+  border:1px solid color-mix(in srgb,var(--line) 45%,transparent);
+  background:var(--card);
+}
+.camera-frame video {
+  display:block;
+  width:100%;
+  max-width:none;
+  height:100%;
+  margin:0;
+  object-fit:contain;
+  background:#080a0b;
+  border-radius:0;
+  transform:scaleX(-1);
+  position:absolute;
+  inset:0;
+}
+.camera-frame video[hidden],.camera-placeholder[hidden] {display:none!important}
+.camera-placeholder {color:var(--mute);font-size:.92rem;padding:16px;text-align:center}
+.camera-details {min-width:0;align-self:start}
+.camera-details > p {margin:0 0 12px;overflow-wrap:anywhere}
+.camera-actions {display:flex;flex-wrap:wrap;gap:8px}
+.camera-actions button {font-size:.89rem}
+.camera-details .camera-privacy {margin:12px 0 0;font-size:.81rem}
+.camera-check--probe {
+  grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);
+  align-items:start;
+}
+.camera-check--probe h3 {grid-column:1/-1}
+html.embedded-stream .coach-monitor > .camera-check {order:5;margin:18px 0 0;background:var(--card);padding:14px}
+html.embedded-stream .camera-check--probe {margin:20px 0 24px}
+@media(max-width:650px){.camera-check--probe {grid-template-columns:1fr}.camera-actions button {flex:1 1 155px}}
