@@ -4,9 +4,9 @@
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <meta charset="utf-8">
 <title>Stream-Check</title><link rel="stylesheet" href="/assets/css/rd-header.css">
-<meta name="claude:search" content="Browser-Tool für Streamer: Sprech-Coach mit Score (Tempo, Füllwörter, Pausen, Betonung, Pegel, Rauschen, Licht) und Stream-Generalprobe mit Mikro-, Kamera-, Ton- und Verbindungstest plus Checkliste. Es werden keine Aufnahmen gespeichert, nur Nutzungszähler. Eine Transparenz-Seite erklärt alles. Ähnlich wie ein Setup- oder Speech-Analyzer.">
+<meta name="claude:search" content="Browser-Tool für Streamer: Sprech-Coach mit Score (Tempo, Füllwörter, Pausen, Betonung, Pegel, Rauschen, Licht) und Stream-Generalprobe mit Mikro-, Kamera-, Ton- und Verbindungstest plus Checkliste. Auf Wunsch kann die eigene Sprachaufnahme vorübergehend lokal angehört werden. Nur Nutzungszähler werden dauerhaft gespeichert. Eine Transparenz-Seite erklärt alles. Ähnlich wie ein Setup- oder Speech-Analyzer.">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="description" content="Stream-Check von Richwin Design: Teste Stimme, Licht, Mikro, Kamera und Setup, bevor du live gehst. Kostenlos, im Browser, ohne Aufnahmen zu speichern.">
+<meta name="description" content="Stream-Check von Richwin Design: Teste Stimme, Licht, Mikro, Kamera und Setup, bevor du live gehst. Kostenlos, im Browser, mit optionaler lokaler Wiedergabe ohne dauerhafte Speicherung.">
 <script>if(window.parent!==window&&new URLSearchParams(location.search).get("embed")==="1"){document.documentElement.classList.add("embedded-stream");var initialTheme=new URLSearchParams(location.search).get("theme");if(initialTheme==="light"||initialTheme==="dark")document.documentElement.dataset.theme=initialTheme}</script>
 <style>
 :root{--bg:#0d0c14;--card:#17161f;--c2:#201e2d;--ink:#f3f2fa;--mute:#a4a1bb;--line:#2d2b42;--acc:#c8f542;--accfg:#14170a;--vio:#9b7bff;--ok:#5be3a8;--warn:#ffc857;--bad:#ff6b7a;--track:#2a2840;color-scheme:dark;
@@ -76,14 +76,14 @@ body{font-family:"Manrope",Arial,sans-serif}
 /* Layout-Raster: Inhalt beginnt im gemeinsamen Abstand zur Header-Trennlinie */
 main > h1:first-child{margin-top:0}
 </style>
-<link rel="stylesheet" href="/stream-check/workspace.css?v=2">
+<link rel="stylesheet" href="/stream-check/workspace.css?v=3">
 </head>
 <body>
 <header class="rd-header topline rd-stream-header"><div class="rd-header-inner"><a href="/" class="rd-wordmark" aria-label="RichwinDesign Tools – zur Startseite richwindesign.com"><b>Richwin</b>Design<span class="rd-wordmark-area">Tools</span></a><nav class="rd-knowledge-nav" aria-label="Journal, Tools und Tutorials"><a href="/ki-journal/">Journal</a><a href="/design-tools/" aria-current="location">Tools</a><a href="/tutorials/">Tutorials</a></nav><button class="sub" id="theme" type="button" aria-label="Farbschema wechseln">◐ Design wechseln</button></div></header>
 <main>
 <h1>Stream-Check</h1>
 <p class="lead">Teste Stimme, Bild, Technik und Setup, bevor du live gehst. Jedes Ergebnis kommt mit einer Erklärung und einem konkreten Tipp.</p>
-<div class="pills"><span>läuft im Browser</span><span>keine Aufnahmen gespeichert</span><span>alles offen erklärt</span></div>
+<div class="pills"><span>läuft im Browser</span><span>keine dauerhafte Speicherung</span><span>alles offen erklärt</span></div>
 
 <div class="tabs" role="tablist">
 <button role="tab" aria-selected="true" data-tab="coach">🎙 Sprech-Coach</button>
@@ -96,6 +96,7 @@ main > h1:first-child{margin-top:0}
 <h2>Wie wirke ich?</h2>
 <p class="mute">Sprich bis zu 2 Minuten frei, zum Beispiel deine Begrüßung. Du kannst früher stoppen.</p>
 <div class="coach-workspace"><div class="coach-settings"><h3 class="embedded-only">Geräte & Einstellungen</h3><div class="device-grid"><label>Mikrofon<select id="micDevice"><option value="">Standardmikrofon</option></select></label><label>Kamera<select id="camDevice"><option value="">Standardkamera</option></select></label></div><button class="sub" id="devices">Geräte erkennen</button><p class="mute" id="deviceStatus" aria-live="polite">Für Gerätenamen ist ggf. eine Browserfreigabe nötig.</p><p class="mute">Die Messung erfolgt lokal. Bei aktivierter Spracherkennung kann dein Browser Audio an seinen Anbieter übertragen. <a style="color:var(--ink)" href="datenschutz.html">Datenschutz</a></p><label class="row mute"><input type="checkbox" id="speechConsent"> Spracherkennung für Tempo und Füllwörter aktivieren</label><label class="row mute"><input type="checkbox" id="useCam"> Webcam für den Licht-Check einschließen</label>
+<div class="playback-option"><label class="row mute"><input type="checkbox" id="keepAudio" checked aria-describedby="keepAudioHint"> Aufnahme anschließend anhören</label><p class="mute" id="keepAudioHint">Nur für diesen Test im Browser verfügbar. Keine dauerhafte Speicherung.</p></div>
 </div><div class="coach-monitor"><h3 class="embedded-only">Aufnahme & Live-Pegel</h3><div class="row" style="margin-top:14px">
 <button class="main" id="go">Aufnahme starten</button>
 <button class="sub" id="stop" disabled>Stoppen und auswerten</button>
@@ -110,6 +111,12 @@ main > h1:first-child{margin-top:0}
 </div></div>
 </div>
 <div class="box" id="out" hidden></div>
+<section class="box recording-playback" id="recordingPlayback" aria-labelledby="playbackTitle" hidden>
+  <h2 id="playbackTitle">So klingst du</h2>
+  <p class="mute" id="coachAudioStatus" role="status">Aufnahme wird vorbereitet …</p>
+  <audio id="coachAudio" controls preload="metadata" controlslist="nodownload" disableremoteplayback aria-label="Eigene Sprachaufnahme" hidden></audio>
+  <div class="row playback-actions"><button type="button" class="sub" id="newAudio">Zum neuen Test</button><button type="button" class="sub" id="deleteAudio">Aufnahme löschen</button></div>
+</section>
 </section>
 
 <section id="probe" hidden>
@@ -135,9 +142,9 @@ main > h1:first-child{margin-top:0}
 <li>Wörter pro Minute und Füllwörter (aus dem erkannten Text).</li>
 <li>Eine grobe Verbindungsschätzung, die dein Browser selbst liefert.</li></ul></div>
 <div class="box"><h2>Was verlässt dein Gerät?</h2>
-<p>Audio und Video werden nicht hochgeladen und nicht gespeichert. Eine Ausnahme gibt es: Die Spracherkennung macht dein Browser. Je nach Browser und Einstellung kann Audio an den Anbieter der Spracherkennung übertragen werden. Ohne aktivierte oder verfügbare Spracherkennung fehlen Tempo und Füllwörter.</p></div>
+<p>Audio und Video werden lokal verarbeitet. Ist „Aufnahme anschließend anhören“ aktiviert, bleibt der Ton vorübergehend im Arbeitsspeicher deines Browsers. Beim Löschen, nächsten Test, Tabwechsel innerhalb des Tools oder Verlassen des Stream-Checks wird die Aufnahme verworfen. Die Kamera wird nicht aufgezeichnet. Eine Ausnahme bei der lokalen Verarbeitung gibt es: Die Spracherkennung macht dein Browser. Je nach Browser und Einstellung kann Audio an den Anbieter der Spracherkennung übertragen werden. Ohne aktivierte oder verfügbare Spracherkennung fehlen Tempo und Füllwörter.</p></div>
 <div class="box"><h2>Was wird gespeichert?</h2>
-<p>Nur Zähler: wie viele Aufnahmen und Generalproben es gab und wann zuletzt. Kein Ton, kein Bild, kein Text. Nur auf deinen ausdrücklichen Wunsch wird zusätzlich dein letzter Score lokal gespeichert. Das gewählte Farbschema wird ebenfalls lokal gespeichert. Die Zähler bleiben nur in deinem Browser (localStorage) und werden an keinen Server gesendet. Du kannst sie unten jederzeit löschen.</p>
+<p>Dauerhaft gespeichert werden nur Zähler: wie viele Aufnahmen und Generalproben es gab und wann zuletzt. Kein Ton, kein Bild, kein Text im lokalen Speicher. Der Ton für die Wiedergabe bleibt nur vorübergehend im Arbeitsspeicher. Nur auf deinen ausdrücklichen Wunsch wird zusätzlich dein letzter Score lokal gespeichert. Das gewählte Farbschema wird ebenfalls lokal gespeichert. Die Zähler bleiben nur in deinem Browser (localStorage) und werden an keinen Server gesendet. Du kannst sie unten jederzeit löschen.</p>
 <div class="cell"><b>Deine Zähler</b><p class="mute" id="mine">Lädt …</p><div class="row"><button class="sub" id="wipe">Meine Zähler und Score löschen</button></div></div></div>
 </section>
 <footer class="sc-footer"><nav aria-label="Rechtliches"><a href="/kontakt/impressum.html">Impressum</a><a href="datenschutz.html">Datenschutz</a><a href="/kontakt/kontakt.html">Kontakt</a></nav><p class="mute">© 2026 RichwinDesign · Stream-Check</p></footer></main>
@@ -188,8 +195,97 @@ function micVerdict(p90,p10,clip){
 
 /* ---- Sprech-Coach ---- */
 var S=null,SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+/* Local playback is independent of speech recognition and scoring. */
+var audioGeneration=0,playbackUrl=null,playbackDecode=null;
+function discardAudio(){
+  audioGeneration++;
+  var player=$("#coachAudio");
+  player.pause();player.removeAttribute("src");player.load();player.hidden=true;
+  if(playbackUrl){URL.revokeObjectURL(playbackUrl);playbackUrl=null}
+  if(playbackDecode){playbackDecode.close().catch(function(){});playbackDecode=null}
+  $("#recordingPlayback").hidden=true;
+}
+function usableAudio(session){return session.audioId===audioGeneration&&!session.audioCancelled&&!session.cancelled}
+function audioFailed(session){
+  session.audioError=true;session.audioChunks=[];
+  if(usableAudio(session)&&session.audioFinish){
+    $("#coachAudioStatus").textContent="Die Aufnahme konnte nicht zum Anhören erstellt werden. Die Auswertung bleibt verfügbar.";
+    $("#coachAudio").hidden=true;
+  }
+}
+function pcmWav(buffer){
+  var channels=buffer.numberOfChannels,frames=buffer.length,rate=buffer.sampleRate;
+  var bytes=new ArrayBuffer(44+frames*channels*2),view=new DataView(bytes);
+  function str(offset,value){for(var i=0;i<value.length;i++)view.setUint8(offset+i,value.charCodeAt(i))}
+  str(0,"RIFF");view.setUint32(4,bytes.byteLength-8,true);str(8,"WAVE");str(12,"fmt ");view.setUint32(16,16,true);
+  view.setUint16(20,1,true);view.setUint16(22,channels,true);view.setUint32(24,rate,true);
+  view.setUint32(28,rate*channels*2,true);view.setUint16(32,channels*2,true);view.setUint16(34,16,true);
+  str(36,"data");view.setUint32(40,frames*channels*2,true);
+  var data=[];for(var c=0;c<channels;c++)data.push(buffer.getChannelData(c));
+  var pos=44;for(var f=0;f<frames;f++)for(var ch=0;ch<channels;ch++){var sample=Math.max(-1,Math.min(1,data[ch][f]));view.setInt16(pos,sample<0?sample*32768:sample*32767,true);pos+=2}
+  return new Blob([bytes],{type:"audio/wav"});
+}
+async function publishAudio(session){
+  if(!usableAudio(session)||!session.audioFinish||!session.audioStopped||session.audioPublishing)return;
+  if(session.audioError||!session.audioBlob){audioFailed(session);return}
+  session.audioPublishing=true;
+  var blob=session.audioBlob;session.audioBlob=null;
+  // Some browser-recorded WebM files lack a duration header. Decode locally to
+  // a seekable WAV when possible; retain the original playable blob as fallback.
+  if(/webm|ogg/i.test(blob.type)){
+    var decoder=null;
+    try{
+      decoder=new (window.AudioContext||window.webkitAudioContext)();playbackDecode=decoder;
+      var decoded=await decoder.decodeAudioData(await blob.arrayBuffer());
+      if(usableAudio(session))blob=pcmWav(decoded);
+    }catch(e){}finally{
+      if(decoder&&playbackDecode===decoder){playbackDecode=null;decoder.close().catch(function(){})}
+    }
+  }
+  if(!usableAudio(session))return;
+  try{
+    if(playbackUrl)URL.revokeObjectURL(playbackUrl);
+    playbackUrl=URL.createObjectURL(blob);
+    var player=$("#coachAudio");player.src=playbackUrl;player.hidden=false;
+    $("#coachAudioStatus").textContent="Höre dir deine Stimme an und vergleiche sie mit der Auswertung. Die Aufnahme bleibt nur für diesen Test verfügbar.";
+  }catch(e){audioFailed(session)}
+}
+function startAudio(session){
+  if(!session.audioWanted)return;
+  if(typeof window.MediaRecorder!=="function"){audioFailed(session);return}
+  try{
+    var MR=window.MediaRecorder,types=["audio/webm;codecs=opus","audio/ogg;codecs=opus","audio/mp4"],type=types.find(function(t){return MR.isTypeSupported&&MR.isTypeSupported(t)});
+    var recorder;try{recorder=type?new MR(session.st,{mimeType:type}):new MR(session.st)}catch(e){recorder=new MR(session.st)}
+    session.audioRecorder=recorder;session.audioChunks=[];
+    recorder.ondataavailable=function(e){if(usableAudio(session)&&!session.audioError&&e.data&&e.data.size)session.audioChunks.push(e.data)};
+    recorder.onerror=function(){audioFailed(session)};
+    recorder.onstop=function(){
+      session.audioStopped=true;
+      if(usableAudio(session)&&!session.audioError&&session.audioChunks.length){
+        try{session.audioBlob=new Blob(session.audioChunks,{type:recorder.mimeType||session.audioChunks[0].type})}catch(e){audioFailed(session)}
+      }
+      session.audioChunks=[];session.audioRecorder=null;publishAudio(session);
+    };
+    recorder.start(500);
+  }catch(e){audioFailed(session)}
+}
+function stopAudio(session,abort){
+  if(abort){session.audioCancelled=true;session.audioChunks=[];session.audioBlob=null}
+  var recorder=session.audioRecorder;
+  if(recorder&&recorder.state!=="inactive"){try{recorder.stop()}catch(e){audioFailed(session)}}
+}
+function prepareAudio(session){
+  if(!session.audioWanted||!usableAudio(session))return;
+  session.audioFinish=true;$("#recordingPlayback").hidden=false;
+  $("#coachAudioStatus").textContent="Aufnahme wird vorbereitet …";
+  if(session.audioError||(!session.audioRecorder&&!session.audioStopped))audioFailed(session);
+  else publishAudio(session);
+}
+$("#deleteAudio").onclick=function(){discardAudio();$("#go").focus()};
+$("#newAudio").onclick=function(){discardAudio();$("#go").focus();$("#coach").scrollIntoView({behavior:"smooth"})};
+$("#coachAudio").addEventListener("error",function(){if(playbackUrl){$("#coachAudioStatus").textContent="Die Aufnahme kann in diesem Browser nicht abgespielt werden.";$("#coachAudio").hidden=true}});
 var FILL=[["äh / ähm",/(?<![\p{L}\p{N}])(äh+m?|öh+m?|ehm)(?![\p{L}\p{N}])/gu],["halt",/\bhalt\b/g],["also",/\balso\b/g],["quasi",/\bquasi\b/g],["sozusagen",/\bsozusagen\b/g],["eigentlich",/\beigentlich\b/g],["irgendwie",/\birgendwie\b/g]];
-function releaseCoach(session,abort){if(!session)return;clearInterval(session.timer);session.live=false;if(session.rec){try{abort?session.rec.abort():session.rec.stop()}catch(e){}}stop(session.st);stop(session.cam);if(session.ctx)session.ctx.close().catch(function(){});}
+function releaseCoach(session,abort){if(!session)return;clearInterval(session.timer);session.live=false;stopAudio(session,abort);if(session.rec){try{abort?session.rec.abort():session.rec.stop()}catch(e){}}stop(session.st);stop(session.cam);if(session.ctx)session.ctx.close().catch(function(){});}
 function camFrame(video,placeholder,stream,label){
   video.srcObject=stream||null;video.hidden=!stream;placeholder.hidden=!!stream;
   placeholder.textContent=label||"Kamera ausgeschaltet";
@@ -226,16 +322,16 @@ async function startCoachPreview(){
 $("#coachCamStart").addEventListener("click",startCoachPreview);
 $("#coachCamStop").addEventListener("click",function(){closeCoachPreview("Kamera ausgeschaltet.")});
 $("#camDevice").addEventListener("change",function(){if(coachPreviewPending||coachPreviewStream)closeCoachPreview("Kamera geändert. Starte die Vorschau erneut.")});
-function resetCoachUI(){camFrame($("#cam"),$("#coachCamPlaceholder"),null);$("#coachCamStatus").textContent="Prüfe dein Bild und Licht unabhängig von der Sprachaufnahme.";$("#bar").style.width="0";$("#go").disabled=false;$("#stop").disabled=true;$("#status").classList.remove("recording");coachCamControls()}
+function resetCoachUI(){camFrame($("#cam"),$("#coachCamPlaceholder"),null);$("#coachCamStatus").textContent="Prüfe dein Bild und Licht unabhängig von der Sprachaufnahme.";$("#bar").style.width="0";$("#go").disabled=false;$("#stop").disabled=true;$("#keepAudio").disabled=false;$("#status").classList.remove("recording");coachCamControls()}
 function cancelCoach(){if(!S)return;var session=S;S=null;session.cancelled=true;releaseCoach(session,true);resetCoachUI();$("#status").textContent="Test beendet.";}
 $("#go").addEventListener("click",async function(){
-  if(S)return;closeCoachPreview();var session={st:null,cam:null,ctx:null,db:[],clip:0,text:"",t0:0,live:false,consent:$("#speechConsent").checked,cancelled:false};S=session;coachCamControls();$("#coachCamStatus").textContent=$("#useCam").checked?"Kamera wird für den Licht-Check vorbereitet …":"Kamera für diese Aufnahme deaktiviert.";$("#go").disabled=true;$("#out").hidden=true;$("#clock").textContent="0:00";$("#progress").value=0;$("#level").textContent="– dBFS";$("#status").textContent="Warte auf Mikrofon-Erlaubnis …";
+  if(S)return;discardAudio();closeCoachPreview();var session={st:null,cam:null,ctx:null,db:[],clip:0,text:"",t0:0,live:false,consent:$("#speechConsent").checked,cancelled:false,audioId:audioGeneration,audioWanted:$("#keepAudio").checked,audioChunks:[]};$("#keepAudio").disabled=true;S=session;coachCamControls();$("#coachCamStatus").textContent=$("#useCam").checked?"Kamera wird für den Licht-Check vorbereitet …":"Kamera für diese Aufnahme deaktiviert.";$("#go").disabled=true;$("#out").hidden=true;$("#clock").textContent="0:00";$("#progress").value=0;$("#level").textContent="– dBFS";$("#status").textContent="Warte auf Mikrofon-Erlaubnis …";
   try{
     session.st=await mic();if(S!==session){releaseCoach(session,true);return}
     if($("#useCam").checked){try{session.cam=await camera();if(S!==session){releaseCoach(session,true);return}var v=$("#cam");camFrame(v,$("#coachCamPlaceholder"),session.cam);await v.play();if(S===session)$("#coachCamStatus").textContent="Kamera aktiv · Licht wird bei der Auswertung berücksichtigt."}catch(e){stop(session.cam);session.cam=null;if(S===session){camFrame($("#cam"),$("#coachCamPlaceholder"),null);$("#coachCamStatus").textContent="Kamera nicht verfügbar. Licht wird nicht bewertet."}}}
     if(S!==session){releaseCoach(session,true);return}
     var ctx=session.ctx=new (window.AudioContext||window.webkitAudioContext)(),an=ctx.createAnalyser();await ctx.resume();if(S!==session){releaseCoach(session,true);return}an.fftSize=2048;ctx.createMediaStreamSource(session.st).connect(an);
-    session.t0=Date.now();session.live=true;var buf=new Float32Array(2048);
+    session.t0=Date.now();session.live=true;startAudio(session);var buf=new Float32Array(2048);
     if(SR&&session.consent){var r=new SR();r.lang="de-DE";r.continuous=true;r.interimResults=false;
       r.onresult=function(e){if(S!==session)return;for(var i=e.resultIndex;i<e.results.length;i++)if(e.results[i].isFinal)session.text+=" "+e.results[i][0].transcript};
       r.onend=function(){if(S===session&&session.live){try{r.start()}catch(e){}}};r.onerror=function(e){if(e.error==="not-allowed"||e.error==="service-not-allowed")r.onend=null};try{r.start()}catch(e){}session.rec=r}
@@ -248,10 +344,10 @@ $("#stop").addEventListener("click",finish);
 function finish(){
   if(!S||!S.live)return;var session=S,el=(Date.now()-session.t0)/1000,lt=null;
   if(session.cam){try{lt=light($("#cam"))}catch(e){}}
-  releaseCoach(session,false);resetCoachUI();$("#go").disabled=true;$("#status").textContent="Auswertung läuft …";
+  prepareAudio(session);releaseCoach(session,false);resetCoachUI();$("#go").disabled=true;$("#status").textContent="Auswertung läuft …";
   setTimeout(function(){if(S!==session)return;try{render(el,lt,session);$("#status").textContent="Fertig."}catch(e){$("#status").textContent="Auswertung konnte nicht erstellt werden."}finally{S=null;$("#go").disabled=false;coachCamControls()}},400);
 }
-document.querySelectorAll(".tabs button").forEach(function(b){b.addEventListener("click",function(){if(b.dataset.tab!=="coach"){cancelCoach();closeCoachPreview()}})});window.addEventListener("pagehide",function(){cancelCoach();closeCoachPreview()});
+document.querySelectorAll(".tabs button").forEach(function(b){b.addEventListener("click",function(){if(b.dataset.tab!=="coach"){cancelCoach();closeCoachPreview();discardAudio()}})});window.addEventListener("pagehide",function(){cancelCoach();closeCoachPreview();discardAudio()});
 function row(l,v,k,t,pts){pts.push(PTS[k]);return '<div class="m"><b>'+l+'</b><span class="v '+k+'">'+SYM[k]+" "+v+'</span><span class="t">'+t+'</span></div>'}
 function render(el,lt,session){
   var out=$("#out");out.hidden=false;var db_=session.db;
