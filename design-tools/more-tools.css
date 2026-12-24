@@ -154,3 +154,58 @@
 #overlay-maker .ov-layer-controls{display:flex;flex-wrap:wrap;gap:4px;padding:0 3px 3px}
 #overlay-maker .ov-layer-controls button{flex:1;min-width:0;font-size:.72rem;white-space:normal;overflow-wrap:anywhere}
 #overlay-maker .ov-layer-name{width:100%;padding:5px 6px}
+
+
+/* Overlay: template-first quick editor; full scene editor remains opt-in. */
+#overlay-maker .ov-mode-bar{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;padding:12px 16px;background:var(--panel);border-bottom:1px solid color-mix(in srgb,var(--line) 45%,transparent)}
+#overlay-maker .ov-mode-switch{display:flex;gap:4px;padding:4px;border-radius:10px;background:var(--control);max-width:100%}
+#overlay-maker .ov-editor .ov-mode-switch button{border:1px solid transparent;padding:8px 14px;min-height:40px;font-size:.88rem;background:transparent;color:var(--muted);white-space:normal}
+#overlay-maker .ov-editor .ov-mode-switch button[aria-pressed=true]{border:1px solid color-mix(in srgb,var(--accent) 56%,transparent);background:color-mix(in srgb,var(--accent) 13%,var(--panel));color:var(--text);font-weight:700}
+#overlay-maker .ov-simple-history{display:none;align-items:center;gap:6px;flex-wrap:wrap}
+#overlay-maker .ov-quick-panel,#overlay-maker .ov-simple-hint{display:none}
+#overlay-maker .ov-editor.is-simple .ov-simple-history{display:flex}
+#overlay-maker .ov-editor.is-simple .ov-toolbar,#overlay-maker .ov-editor.is-simple .ov-layers,#overlay-maker .ov-editor.is-simple .ov-inspector,#overlay-maker .ov-editor.is-simple .ov-templates,#overlay-maker .ov-editor.is-simple .ov-advanced-view,#overlay-maker .ov-editor.is-simple .ov-hint,#overlay-maker .ov-editor.is-simple #mt-overlay-selection,#overlay-maker .ov-editor.is-simple .ov-grid{display:none!important}
+#overlay-maker .ov-editor.is-simple .ov-workspace{grid-template-columns:minmax(290px, .95fr) minmax(0,1.8fr);gap:0;align-items:start}
+#overlay-maker .ov-editor.is-simple .ov-quick-panel{display:grid;min-width:0;gap:18px;padding:20px;background:var(--control);border-right:1px solid color-mix(in srgb,var(--line) 40%,transparent)}
+#overlay-maker .ov-quick-section{display:grid;gap:8px;min-width:0}
+#overlay-maker .ov-quick-section + .ov-quick-section{border-top:1px solid color-mix(in srgb,var(--line) 32%,transparent);padding-top:16px}
+#overlay-maker .ov-quick-section h3,#overlay-maker .ov-quick-section>label{font-size:.92rem;font-weight:700;margin:0;color:var(--text);line-height:1.45}
+#overlay-maker .ov-quick-panel label{min-width:0}
+#overlay-maker .ov-quick-panel select,#overlay-maker .ov-quick-panel input:not([type=checkbox]){width:100%;min-width:0;min-height:43px;font-size:.93rem}
+#overlay-maker .ov-simple-themes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+#overlay-maker .ov-editor .ov-simple-themes button{display:grid;gap:5px;padding:5px;min-width:0;font-size:.79rem;line-height:1.35;text-align:center;border:1px solid color-mix(in srgb,var(--line) 55%,transparent)}
+#overlay-maker .ov-editor .ov-simple-themes button[aria-pressed=true]{border:1px solid var(--accent);box-shadow:0 0 0 1px var(--accent);background:color-mix(in srgb,var(--accent) 9%,var(--panel))}
+#overlay-maker .ov-theme-swatch{height:38px;display:flex;align-items:center;justify-content:center;position:relative;border-radius:4px;overflow:hidden;font-size:1.08rem;font-weight:700}
+#overlay-maker .ov-theme-swatch i{position:absolute;height:4px;inset:auto 0 0}
+#overlay-maker .ov-simple-texts{display:grid;gap:10px}
+#overlay-maker .ov-simple-texts label,#overlay-maker .ov-simple-colors label{display:grid;font-size:.8rem;color:var(--muted);font-weight:600;gap:5px}
+#overlay-maker .ov-simple-colors{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+#overlay-maker .ov-simple-colors input[type=color]{height:38px;min-height:38px;padding:3px;cursor:pointer}
+#overlay-maker .ov-editor.is-simple .ov-center{grid-column:auto;grid-row:auto;padding:20px;align-self:start;min-width:0}
+#overlay-maker .ov-editor.is-simple .ov-preview-bar{margin-bottom:14px}
+#overlay-maker .ov-preview-bar .ov-preview-title{font-size:1rem;color:var(--text);font-weight:700}
+#overlay-maker .ov-editor.is-simple .ov-canvas-scroll{max-height:none;overflow:hidden;border-color:color-mix(in srgb,var(--line) 50%,transparent);border-radius:11px}
+#overlay-maker .ov-editor.is-simple .ov-stage{width:100%!important}
+#overlay-maker .ov-editor.is-simple .ov-stage.checker{background:repeating-conic-gradient(#b1bdbf 0 25%,#c4cdcf 0 50%) 0 0/24px 24px}
+#overlay-maker .ov-editor.is-simple #mt-overlay-canvas{cursor:default;touch-action:auto}
+#overlay-maker .ov-editor.is-simple .ov-simple-hint{display:block;font-size:.84rem;margin:10px 0 0;line-height:1.55}
+#overlay-maker .ov-editor.is-simple .ov-view-controls{margin-top:12px}
+#overlay-maker .ov-editor.is-simple .ov-footer{padding:14px 20px;gap:10px;border-color:color-mix(in srgb,var(--line) 45%,transparent)}
+#overlay-maker .ov-editor.is-simple .ov-footer #mt-overlay-save{min-height:44px;font-size:.91rem;padding-inline:16px}
+#overlay-maker .ov-editor.is-simple .ov-footer #mt-overlay-export-size{min-height:44px}
+@media(max-width:850px){
+  #overlay-maker .ov-editor.is-simple .ov-workspace{grid-template-columns:minmax(0,1fr)}
+  #overlay-maker .ov-editor.is-simple .ov-center{grid-row:1;padding:16px}
+  #overlay-maker .ov-editor.is-simple .ov-quick-panel{padding:16px;border-right:0;border-top:1px solid color-mix(in srgb,var(--line) 40%,transparent)}
+  #overlay-maker .ov-simple-themes{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media(max-width:480px){
+  #overlay-maker .ov-mode-bar{padding:10px}
+  #overlay-maker .ov-mode-switch{width:100%}
+  #overlay-maker .ov-mode-switch button{flex:1}
+  #overlay-maker .ov-simple-history{justify-content:flex-end;width:100%}
+  #overlay-maker .ov-editor.is-simple .ov-footer{padding:12px}
+  #overlay-maker .ov-editor.is-simple .ov-export{width:100%}
+  #overlay-maker .ov-editor.is-simple #mt-overlay-save{width:100%;order:3}
+  #overlay-maker .ov-editor.is-simple #mt-overlay-link{order:4}
+}
