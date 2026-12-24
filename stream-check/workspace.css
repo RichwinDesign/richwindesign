@@ -164,3 +164,13 @@ html.embedded-stream .cell {border-radius:12px}
 html.embedded-stream .coach-monitor > .camera-check {order:5;margin:18px 0 0;background:var(--card);padding:14px}
 html.embedded-stream .camera-check--probe {margin:20px 0 24px}
 @media(max-width:650px){.camera-check--probe {grid-template-columns:1fr}.camera-actions button {flex:1 1 155px}}
+
+/* Private, session-only playback for the speaking coach. */
+.playback-option {margin-top:12px;padding:12px;border-radius:10px;background:var(--c2)}
+.playback-option label {font-weight:600;color:var(--ink)}
+.playback-option input {accent-color:var(--acc)}
+.playback-option #keepAudioHint {font-size:.84rem;margin:4px 0 0 22px;line-height:1.55}
+html.embedded-stream .coach-settings .playback-option #keepAudioHint {margin:0 0 0 30px}
+.recording-playback audio {display:block;width:100%;max-width:620px;margin:16px 0;min-height:44px;accent-color:var(--acc)}
+.recording-playback .playback-actions {margin-top:12px}
+.recording-playback button {font-size:.9rem}
