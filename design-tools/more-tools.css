@@ -164,7 +164,7 @@
 #overlay-maker .ov-simple-history{display:none;align-items:center;gap:6px;flex-wrap:wrap}
 #overlay-maker .ov-quick-panel,#overlay-maker .ov-simple-hint{display:none}
 #overlay-maker .ov-editor.is-simple .ov-simple-history{display:flex}
-#overlay-maker .ov-editor.is-simple .ov-toolbar,#overlay-maker .ov-editor.is-simple .ov-layers,#overlay-maker .ov-editor.is-simple .ov-inspector,#overlay-maker .ov-editor.is-simple .ov-templates,#overlay-maker .ov-editor.is-simple .ov-advanced-view,#overlay-maker .ov-editor.is-simple .ov-hint,#overlay-maker .ov-editor.is-simple #mt-overlay-selection,#overlay-maker .ov-editor.is-simple .ov-grid{display:none!important}
+#overlay-maker .ov-editor.is-simple .ov-toolbar,#overlay-maker .ov-editor.is-simple .ov-layers,#overlay-maker .ov-editor.is-simple .ov-inspector,#overlay-maker .ov-editor.is-simple .ov-templates,#overlay-maker .ov-editor.is-simple .ov-advanced-view,#overlay-maker .ov-editor.is-simple .ov-hint,#overlay-maker .ov-editor.is-simple .ov-grid{display:none!important}
 #overlay-maker .ov-editor.is-simple .ov-workspace{grid-template-columns:minmax(290px, .95fr) minmax(0,1.8fr);gap:0;align-items:start}
 #overlay-maker .ov-editor.is-simple .ov-quick-panel{display:grid;min-width:0;gap:18px;padding:20px;background:var(--control);border-right:1px solid color-mix(in srgb,var(--line) 40%,transparent)}
 #overlay-maker .ov-quick-section{display:grid;gap:8px;min-width:0}
@@ -187,7 +187,8 @@
 #overlay-maker .ov-editor.is-simple .ov-canvas-scroll{max-height:none;overflow:hidden;border-color:color-mix(in srgb,var(--line) 50%,transparent);border-radius:11px}
 #overlay-maker .ov-editor.is-simple .ov-stage{width:100%!important}
 #overlay-maker .ov-editor.is-simple .ov-stage.checker{background:repeating-conic-gradient(#b1bdbf 0 25%,#c4cdcf 0 50%) 0 0/24px 24px}
-#overlay-maker .ov-editor.is-simple #mt-overlay-canvas{cursor:default;touch-action:auto}
+#overlay-maker .ov-editor.is-simple #mt-overlay-canvas{cursor:grab;touch-action:none}
+#overlay-maker .ov-editor.is-simple #mt-overlay-canvas:active{cursor:grabbing}
 #overlay-maker .ov-editor.is-simple .ov-simple-hint{display:block;font-size:.84rem;margin:10px 0 0;line-height:1.55}
 #overlay-maker .ov-editor.is-simple .ov-view-controls{margin-top:12px}
 #overlay-maker .ov-editor.is-simple .ov-footer{padding:14px 20px;gap:10px;border-color:color-mix(in srgb,var(--line) 45%,transparent)}
@@ -209,3 +210,14 @@
   #overlay-maker .ov-editor.is-simple #mt-overlay-save{width:100%;order:3}
   #overlay-maker .ov-editor.is-simple #mt-overlay-link{order:4}
 }
+
+
+/* Quick editing: select on click; move the object or drag a corner. */
+#overlay-maker .ov-resize-handle{display:none}
+#overlay-maker .ov-editor.is-simple #mt-overlay-selection{border:2px solid #fff;outline:1px solid #101219;box-shadow:none}
+#overlay-maker .ov-editor.is-simple #mt-overlay-selection:not(.is-locked) .ov-resize-handle{display:block;width:17px;height:17px;position:absolute;border:2px solid #fff;border-radius:4px;background:#153b40;box-shadow:0 0 0 1px #101219;pointer-events:auto;touch-action:none}
+#overlay-maker .ov-resize-handle[data-ov-resize=nw]{left:0;top:0;transform:translate(-50%,-50%);cursor:nwse-resize}
+#overlay-maker .ov-resize-handle[data-ov-resize=ne]{right:0;top:0;transform:translate(50%,-50%);cursor:nesw-resize}
+#overlay-maker .ov-resize-handle[data-ov-resize=sw]{left:0;bottom:0;transform:translate(-50%,50%);cursor:nesw-resize}
+#overlay-maker .ov-resize-handle[data-ov-resize=se]{right:0;bottom:0;transform:translate(50%,50%);cursor:nwse-resize}
+@media(pointer:coarse){#overlay-maker .ov-editor.is-simple #mt-overlay-selection:not(.is-locked) .ov-resize-handle{width:24px;height:24px}}
