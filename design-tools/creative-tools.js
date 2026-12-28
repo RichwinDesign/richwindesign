@@ -62,5 +62,5 @@ async function drawQR(){const rev=++qrRev;qr=null;clearLink('qr-download');$('qr
 ['text','dark','light','size','level','grid','transparent'].forEach(k=>{$('qr-'+k).addEventListener('input',drawQR);$('qr-'+k).addEventListener('change',drawQR)});
 $('qr-png').onclick=async()=>{if(qr)try{download(await canvasBlob($('qr-canvas'),'image/png'),'RichwinDesign-QR-Code.png','qr-download')}catch{$('qr-status').textContent='PNG-Export fehlgeschlagen.'}};
 $('qr-svg').onclick=()=>{if(!qr)return;const n=qr.getModuleCount(),side=n+8;let path='';for(let r=0;r<n;r++)for(let k=0;k<n;k++)if(qr.isDark(r,k))path+='M'+(k+4)+' '+(r+4)+'h1v1h-1z';const dark=$('qr-dark').value,light=$('qr-light').value;download(new Blob(['<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 '+side+' '+side+'" shape-rendering="crispEdges">'+($('qr-transparent').checked?'':'<rect width="'+side+'" height="'+side+'" fill="'+light+'"/>')+'<path fill="'+dark+'" d="'+path+'"/></svg>'],{type:'image/svg+xml'}),'RichwinDesign-QR-Code.svg','qr-download')};
-const qrTab=document.querySelector('[data-tool="qr-code"]');qrTab.addEventListener('click',()=>{if(!qr)drawQR()});
+const qrTab=document.querySelector('[data-tool="qr-code"]');qrTab.addEventListener('click',()=>{if(!qr)drawQR()});if(qrTab.getAttribute('aria-pressed')==='true'&&!qr)drawQR();
 })();
