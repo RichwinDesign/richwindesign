@@ -156,3 +156,7 @@
   .design-tools-page .game-widget .game-layout {grid-template-columns:minmax(0,1fr)}
   .design-tools-page #overlay-maker .ov-editor.is-simple:not(.is-expanded) .ov-workspace {grid-template-columns:minmax(0,1fr)}
 }
+
+@media(min-width:901px) {
+  .design-tools-page .tool-navigation.categorized-tools {min-height:calc(100dvh - 32px)}
+}

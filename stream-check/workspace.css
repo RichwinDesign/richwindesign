@@ -1,5 +1,5 @@
 /* Standalone Stream-Check retains its original layout. */
-.coach-workspace,.coach-settings,.coach-monitor {display:contents}
+.coach-workspace,.coach-settings,.coach-monitor,.coach-recording {display:contents}
 .embedded-only {display:none}
 
 /* Embedded view: clear task selection, settings, and recording controls. */
@@ -83,26 +83,26 @@ html.embedded-stream .coach-settings input[type=checkbox] {
   accent-color:var(--acc);
   margin:0;
 }
-html.embedded-stream .coach-monitor > .row:first-of-type {
+html.embedded-stream .coach-recording > .row:first-of-type {
   order:4;
   display:grid;
   grid-template-columns:1fr;
   gap:8px;
   width:100%;
 }
-html.embedded-stream .coach-monitor > .row:first-of-type button {width:100%;padding:12px}
-html.embedded-stream .coach-monitor > .row:first-of-type video {width:100%;max-width:100%;margin:4px 0 0}
-html.embedded-stream .coach-monitor > .meter {margin:22px 0 8px;height:12px;order:1}
-html.embedded-stream .coach-monitor > .row:nth-of-type(3) {order:2}
-html.embedded-stream .coach-monitor > .progress {order:3;margin:16px 0 4px;height:8px}
-html.embedded-stream .coach-monitor > .row:has(.clock) {order:0;gap:6px;align-items:baseline}
+html.embedded-stream .coach-recording > .row:first-of-type button {width:100%;padding:12px}
+html.embedded-stream .coach-recording > .row:first-of-type video {width:100%;max-width:100%;margin:4px 0 0}
+html.embedded-stream .coach-recording > .meter {margin:22px 0 8px;height:12px;order:1}
+html.embedded-stream .coach-recording > .row:nth-of-type(3) {order:2}
+html.embedded-stream .coach-recording > .progress {order:3;margin:16px 0 4px;height:8px}
+html.embedded-stream .coach-recording > .row:has(.clock) {order:0;gap:6px;align-items:baseline}
 html.embedded-stream .coach-monitor .clock {font-size:clamp(2.6rem,6vw,4rem);line-height:1.15}
 html.embedded-stream .coach-monitor #status {
   flex-basis:100%;
   margin:6px 0 0;
   min-height:1.5em;
 }
-html.embedded-stream .coach-monitor > p.mute {order:3;margin:6px 0 2px}
+html.embedded-stream .coach-recording > p.mute {order:3;margin:6px 0 2px}
 html.embedded-stream .box+.box {border-color:var(--sc-edge)}
 html.embedded-stream :is(.chk,.m) {border-color:var(--sc-edge);padding:16px 0}
 html.embedded-stream .cell {border-radius:12px}
@@ -174,3 +174,57 @@ html.embedded-stream .coach-settings .playback-option #keepAudioHint {margin:0 0
 .recording-playback audio {display:block;width:100%;max-width:620px;margin:16px 0;min-height:44px;accent-color:var(--acc)}
 .recording-playback .playback-actions {margin-top:12px}
 .recording-playback button {font-size:.9rem}
+
+/* Integrated Tools workspace: matched surfaces, separate compact preview. */
+html.embedded-stream,html.embedded-stream body {background:transparent}
+html.embedded-stream .tabs {margin:16px 0 20px}
+html.embedded-stream .coach-workspace {
+  grid-template-columns:minmax(260px,.85fr) minmax(0,1.35fr);
+  gap:16px;margin-top:16px;align-items:start;
+}
+html.embedded-stream .coach-settings,
+html.embedded-stream .coach-recording,
+html.embedded-stream .coach-monitor > .camera-check {
+  background:var(--card);border:1px solid var(--sc-edge);
+  border-radius:12px;padding:18px;min-width:0;
+}
+html.embedded-stream .coach-monitor {
+  background:transparent;border:0;border-radius:0;padding:0;gap:14px;
+}
+html.embedded-stream .coach-recording {display:flex;flex-direction:column}
+html.embedded-stream .coach-recording > .row:first-of-type {
+  grid-template-columns:minmax(0,1fr) minmax(0,1fr);margin-top:12px!important;
+}
+html.embedded-stream .coach-recording > .row:first-of-type button {padding:10px 8px;line-height:1.35}
+html.embedded-stream .coach-recording > .meter {margin:12px 0 6px}
+html.embedded-stream .coach-recording > .progress {margin:12px 0 4px}
+html.embedded-stream .coach-recording .clock {font-size:clamp(2.4rem,4vw,3.2rem)}
+html.embedded-stream .coach-recording #status {flex-basis:auto;margin:0 0 0 auto;min-height:0}
+html.embedded-stream .embedded-only {margin-bottom:12px;font-size:1.1rem}
+html.embedded-stream .coach-settings .device-grid {gap:10px;margin-bottom:10px}
+html.embedded-stream .coach-settings select {min-height:42px}
+html.embedded-stream .coach-settings .mute {font-size:.87rem;line-height:1.5;margin:7px 0 12px}
+html.embedded-stream .coach-settings label.row {margin:0;min-height:42px;font-size:.9rem}
+html.embedded-stream .coach-settings .playback-option {margin-top:8px;padding:10px;background:var(--c2)}
+html.embedded-stream .coach-settings .playback-option #keepAudioHint {font-size:.8rem}
+html.embedded-stream .coach-monitor > .camera-check {
+  order:initial;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);
+  gap:12px;margin:0;align-items:start;
+}
+html.embedded-stream .coach-monitor > .camera-check h3 {grid-column:1/-1;font-size:1.1rem}
+html.embedded-stream .coach-monitor > .camera-check .camera-frame {min-height:0;align-self:start}
+html.embedded-stream .coach-monitor > .camera-check .camera-details > p {font-size:.85rem;line-height:1.5;margin:0 0 8px}
+html.embedded-stream .coach-monitor > .camera-check .camera-actions {gap:6px;flex-direction:column}
+html.embedded-stream .coach-monitor > .camera-check .camera-actions button {min-height:38px;padding:7px;font-size:.82rem}
+html.embedded-stream .coach-monitor > .camera-check .camera-details .camera-privacy {margin:8px 0 0;font-size:.78rem}
+@media (max-width:820px) {
+  html.embedded-stream .coach-workspace {grid-template-columns:minmax(0,1fr)}
+  html.embedded-stream .coach-settings .device-grid {grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:480px) {
+  html.embedded-stream .coach-settings,html.embedded-stream .coach-recording,html.embedded-stream .coach-monitor > .camera-check {padding:14px}
+  html.embedded-stream .coach-settings .device-grid,
+  html.embedded-stream .coach-recording > .row:first-of-type,
+  html.embedded-stream .coach-monitor > .camera-check {grid-template-columns:minmax(0,1fr)}
+  html.embedded-stream .coach-monitor > .camera-check .camera-actions {flex-direction:row}
+}
