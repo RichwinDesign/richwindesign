@@ -2,8 +2,9 @@
    Portfolio, standalone tools, games, article detail pages: not affected. */
 body.knowledge-overview,
 html.design-tools-page {
-  --knowledge-pad: clamp(16px, 3vw, 56px);
-  --rd-max: none;
+  --knowledge-pad: clamp(20px, 3.2vw, 56px);
+  --knowledge-max: 1800px;
+  --rd-max: var(--knowledge-max);
   --rd-pad: var(--knowledge-pad);
 }
 body.knowledge-overview > main,
@@ -12,7 +13,8 @@ body.knowledge-overview header.rd-header .rd-knowledge-header,
 html.design-tools-page > body > main,
 html.design-tools-page header.rd-header .rd-knowledge-header {
   width: 100%;
-  max-width: none;
+  max-width: var(--knowledge-max);
+  margin-inline: auto;
   padding-inline: var(--knowledge-pad);
 }
 body.knowledge-overview > main { padding-top: clamp(32px, 3.2vw, 60px); }
@@ -45,15 +47,15 @@ body.knowledge-overview .cards {
 }
 body.knowledge-overview .journal-linked-card { min-width:0; }
 body.knowledge-overview .journal-linked-card.featured > .journal-card-link {
-  grid-template-columns: minmax(0,1.1fr) minmax(0,1fr);
-  align-items:stretch;
+  grid-template-columns: minmax(0,.95fr) minmax(0,1.05fr);
+  align-items:center;
 }
 body.knowledge-overview .featured .journal-card-link > img {
   width:100%;
-  height:100%;
-  min-height:280px;
-  max-height:380px;
-  aspect-ratio:auto;
+  height:auto;
+  min-height:0;
+  max-height:none;
+  aspect-ratio:16/9;
   object-fit:cover;
 }
 body.knowledge-overview .featured .copy { justify-content:center; padding:clamp(24px,2.4vw,48px); }
@@ -64,11 +66,8 @@ html.design-tools-page .tool-layout {
   grid-template-columns:clamp(220px,17vw,280px) minmax(0,1fr);
   gap:clamp(18px,2vw,36px);
 }
-@media(min-width:1200px) {
+@media(min-width:1180px) {
   body.knowledge-overview .cards {grid-template-columns:repeat(3,minmax(0,1fr));}
-}
-@media(min-width:2200px) {
-  body.knowledge-overview .cards {grid-template-columns:repeat(4,minmax(0,1fr));}
 }
 @media(max-width:900px) {
   html.design-tools-page .tool-layout {grid-template-columns:minmax(0,1fr);gap:16px;}
@@ -80,4 +79,70 @@ html.design-tools-page .tool-layout {
   body.knowledge-overview .featured .copy {padding:18px;}
   body.knowledge-overview .knowledge-search,
   body.knowledge-overview .knowledge-discovery .filters {flex:1 1 100%;}
+}
+
+/* Desktop: the assistant sits in its own area below the scrollable tool navigation.
+   The original fixed mobile widget remains unchanged. */
+html.design-tools-page main > footer {width:100%;max-width:none;padding-inline:0}
+html.design-tools-page .tool-sidebar {display:contents}
+@media(min-width:901px) {
+  html.design-tools-page .tool-sidebar {
+    display:flex;
+    flex-direction:column;
+    gap:14px;
+    position:sticky;
+    top:16px;
+    min-width:0;
+    height:calc(100dvh - 120px);
+    max-height:calc(100dvh - 32px);
+    border-right:1px solid var(--workspace-edge);
+    padding-right:16px;
+  }
+  html.design-tools-page .tool-sidebar .tool-navigation.categorized-tools {
+    position:static;
+    flex:1 1 auto;
+    min-height:0;
+    max-height:none;
+    overflow:auto;
+    padding:0 0 8px;
+    border-right:0;
+    scrollbar-gutter:stable;
+  }
+  html.design-tools-page .tool-sidebar #tiko-widget {
+    position:static;
+    inset:auto;
+    flex:0 0 auto;
+    width:100%;
+    max-width:100%;
+    align-items:flex-start;
+    padding-top:12px;
+    border-top:1px solid var(--workspace-edge);
+    z-index:auto;
+  }
+  html.design-tools-page .tool-sidebar #tiko-assistant {
+    flex-direction:column;
+    align-items:flex-start;
+    width:100%;
+    gap:5px;
+  }
+  html.design-tools-page .tool-sidebar #tiko-assistant .cat-button {width:88px;height:88px}
+  html.design-tools-page .tool-sidebar #tiko-assistant .tiko-bubble {
+    width:100%;
+    max-width:100%;
+    margin-bottom:0;
+    border-radius:12px;
+  }
+  html.design-tools-page .tool-sidebar #tiko-assistant .tiko-bubble:after {
+    right:auto;
+    left:39px;
+    bottom:-5px;
+    border-top:0;
+    border-right:1px solid var(--accent);
+    border-bottom:1px solid var(--accent);
+  }
+  html.design-tools-page .tool-sidebar #tiko-toggle {align-self:flex-start;max-width:100%}
+}
+@media(min-width:901px) and (max-height:620px) {
+  html.design-tools-page .tool-sidebar {position:static;height:auto;max-height:none}
+  html.design-tools-page .tool-sidebar .tool-navigation.categorized-tools {max-height:360px}
 }
