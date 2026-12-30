@@ -1,0 +1,83 @@
+/* Responsive content area, only loaded by the three knowledge landing pages.
+   Portfolio, standalone tools, games, article detail pages: not affected. */
+body.knowledge-overview,
+html.design-tools-page {
+  --knowledge-pad: clamp(16px, 3vw, 56px);
+  --rd-max: none;
+  --rd-pad: var(--knowledge-pad);
+}
+body.knowledge-overview > main,
+body.knowledge-overview > footer,
+body.knowledge-overview header.rd-header .rd-knowledge-header,
+html.design-tools-page > body > main,
+html.design-tools-page header.rd-header .rd-knowledge-header {
+  width: 100%;
+  max-width: none;
+  padding-inline: var(--knowledge-pad);
+}
+body.knowledge-overview > main { padding-top: clamp(32px, 3.2vw, 60px); }
+body.knowledge-overview .intro { padding-bottom: 24px; }
+body.knowledge-overview .intro > p { max-width: 76ch; }
+body.knowledge-overview .knowledge-discovery {
+  display:flex;
+  align-items:flex-end;
+  flex-wrap:wrap;
+  gap: 12px 24px;
+  margin: 0 0 28px;
+}
+body.knowledge-overview .knowledge-search {
+  flex: 0 1 350px;
+  min-width: 0;
+  display:grid;
+  gap:6px;
+}
+body.knowledge-overview .knowledge-search .search { max-width:none; }
+body.knowledge-overview .knowledge-discovery .filters {
+  display:flex;
+  flex:1 1 420px;
+  align-items:center;
+  gap:8px;
+  margin:0;
+}
+body.knowledge-overview .cards {
+  grid-template-columns: repeat(2,minmax(0,1fr));
+  gap:clamp(16px,1.35vw,26px);
+}
+body.knowledge-overview .journal-linked-card { min-width:0; }
+body.knowledge-overview .journal-linked-card.featured > .journal-card-link {
+  grid-template-columns: minmax(0,1.1fr) minmax(0,1fr);
+  align-items:stretch;
+}
+body.knowledge-overview .featured .journal-card-link > img {
+  width:100%;
+  height:100%;
+  min-height:280px;
+  max-height:380px;
+  aspect-ratio:auto;
+  object-fit:cover;
+}
+body.knowledge-overview .featured .copy { justify-content:center; padding:clamp(24px,2.4vw,48px); }
+body.knowledge-overview .featured .copy > p { max-width:60ch; }
+body.knowledge-overview .featured .card-cta { margin-top:12px; }
+body.knowledge-overview .card .copy { overflow-wrap:anywhere; }
+html.design-tools-page .tool-layout {
+  grid-template-columns:clamp(220px,17vw,280px) minmax(0,1fr);
+  gap:clamp(18px,2vw,36px);
+}
+@media(min-width:1200px) {
+  body.knowledge-overview .cards {grid-template-columns:repeat(3,minmax(0,1fr));}
+}
+@media(min-width:2200px) {
+  body.knowledge-overview .cards {grid-template-columns:repeat(4,minmax(0,1fr));}
+}
+@media(max-width:900px) {
+  html.design-tools-page .tool-layout {grid-template-columns:minmax(0,1fr);gap:16px;}
+}
+@media(max-width:760px) {
+  body.knowledge-overview .cards,
+  body.knowledge-overview .journal-linked-card.featured > .journal-card-link {grid-template-columns:minmax(0,1fr);}
+  body.knowledge-overview .featured .journal-card-link > img {height:auto;min-height:0;max-height:none;aspect-ratio:16/9;}
+  body.knowledge-overview .featured .copy {padding:18px;}
+  body.knowledge-overview .knowledge-search,
+  body.knowledge-overview .knowledge-discovery .filters {flex:1 1 100%;}
+}
