@@ -19,15 +19,22 @@
       .people-c-column li { margin: 0; padding: 3px 0; font-size: 13px; line-height: 1.6; color: #f3f6f7; overflow-wrap: anywhere; }
       @media (max-width: 750px) { .people-c-columns { grid-template-columns: 1fr; } .people-c-column { padding: 18px 20px; } }
     </style>
-<link rel="stylesheet" href="../../design.css?v=3">
+<link rel="stylesheet" href="../../design.css?v=4">
 </head>
 <body>
   <div id="site-header"></div>
   <main class="people-a-page" id="seitenanfang">
+    <nav class="gen-nav" aria-label="Genealogie">
+      <a href="../../genealogie.html"><svg class="gen-icon" aria-hidden="true"><use href="../../../images/genealogie/icons/icons.svg?v=2#uebersicht"></use></svg>Übersicht</a>
+      <a href="../../familienlinien/familienlinien.html"><svg class="gen-icon" aria-hidden="true"><use href="../../../images/genealogie/icons/icons.svg?v=2#familienlinien"></use></svg>Linien</a>
+      <a href="../../personenverzeichnis/personenverzeichnis.html" class="is-active"><svg class="gen-icon" aria-hidden="true"><use href="../../../images/genealogie/icons/icons.svg?v=2#personenverzeichnis"></use></svg>Personen</a>
+      <a href="../../familienregister/familienregister.html"><svg class="gen-icon" aria-hidden="true"><use href="../../../images/genealogie/icons/icons.svg?v=2#familienregister"></use></svg>Familien</a>
+      <a href="../../bildarchiv/bildarchiv.html"><svg class="gen-icon" aria-hidden="true"><use href="../../../images/genealogie/icons/icons.svg?v=2#bildarchiv"></use></svg>Bilder</a>
+      <a href="../../quellen/quellen.html"><svg class="gen-icon" aria-hidden="true"><use href="../../../images/genealogie/icons/icons.svg?v=2#quellen"></use></svg>Quellen</a>
+    </nav>
     <header class="people-a-intro">
-      <a class="people-a-back" href="../personenverzeichnis.html">← Zurück zum Personenverzeichnis</a>
       <p class="people-a-eyebrow">GENEALOGIE / PERSONENVERZEICHNIS</p>
-      <h1><svg class="gen-icon" aria-hidden="true"><use href="../../../images/genealogie/icons/icons.svg#personenverzeichnis"></use></svg>Personenliste <span>C</span></h1>
+      <h1><svg class="gen-icon" aria-hidden="true"><use href="../../../images/genealogie/icons/icons.svg?v=2#personenverzeichnis"></use></svg>Personenliste <span>C</span></h1>
       <p>Alphabetische Übersicht aller in der Forschung vorkommenden Familiennamen.</p>
     </header>
     <nav class="people-a-nav" aria-label="Personenlisten nach Buchstaben">
@@ -78,18 +85,7 @@
 <a href="sh-sp.html">Sh–Sp</a>
 <a href="st-sy.html">St–Sy</a>
     </nav>
-    <aside class="people-a-privacy">
-      <svg class="gen-icon gen-hint" aria-hidden="true"><use href="../../../images/genealogie/icons/icons.svg#hinweis"></use></svg>
-      <div><h2>Hinweis zu personenbezogenen Daten</h2>
-      <p>Dieses Archiv dient der privaten genealogischen Forschung.<br>
-      Sollten sich dennoch personenbezogene Daten auf dieser Website befinden, deren Veröffentlichung Sie nicht wünschen, kontaktieren Sie mich bitte.</p>
-      <p>Ich werde Ihr Anliegen zeitnah prüfen und entsprechende Daten umgehend korrigieren oder entfernen.</p></div>
-    </aside>
-    <section class="people-a-about" aria-labelledby="about-title">
-      <h2 id="about-title">Über das Personenverzeichnis</h2>
-      <p>In diesem Verzeichnis finden Sie alle bisher erfassten Personen alphabetisch sortiert. Zu jeder Person werden grundlegende genealogische Informationen angezeigt. Aus Datenschutzgründen werden Angaben zu lebenden Personen nur eingeschränkt veröffentlicht. Zur Schnellorientierung finden Sie hier eine <a href="../namensverzeichnis.html">Namenliste</a>.</p>
-      <p><strong>[DS]</strong> = Personen ohne Sterbedatum, potenziell noch lebend oder innerhalb einer Sperrfrist<br>ebenda = am gleichen Ort</p>
-    </section>
+<p class="gen-legende"><strong>[DS]</strong> = geschützte Person: ohne Sterbedatum, möglicherweise noch lebend oder innerhalb einer Sperrfrist. <strong>ebenda</strong> = am gleichen Ort.</p>
     <section class="people-c-columns" aria-label="Nachnamen nach C-Untergruppen">
       <div class="people-c-column" id="ca-ch">
         <h2><a href="ca-ch.html">Ca–Ch →</a></h2>
@@ -295,7 +291,14 @@
         </ul>
       </div>
     </section>
-    <footer class="people-a-footer"><a href="#seitenanfang">↑ Zum Seitenanfang</a><a href="../personenverzeichnis.html">Zur Personenübersicht →</a></footer>
+    <aside class="people-a-privacy">
+      <svg class="gen-icon gen-hint" aria-hidden="true"><use href="../../../images/genealogie/icons/icons.svg?v=2#hinweis"></use></svg>
+      <div><h2>Hinweis zu personenbezogenen Daten</h2>
+      <p>Dieses Archiv dient der privaten genealogischen Forschung.<br>
+      Sollten sich dennoch personenbezogene Daten auf dieser Website befinden, deren Veröffentlichung Sie nicht wünschen, kontaktieren Sie mich bitte.</p>
+      <p>Ich werde Ihr Anliegen zeitnah prüfen und entsprechende Daten umgehend korrigieren oder entfernen.</p></div>
+    </aside>
+<footer class="people-a-footer"><a href="#seitenanfang">↑ Zum Seitenanfang</a><a href="../personenverzeichnis.html">Zur Personenübersicht →</a></footer>
   </main>
   <script src="../../../script.js"></script>
 </body>

@@ -11,6 +11,9 @@ body[data-page="genealogie"] {
   --header-accent-glow: rgba(104, 206, 212, .45);
   --menu-hint: #a9c0c9;
   --gen-strich: #8fd3d8;
+  --gen-text: #f3f6f7;
+  --gen-soft: #c3cfd3;
+  --gen-line: #23444b;
 }
 html body[data-page="genealogie"][data-theme="light"] {
   --header-base: #f4f7f9;
@@ -21,6 +24,9 @@ html body[data-page="genealogie"][data-theme="light"] {
   --header-accent-glow: rgba(70, 155, 165, .2);
   --menu-hint: #415767;
   --gen-strich: #2b8f99;
+  --gen-text: #172b38;
+  --gen-soft: #2f414d;
+  --gen-line: #c2d2d6;
   background: #f1f4f6;
   color: #202f39;
 }
@@ -34,3 +40,13 @@ html body[data-page="genealogie"] #richwin-mega-menu[data-menu="genealogie"] .me
 }
 html body[data-page="genealogie"] #richwin-mega-menu[data-menu="genealogie"] .mega-simple-link { padding-left: 0; margin-left: 0; }
 html body[data-page="genealogie"] #richwin-mega-menu .mega-portfolio-hint > span:nth-child(n) { opacity: 1; }
+
+/* Menü innerhalb der Genealogie */
+.gen-nav { display: flex; flex-wrap: wrap; gap: 0 28px; margin: 0 0 40px; border-bottom: 1px solid var(--gen-line); }
+html body[data-page="genealogie"] main .gen-nav a { position: relative; display: inline-flex; align-items: center; gap: 8px; min-height: 44px; color: var(--gen-soft); font-size: 15px; text-decoration: none; }
+html body[data-page="genealogie"] main .gen-nav .gen-icon { width: 20px; height: 20px; margin: 0; stroke-width: 2; }
+html body[data-page="genealogie"] main .gen-nav a:is(:hover, .is-active, [aria-current]) { color: var(--gen-text); }
+html body[data-page="genealogie"] main .gen-nav a:is(.is-active, [aria-current]) { font-weight: 600; }
+html body[data-page="genealogie"] main .gen-nav a:is(.is-active, [aria-current])::after { content: ""; position: absolute; left: 0; bottom: -1px; width: 34px; height: 2px; background: var(--gen-strich); }
+html body[data-page="genealogie"] main .gen-nav a:focus-visible { outline: 2px solid var(--gen-strich); outline-offset: 2px; border-radius: 4px; }
+@media (max-width: 700px) { .gen-nav { gap: 0 20px; margin-bottom: 30px; } html body[data-page="genealogie"] main .gen-nav .gen-icon { display: none; } }

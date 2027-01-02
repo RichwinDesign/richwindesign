@@ -1,6 +1,6 @@
 /* RICHWIN DESIGN – GENEALOGIE: GEMEINSAMES DESIGN DER UNTERSEITEN
    Wird auf allen Unterseiten als letzte Datei geladen. */
-@import url("navi.css");
+@import url("navi.css?v=2");
 
 html body[data-page="genealogie"]:has(:is(.family-lines-page, .family-register-page, .register-detail-page, .persons-page, .names-page, .people-a-page, .art-page)) { background: #040608; }
 html body[data-page="genealogie"][data-theme="light"]:has(:is(.family-lines-page, .family-register-page, .register-detail-page, .persons-page, .names-page, .people-a-page, .art-page)) { background: #f1f4f6; }
@@ -204,3 +204,29 @@ html body[data-page="genealogie"] main .persons-letter-start { width: auto; }
 html body[data-page="genealogie"] main :is(.persons-action, .art-ending a) { min-height: var(--knopf); padding: 5px 13px; border-radius: 7px; font-size: 14px; }
 html body[data-page="genealogie"] main .art-carousel-arrow { width: 32px; height: 44px; font-size: 24px; }
 html body[data-page="genealogie"] main :is(.family-register-letters, .family-register-own) a { padding: 5px 12px; }
+
+/* Neuer Aufbau: Legende, Familiennamen, Verweis auf Quellen */
+.gen-legende { margin: 18px 0 34px; color: var(--gen-soft); font-size: 14px; line-height: 1.6; }
+html body main :is(.register-privacy, .people-a-privacy) { margin: 56px 0 0; }
+.register-detail-page .register-index { margin-bottom: 30px; }
+.fl-quellen { margin: 8px 0 0; font-size: 16px; line-height: 1.65; }
+.fl-quellen a { color: var(--gen-strich); text-underline-offset: 3px; }
+.gen-namen { margin-top: 56px; }
+.gen-namen h2 { display: flex; align-items: center; gap: 13px; margin: 0 0 6px; font-size: 26px; }
+.gen-namen h2 .gen-icon { width: 32px; height: 32px; }
+.gen-namen > p { margin: 0 0 20px; color: var(--gen-soft); }
+.gen-namen details { border-top: 1px solid var(--gen-line); }
+.gen-namen details:last-child { border-bottom: 1px solid var(--gen-line); }
+.gen-namen summary { display: flex; align-items: center; gap: 16px; min-height: 46px; cursor: pointer; list-style: none; }
+.gen-namen summary::-webkit-details-marker { display: none; }
+.gen-namen summary::after { content: ""; width: 8px; height: 8px; margin: -4px 6px 0 auto; border: solid var(--gen-strich); border-width: 0 2px 2px 0; transform: rotate(45deg); }
+.gen-namen details[open] summary::after { margin-top: 4px; transform: rotate(-135deg); }
+.gen-namen summary strong { min-width: 24px; font-size: 18px; }
+.gen-namen summary span { color: var(--gen-soft); font-size: 14px; }
+.gen-namen summary:focus-visible { outline: 2px solid var(--gen-strich); outline-offset: 2px; }
+.gen-namen details > p { margin: 4px 0 12px; }
+.gen-namen details > p a { color: var(--gen-strich); }
+.gen-namen ul { columns: 4 200px; column-gap: 28px; margin: 0; padding: 0 0 24px; list-style: none; }
+.gen-namen li { break-inside: avoid; }
+.gen-namen li a { display: inline-block; padding: 4px 0; color: inherit; font-size: 15px; text-decoration: none; }
+.gen-namen li a:hover { color: var(--gen-strich); text-decoration: underline; text-underline-offset: 3px; }

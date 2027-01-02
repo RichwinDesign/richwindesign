@@ -8,15 +8,22 @@
 <link rel="stylesheet" href="../../style.css">
 <link rel="stylesheet" href="../genealogie.css">
 <link rel="stylesheet" href="familiennummern.css">
-<link rel="stylesheet" href="../design.css?v=3">
+<link rel="stylesheet" href="../design.css?v=4">
 </head>
 <body>
 <div id="site-header"></div>
 <main class="register-detail-page">
-<a class="register-back" href="familienregister.html">← Zurück zum Familienregister</a>
-<header class="register-detail-intro"><p class="register-eyebrow">GENEALOGIE / FAMILIENREGISTER</p><h1><svg class="gen-icon" aria-hidden="true"><use href="../../images/genealogie/icons/icons.svg#familienregister"></use></svg>Familien <span>mit J</span></h1><p class="register-lead">61 Familien, sortiert nach Familiennamen.</p><p class="register-description">Jede Familie hat eine feste Nummer. Zahlen in spitzen Klammern führen zu der Familie mit dieser Nummer.</p></header>
+    <nav class="gen-nav" aria-label="Genealogie">
+      <a href="../genealogie.html"><svg class="gen-icon" aria-hidden="true"><use href="../../images/genealogie/icons/icons.svg?v=2#uebersicht"></use></svg>Übersicht</a>
+      <a href="../familienlinien/familienlinien.html"><svg class="gen-icon" aria-hidden="true"><use href="../../images/genealogie/icons/icons.svg?v=2#familienlinien"></use></svg>Linien</a>
+      <a href="../personenverzeichnis/personenverzeichnis.html"><svg class="gen-icon" aria-hidden="true"><use href="../../images/genealogie/icons/icons.svg?v=2#personenverzeichnis"></use></svg>Personen</a>
+      <a href="../familienregister/familienregister.html" class="is-active"><svg class="gen-icon" aria-hidden="true"><use href="../../images/genealogie/icons/icons.svg?v=2#familienregister"></use></svg>Familien</a>
+      <a href="../bildarchiv/bildarchiv.html"><svg class="gen-icon" aria-hidden="true"><use href="../../images/genealogie/icons/icons.svg?v=2#bildarchiv"></use></svg>Bilder</a>
+      <a href="../quellen/quellen.html"><svg class="gen-icon" aria-hidden="true"><use href="../../images/genealogie/icons/icons.svg?v=2#quellen"></use></svg>Quellen</a>
+    </nav>
+<header class="register-detail-intro"><p class="register-eyebrow">GENEALOGIE / FAMILIENREGISTER</p><h1><svg class="gen-icon" aria-hidden="true"><use href="../../images/genealogie/icons/icons.svg?v=2#familienregister"></use></svg>Familien <span>mit J</span></h1><p class="register-lead">61 Familien, sortiert nach Familiennamen.</p><p class="register-description">Jede Familie hat eine feste Nummer. Zahlen in spitzen Klammern führen zu der Familie mit dieser Nummer.</p></header>
 <nav class="register-range-nav register-letter-nav" aria-label="Familien nach Anfangsbuchstaben"><a href="familien-a.html">A</a><a href="familien-b.html">B</a><a href="familien-c.html">C</a><a href="familien-d.html">D</a><a href="familien-e.html">E</a><a href="familien-f.html">F</a><a href="familien-g.html">G</a><a href="familien-h.html">H</a><a href="familien-i.html">I</a><a href="familien-j.html" aria-current="page">J</a><a href="familien-k.html">K</a><a href="familien-l.html">L</a><a href="familien-m.html">M</a><a href="familien-n.html">N</a><a href="familien-o.html">O</a><a href="familien-p.html">P</a><a href="familien-q.html">Q</a><a href="familien-r.html">R</a><a href="familien-s.html">S</a><a href="familien-t.html">T</a><a href="familien-u.html">U</a><a href="familien-v.html">V</a><a href="familien-w.html">W</a><a href="familien-y.html">Y</a><a href="familien-z.html">Z</a><a href="familien-ohne-namen.html">Ohne Nachnamen</a></nav>
-<section class="register-privacy"><svg class="gen-icon gen-hint" aria-hidden="true"><use href="../../images/genealogie/icons/icons.svg#hinweis"></use></svg><div><h2>Hinweis zu personenbezogenen Daten</h2><p>Dieses Archiv dient der privaten genealogischen Forschung. Sollten sich personenbezogene Daten auf dieser Website befinden, deren Veröffentlichung Sie nicht wünschen, <a href="../../kontakt/kontakt.html">kontaktieren Sie mich bitte</a>. Ich werde Ihr Anliegen prüfen und erforderliche Korrekturen oder Entfernungen vornehmen.</p><p><strong>[DS]</strong> = Personen ohne Sterbedatum, potenziell noch lebend oder innerhalb einer Sperrfrist. <strong>ebenda</strong> = am gleichen Ort.</p></div></section>
+<p class="gen-legende"><strong>[DS]</strong> = geschützte Person: ohne Sterbedatum, möglicherweise noch lebend oder innerhalb einer Sperrfrist. <strong>ebenda</strong> = am gleichen Ort.</p>
 <section class="register-index" id="namen"><div class="register-index-heading"><h2>Familiennamen</h2><span>33 Namen</span></div><p>Die Zahl zeigt, wie viele Familien es zu einem Namen gibt.</p><ul class="register-name-list">
 <li><a href="#name-jackel">Jäckel</a></li>
 <li><a href="#name-jackson">Jackson</a> <span>3</span></li>
@@ -467,6 +474,7 @@
 </article>
 </section>
 </div>
+<section class="register-privacy"><svg class="gen-icon gen-hint" aria-hidden="true"><use href="../../images/genealogie/icons/icons.svg?v=2#hinweis"></use></svg><div><h2>Hinweis zu personenbezogenen Daten</h2><p>Dieses Archiv dient der privaten genealogischen Forschung. Sollten sich personenbezogene Daten auf dieser Website befinden, deren Veröffentlichung Sie nicht wünschen, <a href="../../kontakt/kontakt.html">kontaktieren Sie mich bitte</a>. Ich werde Ihr Anliegen prüfen und erforderliche Korrekturen oder Entfernungen vornehmen.</p></div></section>
 <footer class="register-detail-ending"><a href="familienregister.html">← Familienregister</a><a href="#namen">↑ Familiennamen</a></footer>
 </main>
 <script src="../../script.js"></script>

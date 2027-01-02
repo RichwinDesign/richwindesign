@@ -19,7 +19,7 @@
 .fl-text { max-width: 760px; margin: 0 0 16px; color: var(--genealogy-text); font-size: 16px; line-height: 1.75; }
 .fl-text:last-child { margin-bottom: 0; }
 
-.family-detail-page a:not(.family-lines-back):not(.family-lines-overview a) {
+.family-detail-page a:not(.gen-nav a):not(.family-lines-overview a) {
   color: var(--genealogy-accent-light);
   text-underline-offset: 3px;
 }
