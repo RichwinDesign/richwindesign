@@ -27,3 +27,26 @@
   knopf.hidden = false;
   beschriften();
 })();
+
+/* Handy: eine Familienlinie auswählen. Ohne JavaScript stehen alle vier untereinander. */
+(() => {
+  const liste = document.querySelector(".gh-lines");
+  const linien = [...liste.querySelectorAll(".gh-line")];
+  const wahl = document.createElement("div");
+  wahl.className = "gh-wahl";
+  wahl.setAttribute("role", "group");
+  wahl.setAttribute("aria-label", "Familienlinie auswählen");
+  const waehlen = (nr) => linien.forEach((l, i) => {
+    l.classList.toggle("ist-gewaehlt", i === nr);
+    wahl.children[i].setAttribute("aria-pressed", String(i === nr));
+  });
+  linien.forEach((l, i) => {
+    const b = document.createElement("button");
+    b.type = "button";
+    b.append(l.querySelector(".gen-icon").cloneNode(true), l.querySelector("strong").textContent);
+    b.addEventListener("click", () => waehlen(i));
+    wahl.append(b);
+  });
+  liste.before(wahl);
+  waehlen(0);
+})();
