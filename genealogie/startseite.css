@@ -132,7 +132,7 @@ html body[data-page="genealogie"][data-theme="light"] {
   display: flex; align-items: center; justify-content: center; min-height: 44px;
   border: 1px solid var(--gh-line); border-radius: 8px; font-size: 16px; font-weight: 600;
 }
-.gh-ranges { flex: 1; display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-top: 20px; }
+.gh-ranges { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-top: 20px; }
 .gh-ranges a {
   display: flex; flex-direction: column; justify-content: center; min-height: 72px; box-sizing: border-box; padding: 10px 16px;
   border: 1px solid var(--gh-line); border-radius: 8px;
@@ -191,3 +191,12 @@ html body[data-page="genealogie"][data-theme="light"] {
   .gh-ranges a { padding: 10px; }
   .gh-ranges strong { font-size: 16px; white-space: nowrap; }
 }
+
+/* Kompakte Knöpfe */
+.gh-letters a { min-height: 34px; border-radius: 7px; font-size: 14px; font-weight: 500; }
+.gh-ranges a { min-height: 54px; padding: 7px 13px; border-radius: 7px; }
+.gh-ranges strong { font-size: 16px; }
+.gh-ranges span { font-size: 13px; }
+.gh-page .about-back-link { min-height: 34px; padding: 6px 13px; border-radius: 7px; }
+@media (pointer: coarse), (max-width: 700px) { .gh-letters a { min-height: 40px; } }
+@media (min-width: 701px) { .gh-letters { grid-template-columns: repeat(auto-fill, 36px); } }
