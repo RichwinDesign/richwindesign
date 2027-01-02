@@ -211,3 +211,19 @@ html body[data-page="genealogie"][data-theme="light"] {
 .gh-wege span span { color: var(--gh-soft); font-size: 14px; line-height: 1.45; }
 .gh-wege a:hover strong { color: var(--gh-accent); text-decoration: underline; text-underline-offset: 4px; }
 @media (max-width: 800px) { .gh-wege { grid-template-columns: minmax(0, 1fr); margin-top: 48px; } .gh-wege a { padding: 16px 20px; } .gh-wege a + a { border-top: 1px solid var(--gh-line); border-left: 0; } }
+
+/* Jahr 1650 ohne Strich */
+.gh-axis .is-start { border-left-color: transparent; }
+
+/* Bildwechsel im Bildarchiv */
+.gh-art img[data-src] { visibility: hidden; }
+.gh-art img + img { position: absolute; inset: 0; opacity: 0; object-position: 50% 50%; }
+.gh-art .gh-art-hans img + img { object-position: 50% 50%; }
+.gh-art img { transition: opacity 1.2s ease; }
+.gh-art img + img.ist-da { opacity: 1; }
+.gh-pause { min-height: 34px; margin-top: 14px; padding: 5px 13px; border: 1px solid var(--gh-line); border-radius: 7px; background: none; color: var(--gh-text); font: inherit; font-size: 14px; cursor: pointer; }
+.gh-pause[hidden] { display: none; }
+.gh-pause:hover { border-color: var(--gh-edge); background: var(--gh-hover); }
+.gh-pause:focus-visible { outline: 2px solid var(--gh-accent); outline-offset: 3px; }
+@media (pointer: coarse), (max-width: 700px) { .gh-pause { min-height: 40px; } }
+@media (prefers-reduced-motion: reduce) { .gh-art img { transition: none; } }
