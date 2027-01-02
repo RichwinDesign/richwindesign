@@ -4,20 +4,20 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <link rel="stylesheet" href="../style.css">
-  <link rel="stylesheet" href="genealogie.css">
   <link rel="stylesheet" href="suche/suche.css">
+  <link rel="stylesheet" href="startseite.css">
   <title>Genealogie | Richwin Design</title>
 </head>
 <body>
   <!-- ZENTRALE NAVIGATION -->
   <div id="site-header"></div>
 
-  <main class="genealogy-page">
-    <!-- EINLEITUNG -->
-    <section class="genealogy-intro">
-      <h1>Genealogie</h1>
-    
-      <div class="genealogy-intro-text">
+  <main class="gh-page">
+    <!-- EINLEITUNG UND SUCHE -->
+    <div class="gh-hero">
+      <section class="genealogy-intro gh-intro">
+        <h1>Genealogie</h1>
+        <div class="gh-intro-text">
         <p>Willkommen in meinem digitalen Familienarchiv.</p>
         <p>
           Hier dokumentiere ich die Geschichte meiner
@@ -34,10 +34,9 @@
           und Familien.
         </p>
       </div>
-    </section>
+      </section>
 
-    <!-- SUCHE -->
-    <form class="gs" data-genealogie-suche data-familien-bis="4322" role="search" hidden>
+      <form class="gs" data-genealogie-suche data-familien-bis="4322" role="search" hidden>
       <label for="genealogie-suche">Person oder Familiennummer suchen</label>
       <input type="search" id="genealogie-suche" autocomplete="off" spellcheck="false" aria-describedby="genealogie-suche-hinweis">
       <p class="gs-hint" id="genealogie-suche-hinweis">Zum Beispiel Name, Geburtsjahr oder Ort. Personen mit [DS] erscheinen hier nicht.</p>
@@ -45,95 +44,147 @@
       <ul class="gs-results"></ul>
       <button type="button" class="gs-more" hidden>Weitere Personen anzeigen</button>
     </form>
+    </div>
 
-    <!-- HAUPTBEREICHE: KACHEL + SCHNELLZUGRIFFE JE SPALTE -->
-    <section class="genealogy-section">
-      <div class="genealogy-overview-grid">
-        <!-- 01 FAMILIENLINIEN -->
-        <div class="genealogy-category">
-          <article class="genealogy-card">
-            <a class="genealogy-card-icon" href="familienlinien/familienlinien.html">
-              <img src="../images/genealogie/navigation/icon_genealogie_familienlinien.webp" alt="Familienlinien">
-            </a>
-            <h3><a href="familienlinien/familienlinien.html">Familienlinien</a></h3>
-            <p>
-              Entdecken Sie die vier erforschten
-              Familienlinien Richwin, Schmidt,
-              Klotz und Nielebock sowie ihre
-              Herkunft und Geschichte.
-            </p>
-            <a class="genealogy-card-link" href="familienlinien/familienlinien.html">Familienlinien öffnen →</a>
-          </article>
-          <nav class="genealogy-quicklinks" aria-label="Familienlinien – Schnellzugriffe">
-            <a href="familienlinien/richwin.html">Richwin <span aria-hidden="true">→</span></a>
-            <a href="familienlinien/schmidt.html">Schmidt <span aria-hidden="true">→</span></a>
-            <a href="familienlinien/klotz.html">Klotz <span aria-hidden="true">→</span></a>
-            <a href="familienlinien/nielebock.html">Nielebock <span aria-hidden="true">→</span></a>
-          </nav>
-        </div>
+    <!-- FAMILIENLINIEN -->
+    <section class="gh-section" aria-labelledby="gh-linien">
+      <div class="gh-head">
+        <h2 id="gh-linien">Familienlinien</h2>
+        <a href="familienlinien/familienlinien.html">Alle vier Linien im Überblick <span aria-hidden="true">›</span></a>
+      </div>
+      <p class="gh-lead">Jeder Punkt ist eine Generation, angeordnet nach dem Geburtsjahr.</p>
+      <div class="gh-chart">
+        <div class="gh-axis" aria-hidden="true"><div><span style="--x:12.0%">1700</span><span style="--x:32.0%">1750</span><span style="--x:52.0%">1800</span><span style="--x:72.0%">1850</span><span style="--x:92.0%">1900</span></div></div>
+        <ul class="gh-lines">
+        <li class="gh-line">
+          <a class="gh-line-link" href="familienlinien/richwin.html">
+            <img src="../images/genealogie/familienlinie/icon_familienlinie_richwin.webp" alt="" width="44" height="44">
+            <span><strong>Richwin</strong><span>Hengsen bis Barmstedt</span></span>
+          </a>
+          <ol class="gh-track" aria-label="Generationen der Linie Richwin nach Geburtsjahr">
+              <li style="--x:1.2%;--w:15.2%" class="is-open"><span class="gh-born">um 1673</span><span class="gh-name">Johan</span></li>
+              <li style="--x:16.4%;--w:10.0%" class="is-open"><span class="gh-born">1711</span><span class="gh-name">Anna Margreta</span></li>
+              <li style="--x:26.4%;--w:15.6%"><span class="gh-born">um 1736</span><span class="gh-name">Catharina Elsabehn</span></li>
+              <li style="--x:42.0%;--w:11.2%"><span class="gh-born">1775</span><span class="gh-name">Johanna Clara</span></li>
+              <li style="--x:53.2%;--w:13.2%"><span class="gh-born">1803</span><span class="gh-name">Heinrich</span></li>
+              <li style="--x:66.4%;--w:17.6%"><span class="gh-born">1836</span><span class="gh-name">Friedrich</span></li>
+              <li style="--x:84.0%;--w:12.4%"><span class="gh-born">1880</span><span class="gh-name">Karl</span></li>
+              <li style="--x:96.4%;--w:0%"><span class="gh-born">1911</span><span class="gh-name">Karl</span></li>
+          </ol>
+        </li>
+        <li class="gh-line">
+          <a class="gh-line-link" href="familienlinien/schmidt.html">
+            <img src="../images/genealogie/familienlinie/icon_familienlinie_schmidt.webp" alt="" width="44" height="44">
+            <span><strong>Schmidt</strong><span>Fellbach bis Mramorak</span></span>
+          </a>
+          <ol class="gh-track" aria-label="Generationen der Linie Schmidt nach Geburtsjahr">
+              <li style="--x:6.8%;--w:12.8%" class="is-open"><span class="gh-born">1687</span><span class="gh-name">Hans Johann Conrad</span></li>
+              <li style="--x:19.6%;--w:12.4%"><span class="gh-born">1719</span><span class="gh-name">David</span></li>
+              <li style="--x:32.0%;--w:10.0%"><span class="gh-born">1750</span><span class="gh-name">Johann Michael</span></li>
+              <li style="--x:42.0%;--w:12.4%"><span class="gh-born">1775</span><span class="gh-name">Johannes</span></li>
+              <li style="--x:54.4%;--w:10.4%"><span class="gh-born">1806</span><span class="gh-name">Karl</span></li>
+              <li style="--x:64.8%;--w:12.4%" class="is-open"><span class="gh-born">1832</span><span class="gh-name">Johann</span></li>
+              <li style="--x:77.2%;--w:8.8%" class="is-open"><span class="gh-born">1863</span><span class="gh-name">Friedrich</span></li>
+              <li style="--x:86.0%;--w:0%"><span class="gh-born">1885</span><span class="gh-name">Johann</span></li>
+          </ol>
+        </li>
+        <li class="gh-line">
+          <a class="gh-line-link" href="familienlinien/klotz.html">
+            <img src="../images/genealogie/familienlinie/icon_familienlinie_klotz.webp" alt="" width="44" height="44">
+            <span><strong>Klotz</strong><span>Klein Panknin bis Gifhorn</span></span>
+          </a>
+          <ol class="gh-track" aria-label="Generationen der Linie Klotz nach Geburtsjahr">
+              <li style="--x:46.8%;--w:17.2%" class="is-open"><span class="gh-born">um 1787</span><span class="gh-name">Daniel Friedrich</span></li>
+              <li style="--x:64.0%;--w:12.4%" class="is-open"><span class="gh-born">1830</span><span class="gh-name">Wilhelm Friedrich</span></li>
+              <li style="--x:76.4%;--w:10.4%"><span class="gh-born">1861</span><span class="gh-name">Karl August</span></li>
+              <li style="--x:86.8%;--w:0%"><span class="gh-born">1887</span><span class="gh-name">Erich Willy</span></li>
+          </ol>
+        </li>
+        <li class="gh-line">
+          <a class="gh-line-link" href="familienlinien/nielebock.html">
+            <img src="../images/genealogie/familienlinie/icon_familienlinie_nielebock.webp" alt="" width="44" height="44">
+            <span><strong>Nielebock</strong><span>Rathenow</span></span>
+          </a>
+          <ol class="gh-track" aria-label="Generationen der Linie Nielebock nach Geburtsjahr">
+              <li style="--x:72.0%;--w:9.6%"><span class="gh-born">?</span><span class="gh-name">Fritz</span></li>
+              <li style="--x:81.6%;--w:10.4%"><span class="gh-born">1874</span><span class="gh-name">Richard</span></li>
+              <li style="--x:92.0%;--w:0%"><span class="gh-born">1900</span><span class="gh-name">Hedwig</span></li>
+          </ol>
+        </li>
+        </ul>
+      </div>
+      <p class="gh-legend"><span class="gh-key">belegt oder so gut wie sicher</span><span class="gh-key is-open">noch nicht gesichert</span></p>
+    </section>
 
-        <!-- 02 FAMILIENREGISTER -->
-        <div class="genealogy-category">
-          <article class="genealogy-card">
-            <a class="genealogy-card-icon" href="familienregister/familienregister.html">
-              <img src="../images/genealogie/navigation/icon_genealogie_familienregister.webp" alt="Familienregister">
-            </a>
-            <h3><a href="familienregister/familienregister.html">Familienregister</a></h3>
-            <p>
-              Übersicht der dokumentierten
-              Familienverbände, geordnet nach
-              Familiennummern und genealogischen
-              Zusammenhängen.
-            </p>
-            <a class="genealogy-card-link" href="familienregister/familienregister.html">Register öffnen →</a>
-          </article>
-          <nav class="genealogy-quicklinks" aria-label="Familienregister – Schnellzugriffe">
-            <a href="familienregister/familiennummern-001-200.html">Familiennummern 001–200 <span aria-hidden="true">→</span></a>
-            <a href="familienregister/familiennummern-201-400.html">Familiennummern 201–400 <span aria-hidden="true">→</span></a>
-            <a href="familienregister/familiennummern-401-600.html#fam402">Familien Richwin ab 402 <span aria-hidden="true">→</span></a>
-            <a href="familienregister/familienregister.html">Alle Nummern bis 4322 <span aria-hidden="true">→</span></a>
-          </nav>
+    <!-- NACHSCHLAGEN -->
+    <div class="gh-lookup">
+      <section class="gh-panel" aria-labelledby="gh-personen">
+        <div class="gh-head">
+          <h2 id="gh-personen">Personenverzeichnis</h2>
+          <a href="personenverzeichnis/personenverzeichnis.html">Öffnen <span aria-hidden="true">›</span></a>
         </div>
+        <p>Alle erfassten Personen, nach Nachnamen sortiert.</p>
+        <nav class="gh-letters" aria-label="Personenlisten nach Anfangsbuchstaben">
+            <a href="personenverzeichnis/personen/a.html">A</a>
+            <a href="personenverzeichnis/personen/b.html">B</a>
+            <a href="personenverzeichnis/personen/c.html">C</a>
+            <a href="personenverzeichnis/personen/d.html">D</a>
+            <a href="personenverzeichnis/personen/e.html">E</a>
+            <a href="personenverzeichnis/personen/f.html">F</a>
+            <a href="personenverzeichnis/personen/g.html">G</a>
+            <a href="personenverzeichnis/personen/h.html">H</a>
+            <a href="personenverzeichnis/personen/i.html">I</a>
+            <a href="personenverzeichnis/personen/j.html">J</a>
+            <a href="personenverzeichnis/personen/k.html">K</a>
+            <a href="personenverzeichnis/personen/l.html">L</a>
+            <a href="personenverzeichnis/personen/m.html">M</a>
+            <a href="personenverzeichnis/personen/n.html">N</a>
+            <a href="personenverzeichnis/personen/o.html">O</a>
+            <a href="personenverzeichnis/personen/p.html">P</a>
+            <a href="personenverzeichnis/personen/q.html">Q</a>
+            <a href="personenverzeichnis/personen/r.html">R</a>
+            <a href="personenverzeichnis/personen/s.html">S</a>
+            <a href="personenverzeichnis/personen/t.html">T</a>
+            <a href="personenverzeichnis/personen/u.html">U</a>
+            <a href="personenverzeichnis/personen/v.html">V</a>
+            <a href="personenverzeichnis/personen/w.html">W</a>
+            <a href="personenverzeichnis/personen/y-z.html#y">Y</a>
+            <a href="personenverzeichnis/personen/y-z.html#z">Z</a>
+        </nav>
+        <p class="gh-more"><a href="personenverzeichnis/namensverzeichnis.html">Alle Familiennamen auf einen Blick <span aria-hidden="true">›</span></a></p>
+      </section>
 
-        <!-- 03 PERSONENVERZEICHNIS -->
-        <div class="genealogy-category">
-          <article class="genealogy-card">
-            <a class="genealogy-card-icon" href="personenverzeichnis/personenverzeichnis.html">
-              <img src="../images/genealogie/navigation/icon_genealogie_personenverzeichnis.webp" alt="Personenverzeichnis">
-            </a>
-            <h3><a href="personenverzeichnis/personenverzeichnis.html">Personenverzeichnis</a></h3>
-            <p>
-              Alphabetische Übersicht erfasster
-              Personen und Familiennamen mit
-              ihren genealogischen Informationen.
-            </p>
-            <a class="genealogy-card-link" href="personenverzeichnis/personenverzeichnis.html">Personen anzeigen →</a>
-          </article>
-          <nav class="genealogy-quicklinks" aria-label="Personenverzeichnis – Schnellzugriffe">
-            <a href="personenverzeichnis/namensverzeichnis.html">Namensverzeichnis <span aria-hidden="true">→</span></a>
-            <a href="personenverzeichnis/personenverzeichnis.html">Personenlisten A–Z <span aria-hidden="true">→</span></a>
-          </nav>
+      <section class="gh-panel" aria-labelledby="gh-register">
+        <div class="gh-head">
+          <h2 id="gh-register">Familienregister</h2>
+          <a href="familienregister/familienregister.html">Öffnen <span aria-hidden="true">›</span></a>
         </div>
+        <p>Eltern und Kinder zusammen, geordnet nach Familiennummern.</p>
+        <nav class="gh-ranges" aria-label="Familienregister nach Nummern">
+          <a href="familienregister/familiennummern-001-200.html"><strong>001–200</strong></a>
+          <a href="familienregister/familiennummern-201-400.html"><strong>201–400</strong></a>
+          <a href="familienregister/familiennummern-401-600.html#fam402"><strong>ab 402</strong><span>Familien Richwin</span></a>
+          <a href="familienregister/familienregister.html"><strong>bis 4322</strong><span>alle Nummern</span></a>
+        </nav>
+      </section>
+    </div>
 
-        <!-- 04 BILDARCHIV -->
-        <div class="genealogy-category">
-          <article class="genealogy-card">
-            <a class="genealogy-card-icon" href="bildarchiv/bildarchiv.html">
-              <img src="../images/genealogie/navigation/icon_genealogie_bildarchiv.webp" alt="Bildarchiv">
-            </a>
-            <h3><a href="bildarchiv/bildarchiv.html">Bildarchiv</a></h3>
-            <p>
-              Historische Fotografien, Dokumente,
-              Kirchenbücher, Grabsteine und
-              weitere Bildquellen der Forschung.
-            </p>
-            <a class="genealogy-card-link" href="bildarchiv/bildarchiv.html">Bildarchiv öffnen →</a>
-          </article>
-          <nav class="genealogy-quicklinks" aria-label="Bildarchiv – Schnellzugriffe">
-            <a href="bildarchiv/bildarchiv.html#erich-willy-klotz">Erich Willy Klotz <span aria-hidden="true">→</span></a>
-            <a href="bildarchiv/bildarchiv.html#hans-georg-klotz">Hans Georg Klotz <span aria-hidden="true">→</span></a>
-          </nav>
-        </div>
+    <!-- BILDARCHIV -->
+    <section class="gh-section" aria-labelledby="gh-bilder">
+      <div class="gh-head">
+        <h2 id="gh-bilder">Bildarchiv</h2>
+        <a href="bildarchiv/bildarchiv.html">Öffnen <span aria-hidden="true">›</span></a>
+      </div>
+      <p class="gh-lead">Gemälde und Zeichnungen aus der Familie Klotz.</p>
+      <div class="gh-art">
+        <a class="gh-art-erich" href="bildarchiv/bildarchiv.html#erich-willy-klotz">
+          <img src="../images/genealogie/startseite/erich-klotz_helgoland.webp" alt="Ölgemälde: Fischerboot auf bewegter See vor Helgoland" width="530" height="400" loading="lazy">
+          <span><strong>Erich Willy Klotz</strong><span>Ölgemälde</span></span>
+        </a>
+        <a class="gh-art-hans" href="bildarchiv/bildarchiv.html#hans-georg-klotz">
+          <img src="../images/genealogie/startseite/hans-georg-klotz_papagei.webp" alt="Zeichnung: blauer Papagei auf einem Ast" width="1000" height="1441" loading="lazy">
+          <span><strong>Hans-Georg Klotz</strong><span>Zeichnungen</span></span>
+        </a>
       </div>
     </section>
   </main>
