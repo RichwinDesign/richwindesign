@@ -856,42 +856,24 @@ if (activePage === "kontakt") {
           </div>
         </details>
 
-        <details class="mega-portfolio-group">
-          <summary>
-            <a class="mega-portfolio-title"
-               href="${url("genealogie/personenverzeichnis/personenverzeichnis.html")}"
-               onclick="event.stopPropagation()">Personenverzeichnis</a>
-            <span class="mega-portfolio-hint"
-                  aria-label="Personenverzeichnis aufklappen">
-              <span>Namensverzeichnis</span>
-              <span>Personenlisten A–Z</span>
-            </span>
-          </summary>
-          <div class="mega-portfolio-children">
-            ${item("Namensverzeichnis", "genealogie/personenverzeichnis/namensverzeichnis.html")}
-            ${item("Personenlisten A–Z", "genealogie/personenverzeichnis/personenverzeichnis.html")}
-          </div>
-        </details>
+        <div class="mega-portfolio-group mega-simple-link">
+          <a class="mega-portfolio-title"
+             href="${url("genealogie/personenverzeichnis/personenverzeichnis.html")}">Personen</a>
+        </div>
 
-        <details class="mega-portfolio-group">
-          <summary>
-            <a class="mega-portfolio-title"
-               href="${url("genealogie/familienregister/familienregister.html")}"
-               onclick="event.stopPropagation()">Familienregister</a>
-            <span class="mega-portfolio-hint"
-                  aria-label="Familienregister aufklappen">
-              <span>Familien von A bis Z</span>
-            </span>
-          </summary>
-          <div class="mega-portfolio-children">
-            ${item("Familien von A bis Z", "genealogie/familienregister/familienregister.html")}
-            ${item("Familien Richwin", "genealogie/familienregister/familien-r.html#name-richwin")}
-          </div>
-        </details>
+        <div class="mega-portfolio-group mega-simple-link">
+          <a class="mega-portfolio-title"
+             href="${url("genealogie/familienregister/familienregister.html")}">Familien</a>
+        </div>
 
         <div class="mega-portfolio-group mega-simple-link">
           <a class="mega-portfolio-title"
              href="${url("genealogie/bildarchiv/bildarchiv.html")}">Bildarchiv</a>
+        </div>
+
+        <div class="mega-portfolio-group mega-simple-link">
+          <a class="mega-portfolio-title"
+             href="${url("genealogie/quellen/quellen.html")}">Quellen</a>
         </div>
       </div>
     `,

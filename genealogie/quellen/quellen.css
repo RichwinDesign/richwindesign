@@ -1,0 +1,28 @@
+/* RICHWIN DESIGN – GENEALOGIE: QUELLEN (Farben aus startseite.css) */
+.gh-page h1 .gen-icon { display: inline-block; width: 1em; height: 1em; margin-right: .32em; vertical-align: -.13em; }
+.q-intro { max-width: 68ch; margin: 0 0 26px; color: var(--gh-soft); font-size: 16px; line-height: 1.65; }
+.q-filter { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.q-filter[hidden] { display: none; }
+.q-filter button {
+  min-height: 34px; padding: 5px 13px; border: 1px solid var(--gh-line); border-radius: 7px;
+  background: none; color: var(--gh-text); font: inherit; font-size: 14px; cursor: pointer;
+}
+.q-filter button:hover { border-color: var(--gh-edge); background: var(--gh-hover); }
+.q-filter button:focus-visible { outline: 2px solid var(--gh-accent); outline-offset: 3px; }
+.q-filter button[aria-pressed="true"] { border-color: var(--gh-accent); background: var(--gh-accent); color: #04161a; font-weight: 600; }
+[data-theme="light"] .q-filter button[aria-pressed="true"] { color: #fff; }
+.q-filter p { margin: 0 0 0 12px; color: var(--gh-soft); font-size: 14px; }
+.q-gruppe { margin-top: 52px; }
+.q-gruppe[hidden], .q-gruppe li[hidden] { display: none; }
+.q-gruppe h2 { margin-bottom: 16px; }
+.q-gruppe ul { margin: 0; padding: 0; list-style: none; border-bottom: 1px solid var(--gh-line); }
+.q-gruppe li { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr) minmax(0, 1.15fr); gap: 10px 36px; padding: 20px 0; border-top: 1px solid var(--gh-line); }
+.q-gruppe h3 { margin: 0 0 4px; font-size: 17px; font-weight: 700; line-height: 1.4; }
+.q-gruppe h4 { margin: 2px 0 5px; color: var(--gh-accent); font-size: 14px; font-weight: 600; line-height: 1.4; }
+.q-gruppe p { margin: 0; font-size: 15px; line-height: 1.6; }
+.q-gruppe :is(.q-wo, .q-linie) { color: var(--gh-soft); font-size: 14px; line-height: 1.5; }
+.q-gruppe li a { display: inline-block; margin-top: 8px; color: var(--gh-accent); font-size: 14px; text-decoration: underline; text-underline-offset: 3px; }
+.q-hinweis { max-width: 78ch; margin: 36px 0 0; color: var(--gh-soft); font-size: 14px; line-height: 1.65; }
+@media (max-width: 900px) { .q-gruppe li { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } .q-gruppe li > div:first-child { grid-column: 1 / -1; } }
+@media (max-width: 600px) { .q-gruppe li { grid-template-columns: minmax(0, 1fr); } }
+@media (pointer: coarse), (max-width: 700px) { .q-filter button { min-height: 40px; } }
