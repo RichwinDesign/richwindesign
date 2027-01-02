@@ -24,3 +24,21 @@
   filter.hidden = false;
   ausAdresse();
 })();
+
+/* Vorschaubild vergrößern; ohne JavaScript öffnet der Link das Bild direkt. */
+(() => {
+  const gross = document.querySelector(".q-gross");
+  if (!gross?.showModal) return;
+  const bild = gross.querySelector("img");
+  document.querySelectorAll(".q-bild[data-quelle]").forEach((a) => a.addEventListener("click", (e) => {
+    if (e.ctrlKey || e.metaKey || e.shiftKey) return;
+    e.preventDefault();
+    bild.src = a.href;
+    bild.alt = a.querySelector("img").alt;
+    gross.querySelector("p").textContent = a.dataset.quelle + (a.hasAttribute("data-frei") ? ", CC BY-SA 4.0" : "");
+    gross.showModal();
+    gross.scrollTop = 0;
+  }));
+  gross.addEventListener("click", (e) => { if (e.target === gross) gross.close(); });
+  gross.addEventListener("close", () => bild.removeAttribute("src"));
+})();

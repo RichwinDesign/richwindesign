@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <link rel="stylesheet" href="../style.css">
   <link rel="stylesheet" href="suche/suche.css">
-  <link rel="stylesheet" href="startseite.css?v=5">
+  <link rel="stylesheet" href="startseite.css?v=6">
   <title>Genealogie | Richwin Design</title>
 </head>
 <body>
@@ -56,7 +56,7 @@
       </div>
       <p class="gh-lead">Jeder Punkt ist eine Generation, angeordnet nach dem Geburtsjahr. Alle vier Linien führen bis zu mir.</p>
       <div class="gh-chart">
-        <div class="gh-axis" aria-hidden="true"><div><span style="--x:0.0%">1650</span><span style="--x:14.71%">1700</span><span style="--x:29.41%">1750</span><span style="--x:44.12%">1800</span><span style="--x:58.82%">1850</span><span style="--x:73.53%">1900</span><span style="--x:88.24%">1950</span></div></div>
+        <div class="gh-axis" aria-hidden="true"><div><span class="is-start" style="--x:0.0%">1650</span><span style="--x:14.71%">1700</span><span style="--x:29.41%">1750</span><span style="--x:44.12%">1800</span><span style="--x:58.82%">1850</span><span style="--x:73.53%">1900</span><span style="--x:88.24%">1950</span></div></div>
         <ul class="gh-lines">
         <li class="gh-line">
           <a class="gh-line-link" href="familienlinien/richwin.html">
@@ -148,17 +148,24 @@
       <div class="gh-art">
         <a class="gh-art-erich" href="bildarchiv/bildarchiv.html#erich-willy-klotz">
           <img src="../images/genealogie/startseite/erich-klotz_helgoland.webp" alt="Ölgemälde: Fischerboot auf bewegter See vor Helgoland" width="530" height="400" loading="lazy">
+          <img data-src="../images/genealogie/startseite/erich-klotz_staendchen.webp" alt="" width="1060" height="640">
+          <img data-src="../images/genealogie/startseite/erich-klotz_flieder.webp" alt="" width="1060" height="640">
+          <img data-src="../images/genealogie/startseite/erich-klotz_mann-am-tisch.webp" alt="" width="1060" height="640">
           <span><strong>Erich Willy Klotz</strong><span>Ölgemälde</span></span>
         </a>
         <a class="gh-art-hans" href="bildarchiv/bildarchiv.html#hans-georg-klotz">
           <img src="../images/genealogie/startseite/hans-georg-klotz_papagei.webp" alt="Zeichnung: blauer Papagei auf einem Ast" width="1000" height="1441" loading="lazy">
+          <img data-src="../images/genealogie/startseite/hans-georg-klotz_frosch.webp" alt="" width="1060" height="640">
+          <img data-src="../images/genealogie/startseite/hans-georg-klotz_rose.webp" alt="" width="1060" height="640">
           <span><strong>Hans-Georg Klotz</strong><span>Zeichnungen</span></span>
         </a>
       </div>
+      <button type="button" class="gh-pause" aria-pressed="false" hidden>Bildwechsel anhalten</button>
     </section>
   </main>
   <script src="../script.js"></script>
   <script src="familienregister/nummern.js"></script>
   <script src="suche/suche.js"></script>
+  <script src="startseite.js?v=1"></script>
 </body>
 </html>

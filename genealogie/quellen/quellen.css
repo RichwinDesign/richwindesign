@@ -26,3 +26,21 @@
 @media (max-width: 900px) { .q-gruppe li { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } .q-gruppe li > div:first-child { grid-column: 1 / -1; } }
 @media (max-width: 600px) { .q-gruppe li { grid-template-columns: minmax(0, 1fr); } }
 @media (pointer: coarse), (max-width: 700px) { .q-filter button { min-height: 40px; } }
+
+/* Bildnummern und Vorschaubilder */
+.q-gruppe li .q-wo a { display: inline; margin: 0; font-weight: 600; }
+.q-gruppe li .q-bild { display: block; width: 220px; max-width: 100%; margin-top: 14px; }
+.q-bild img { display: block; width: 100%; height: auto; aspect-ratio: 22 / 15; object-fit: cover; object-position: top; border: 1px solid var(--gh-line); border-radius: 8px; }
+.q-bild:hover img { border-color: var(--gh-accent); }
+.q-bild:focus-visible { outline: 2px solid var(--gh-accent); outline-offset: 3px; border-radius: 8px; }
+.q-bild span { display: block; margin-top: 6px; }
+.q-gruppe .q-recht { font-size: 13px; color: var(--gh-soft); }
+.q-gruppe .q-recht a { margin: 0; font-size: 13px; }
+.q-gross { width: fit-content; max-width: min(1100px, 94vw); max-height: 92vh; padding: 16px; overflow: auto; border: 1px solid var(--gh-line, #23444b); border-radius: 12px; background: #08161a; color: #f3f6f7; }
+.q-gross::backdrop { background: rgba(2, 6, 8, .82); }
+.q-gross form { position: sticky; top: 0; z-index: 1; display: flex; justify-content: flex-end; margin: 0 0 12px; }
+.q-gross button { min-height: 40px; padding: 6px 16px; border: 1px solid #8fd3d8; border-radius: 7px; background: #08161a; color: #f3f6f7; font: inherit; font-size: 15px; cursor: pointer; }
+.q-gross button:hover { background: #8fd3d8; color: #04161a; }
+.q-gross button:focus-visible { outline: 2px solid #8fd3d8; outline-offset: 2px; }
+.q-gross img { display: block; max-width: 100%; height: auto; margin: 0 auto; }
+.q-gross p { margin: 12px 0 0; font-size: 14px; color: #c3cfd3; }
