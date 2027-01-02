@@ -1,0 +1,36 @@
+/* RICHWIN DESIGN – GENEALOGIE: NAVIGATION UND GRUNDFARBEN
+   Gilt nur auf den Seiten unter genealogie/. */
+
+body[data-page="genealogie"] {
+  --font-body: var(--font-brand);
+  --header-base: #041013;
+  --header-light-left: rgba(12, 92, 104, .50);
+  --header-light-right: rgba(9, 68, 78, .43);
+  --header-accent: #8fd3d8;
+  --header-border-color: rgba(112, 200, 206, .46);
+  --header-accent-glow: rgba(104, 206, 212, .45);
+  --menu-hint: #a9c0c9;
+  --gen-strich: #8fd3d8;
+}
+html body[data-page="genealogie"][data-theme="light"] {
+  --header-base: #f4f7f9;
+  --header-light-left: rgba(150, 205, 210, .28);
+  --header-light-right: rgba(190, 220, 222, .24);
+  --header-accent: #0d383e;
+  --header-border-color: rgba(55, 112, 118, .30);
+  --header-accent-glow: rgba(70, 155, 165, .2);
+  --menu-hint: #415767;
+  --gen-strich: #2b8f99;
+  background: #f1f4f6;
+  color: #202f39;
+}
+
+/* Aufklappmenü: nur der kurze Strich */
+html body[data-page="genealogie"] #richwin-mega-menu[data-menu="genealogie"] .mega-portfolio-title {
+  min-width: 0;
+  padding-bottom: 5px;
+  border-bottom: 0;
+  background: linear-gradient(var(--gen-strich), var(--gen-strich)) 0 100% / 34px 2px no-repeat;
+}
+html body[data-page="genealogie"] #richwin-mega-menu[data-menu="genealogie"] .mega-simple-link { padding-left: 0; margin-left: 0; }
+html body[data-page="genealogie"] #richwin-mega-menu .mega-portfolio-hint > span:nth-child(n) { opacity: 1; }

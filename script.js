@@ -880,13 +880,12 @@ if (activePage === "kontakt") {
                onclick="event.stopPropagation()">Familienregister</a>
             <span class="mega-portfolio-hint"
                   aria-label="Familienregister aufklappen">
-              <span>Familiennummern 1 bis 200</span>
-              <span>201 bis 400</span>
+              <span>Familien von A bis Z</span>
             </span>
           </summary>
           <div class="mega-portfolio-children">
-            ${item("Familiennummern 1 bis 200", "genealogie/familienregister/familiennummern-001-200.html")}
-            ${item("Familiennummern 201 bis 400", "genealogie/familienregister/familiennummern-201-400.html")}
+            ${item("Familien von A bis Z", "genealogie/familienregister/familienregister.html")}
+            ${item("Familien Richwin", "genealogie/familienregister/familien-r.html#name-richwin")}
           </div>
         </details>
 

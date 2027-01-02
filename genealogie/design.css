@@ -1,0 +1,182 @@
+/* RICHWIN DESIGN – GENEALOGIE: GEMEINSAMES DESIGN DER UNTERSEITEN
+   Wird auf allen Unterseiten als letzte Datei geladen. */
+@import url("navi.css");
+
+html body[data-page="genealogie"]:has(:is(.family-lines-page, .family-register-page, .register-detail-page, .persons-page, .names-page, .people-a-page, .art-page)) { background: #040608; }
+html body[data-page="genealogie"][data-theme="light"]:has(:is(.family-lines-page, .family-register-page, .register-detail-page, .persons-page, .names-page, .people-a-page, .art-page)) { background: #f1f4f6; }
+
+/* Seite und Überschriften */
+main:is(.family-lines-page, .family-register-page, .register-detail-page, .persons-page, .names-page, .people-a-page, .art-page) { max-width: 1200px; margin: 0 auto; padding: 48px 32px 96px; background: none; font-family: var(--font-brand); }
+main:is(.family-lines-page, .family-register-page, .register-detail-page, .persons-page, .names-page, .people-a-page, .art-page) h1 { margin-bottom: 18px; font-size: clamp(32px, 4.2vw, 50px); font-weight: 700; line-height: 1.15; letter-spacing: -.01em; }
+main:is(.family-lines-page, .family-register-page, .register-detail-page, .persons-page, .names-page, .people-a-page, .art-page) :is(h2, h3) { font-weight: 700; letter-spacing: -.005em; }
+main:is(.family-lines-page, .family-register-page, .register-detail-page, .persons-page, .names-page, .people-a-page, .art-page) :is(h1, h2) span { color: inherit; }
+.register-family > h2 span { color: var(--reg-muted) !important; }
+main:is(.family-lines-page, .family-register-page, .register-detail-page, .persons-page, .names-page, .people-a-page, .art-page) :is([class$="-eyebrow"], .family-register-info-number, .persons-info-number, .art-artist-number) { display: none; }
+main:is(.family-lines-page, .family-register-page, .register-detail-page, .persons-page, .names-page, .people-a-page, .art-page) .family-line-title span { font-size: 14px; font-weight: 500; letter-spacing: 0; }
+
+/* Zurück-Knopf wie auf der Startseite */
+main:is(.family-lines-page, .family-register-page, .register-detail-page, .persons-page, .names-page, .people-a-page, .art-page) a:is(.family-lines-back, .family-register-back, .register-back, .persons-back, .names-back, .people-a-back, .art-back) {
+  min-height: 40px; margin-bottom: 28px; padding: 9px 16px; border-radius: 8px; font-size: 14px; font-weight: 500; display: inline-flex; align-items: center;
+}
+
+/* Lesbare Schriftgrößen */
+main:is(.family-lines-page, .family-register-page, .register-detail-page, .persons-page, .names-page, .people-a-page, .art-page) > :is(section, header) > p, .fl-text, .family-line-content > p { font-size: 16px; line-height: 1.65; }
+:is(.register-lead, .family-register-lead, .persons-lead, .names-lead, .art-intro-lead) { color: inherit !important; font-size: 17px !important; font-weight: 500 !important; }
+:is(.register-description, .family-register-description, .persons-description, .names-description, .art-intro-description) { font-size: 16px !important; line-height: 1.65 !important; }
+:is(.register-privacy, .people-a-privacy, .people-a-about, .family-register-notice, .persons-notice, .names-notice, .art-notice, .family-register-info-card, .persons-info-card, .family-source-card) p { font-size: 15px; line-height: 1.65; }
+:is(.register-privacy, .people-a-privacy, .family-register-notice, .persons-notice, .names-notice, .art-notice) :is(a) { font-size: 15px; }
+.register-index > p, .persons-page p, .names-page p, .family-register-page p { font-size: 15px; line-height: 1.65; }
+.register-entry-body { font-size: 15px; }
+.register-entry-id { font-size: 13px; font-weight: 600; letter-spacing: 0; }
+.register-top, .register-detail-ending, .people-a-footer, .register-index-heading > span { font-size: 14px; }
+.people-a-list .people-a-group { font-size: 15px; line-height: 1.85; }
+.names-list li, .people-b-column li { font-size: 15px !important; }
+.family-line-facts :is(strong, span) { font-size: 15px; }
+
+/* Flächen und Knöpfe */
+:is(.register-entry, .register-index, .register-privacy, .people-a-privacy, .people-a-list .people-a-group, .family-line-entry, .family-source-card, .family-register-info-card, .family-register-notice, .persons-info-card, .persons-notice, .persons-register, .names-register, .names-section, .names-notice, .art-notice, .fl-person, .people-b-column) { border-radius: 14px; }
+body[data-page="genealogie"]:not([data-theme="light"]) :is(.register-entry, .register-index, .register-privacy, .people-a-privacy, .people-a-list .people-a-group, .family-line-entry, .family-source-card, .family-register-info-card, .family-register-notice, .persons-info-card, .persons-notice, .persons-register, .names-register, .names-section, .names-notice, .art-notice, .fl-person, .people-b-column, .family-register-card) { border-color: #23444b; background: #08161a; }
+html body[data-page="genealogie"] :is(.people-a-nav, .people-a-subnav, .register-range-nav, .names-alphabet, .persons-letters) > :is(a, span) { min-width: 44px; min-height: 44px; border-radius: 8px; font-size: 15px; font-weight: 600; }
+body[data-page="genealogie"]:not([data-theme="light"]) :is(.people-a-nav, .people-a-subnav, .register-range-nav, .names-alphabet, .persons-letters) > a { border-color: #23444b; background: #08161a; color: #f3f6f7; }
+body[data-page="genealogie"]:not([data-theme="light"]) :is(.people-a-nav, .people-a-subnav, .register-range-nav, .names-alphabet, .persons-letters) > a:hover { border-color: #4f8d94; background: #10313a; }
+html body[data-page="genealogie"] :is(.people-a-nav, .people-a-subnav, .register-range-nav, .persons-letters) > a[aria-current="page"] { border-color: #8fd3d8; background: #8fd3d8; color: #04161a; }
+main:is(.family-lines-page, .family-register-page, .register-detail-page, .persons-page, .names-page, .people-a-page, .art-page) :is(.family-register-card, .family-source-card, .family-line-entry):hover { transform: none; box-shadow: none; }
+
+/* Deutschlandkarte: Ortspunkt in Türkis */
+.family-line-media img, .fl-hero img { border: 0; filter: hue-rotate(137deg) saturate(.55) brightness(1.1); }
+
+/* Heller Modus: Flächen und Farben */
+html body[data-page="genealogie"][data-theme="light"] .genealogy-intro-text p {color:#415355}
+html body[data-page="genealogie"][data-theme="light"] .art-page {--art-bg:#f1f4f6;--art-surface:#fbfdfd;--art-border:#a9bfc4;--art-gold:#0e4a53;--art-gold-light:#0e4a53;--art-text:#172b38;--art-muted:#2f414d}
+html body[data-page="genealogie"][data-theme="light"] .art-back:hover {background:rgba(97, 165, 173, 0.10)}
+html body[data-page="genealogie"][data-theme="light"] .art-quicknav a {border:1px solid rgba(90, 129, 134, 0.40);background:rgba(236, 241, 242, 0.75)}
+html body[data-page="genealogie"][data-theme="light"] .art-quicknav a:hover {background:rgba(97, 165, 173, 0.14)}
+html body[data-page="genealogie"][data-theme="light"] .art-notice {background:linear-gradient( 145deg, #fbfdfd, #fbfdfd )}
+html body[data-page="genealogie"][data-theme="light"] .art-artist-number {color:rgba(55, 94, 99, 0.85)}
+html body[data-page="genealogie"][data-theme="light"] .art-details-dot {background:color-mix(in srgb,var(--art-gold) 18%,#fff)}
+html body[data-page="genealogie"][data-theme="light"] .art-gallery-item {background:#fbfdfd}
+html body[data-page="genealogie"][data-theme="light"] .art-gallery-item img {background:#fbfdfd}
+html body[data-page="genealogie"][data-theme="light"] .art-gallery-item figcaption {background:#fbfdfd}
+html body[data-page="genealogie"][data-theme="light"] .art-gallery-item:hover {box-shadow:0 12px 30px rgba(55, 73, 75, 0.13), 0 0 16px rgba(88, 160, 168, 0.08)}
+html body[data-page="genealogie"][data-theme="light"] .art-carousel-arrow {border:1px solid rgba(90, 129, 134, 0.55);background:rgba(236, 241, 242, 0.96)}
+html body[data-page="genealogie"][data-theme="light"] .art-carousel-arrow:hover:not(:disabled) {background:#f7f5f2}
+html body[data-page="genealogie"][data-theme="light"] .art-ending-line {background:color-mix(in srgb,var(--art-gold) 18%,#fff);box-shadow:0 0 9px rgba(88, 160, 168, 0.13)}
+html body[data-page="genealogie"][data-theme="light"] .art-ending a {border:1px solid rgba(90, 129, 134, 0.55)}
+html body[data-page="genealogie"][data-theme="light"] .art-ending a:hover {background:rgba(97, 165, 173, 0.12)}
+html body[data-page="genealogie"][data-theme="light"] .register-detail-page {--reg-gold:#0e4a53;--reg-light:#0e4a53;--reg-text:#172b38;--reg-muted:#2f414d;--reg-border:#a9bfc4}
+html body[data-page="genealogie"][data-theme="light"] .register-back:hover {background:rgba(97, 165, 173, 0.10)}
+html body[data-page="genealogie"][data-theme="light"] .register-range-nav a:hover {background:#dae6e7;border-color:#558287}
+html body[data-page="genealogie"][data-theme="light"] .register-range-nav a[aria-current="page"] {background:#dae6e7;border-color:#558287}
+html body[data-page="genealogie"][data-theme="light"] .register-privacy {background:#fbfdfd}
+html body[data-page="genealogie"][data-theme="light"] .register-index {background:linear-gradient( 145deg, #fbfdfd, #fbfdfd )}
+html body[data-page="genealogie"][data-theme="light"] .register-number-grid a {border:1px solid #7a9b9f;background:#fbfdfd}
+html body[data-page="genealogie"][data-theme="light"] .register-number-grid a:hover {background:color-mix(in srgb,var(--reg-light) 18%,#fff)}
+html body[data-page="genealogie"][data-theme="light"] .register-number-grid a:focus-visible {background:color-mix(in srgb,var(--reg-light) 18%,#fff)}
+html body[data-page="genealogie"][data-theme="light"] .register-entry {background:linear-gradient( 145deg, #fbfdfd, #fbfdfd )}
+html body[data-page="genealogie"][data-theme="light"] .register-entry:target {box-shadow:0 0 0 2px rgba(88, 160, 168, 0.10)}
+html body[data-page="genealogie"][data-theme="light"] .register-entry-body em {color:#2f414d}
+html body[data-page="genealogie"][data-theme="light"] .register-private {color:#375d62}
+html body[data-page="genealogie"][data-theme="light"] .family-register-page {--register-bg:#f1f4f6;--register-surface:#fbfdfd;--register-border:#a9bfc4;--register-gold:#0e4a53;--register-gold-light:#0e4a53;--register-text:#172b38;--register-muted:#2f414d}
+html body[data-page="genealogie"][data-theme="light"] .family-register-back:hover {background:rgba(97, 165, 173, 0.10)}
+html body[data-page="genealogie"][data-theme="light"] .family-register-card {background:radial-gradient( ellipse at 50% 0%, rgba(97, 165, 173, 0.15), transparent 75% ), linear-gradient( 155deg, #fbfdfd, #fbfdfd )}
+html body[data-page="genealogie"][data-theme="light"] .family-register-card:hover {box-shadow:0 12px 30px rgba(55, 73, 75, 0.13)}
+html body[data-page="genealogie"][data-theme="light"] .family-register-card:focus-visible {box-shadow:0 12px 30px rgba(55, 73, 75, 0.13)}
+html body[data-page="genealogie"][data-theme="light"] .family-register-card-number {color:rgba(42, 90, 95, 0.85)}
+html body[data-page="genealogie"][data-theme="light"] .family-register-card-button {border:1px solid rgba(90, 129, 134, 0.60)}
+html body[data-page="genealogie"][data-theme="light"] .family-register-card:hover .family-register-card-button {background:rgba(97, 165, 173, 0.12)}
+html body[data-page="genealogie"][data-theme="light"] .family-register-info-card {background:linear-gradient( 150deg, #fbfdfd, #fbfdfd )}
+html body[data-page="genealogie"][data-theme="light"] .family-register-info-number {color:rgba(42, 90, 95, 0.85)}
+html body[data-page="genealogie"][data-theme="light"] .family-register-notice {border:1px solid rgba(90, 129, 134, 0.35);background:rgba(212, 220, 221, 0.19)}
+html body[data-page="genealogie"][data-theme="light"] {--genealogy-bg:#f1f4f6;--genealogy-surface:#fbfdfd;--genealogy-surface-light:#fbfdfd;--genealogy-border:#a9bfc4;--genealogy-accent:#0e4a53;--genealogy-accent-light:#0e4a53;--genealogy-text:#172b38;--genealogy-text-soft:#2f414d}
+html body[data-page="genealogie"][data-theme="light"] .family-lines-page {background:radial-gradient( ellipse at 12% 5%, rgba(87, 161, 169, 0.11), transparent 45% ), var(--genealogy-bg)}
+html body[data-page="genealogie"][data-theme="light"] .family-lines-back:hover {background:rgba(97, 165, 173, 0.09)}
+html body[data-page="genealogie"][data-theme="light"] .family-lines-overview a:hover {background:rgba(97, 165, 173, 0.12)}
+html body[data-page="genealogie"][data-theme="light"] .family-lines-overview a:focus-visible {background:rgba(97, 165, 173, 0.12)}
+html body[data-page="genealogie"][data-theme="light"] .family-line-entry {background:linear-gradient( 140deg, color-mix(in srgb,var(--genealogy-surface-light) 18%,#fff), var(--genealogy-surface) 65%, #fbfdfd )}
+html body[data-page="genealogie"][data-theme="light"] .family-line-entry:hover {box-shadow:0 12px 35px rgba(55, 73, 75, 0.13), 0 0 20px rgba(88, 160, 168, 0.08)}
+html body[data-page="genealogie"][data-theme="light"] .family-line-media {background:radial-gradient( ellipse at center, rgba(92, 165, 173, 0.12), transparent 75% ), #f1f4f6}
+html body[data-page="genealogie"][data-theme="light"] .family-line-button:hover {background:rgba(97, 165, 173, 0.14);box-shadow:0 0 16px rgba(88, 160, 168, 0.10)}
+html body[data-page="genealogie"][data-theme="light"] .family-line-button:focus-visible {background:rgba(97, 165, 173, 0.14);box-shadow:0 0 16px rgba(88, 160, 168, 0.10)}
+html body[data-page="genealogie"][data-theme="light"] .family-source-card {background:linear-gradient( 150deg, color-mix(in srgb,var(--genealogy-surface-light) 18%,#fff), #fbfdfd )}
+html body[data-page="genealogie"][data-theme="light"] .family-source-card:hover {box-shadow:0 12px 30px rgba(55, 73, 75, 0.13), 0 0 15px rgba(88, 160, 168, 0.07)}
+html body[data-page="genealogie"][data-theme="light"] .genealogy-quicklinks a {border:1px solid #a9bfc4;background:rgba(212, 220, 221, 0.19);color:#0e4a53}
+html body[data-page="genealogie"][data-theme="light"] .genealogy-quicklinks a span {color:#0e4a53}
+html body[data-page="genealogie"][data-theme="light"] .genealogy-quicklinks a:hover {background:rgba(97, 165, 173, 0.14);border-color:#558287}
+html body[data-page="genealogie"][data-theme="light"] .genealogy-quicklinks a:focus-visible {background:rgba(97, 165, 173, 0.14);border-color:#558287}
+html body[data-page="genealogie"][data-theme="light"] .names-page {--names-text:#172b38;--names-muted:#2f414d;--names-accent:#0e4a53;--names-bright:#0e4a53;--names-border:#a9bfc4}
+html body[data-page="genealogie"][data-theme="light"] .names-back:hover {background:rgba(97, 165, 173, 0.10)}
+html body[data-page="genealogie"][data-theme="light"] .names-register {background:linear-gradient(145deg,#fbfdfd,#fbfdfd)}
+html body[data-page="genealogie"][data-theme="light"] .names-alphabet a {border:1px solid #587f84}
+html body[data-page="genealogie"][data-theme="light"] .names-disabled {border:1px solid #587f84}
+html body[data-page="genealogie"][data-theme="light"] .names-alphabet a:hover {background:color-mix(in srgb,var(--names-accent) 18%,#fff)}
+html body[data-page="genealogie"][data-theme="light"] .names-alphabet a:focus-visible {background:color-mix(in srgb,var(--names-accent) 18%,#fff)}
+html body[data-page="genealogie"][data-theme="light"] .names-disabled {background:#eef3f4;border-color:#a9bfc4;color:#4a5d66}
+html body[data-page="genealogie"][data-theme="light"] .names-notice {background:rgba(212, 220, 221, 0.19)}
+html body[data-page="genealogie"][data-theme="light"] .names-section {background:linear-gradient(145deg,#fbfdfd,#fbfdfd)}
+html body[data-page="genealogie"][data-theme="light"] .names-open {border:1px solid rgba(90, 129, 134, 0.55)}
+html body[data-page="genealogie"][data-theme="light"] .names-open:hover {background:rgba(97, 165, 173, 0.15)}
+html body[data-page="genealogie"][data-theme="light"] .people-a-page {color:#172b38}
+html body[data-page="genealogie"][data-theme="light"] .people-a-page a {color:#0e4a53}
+html body[data-page="genealogie"][data-theme="light"] .people-a-back {border:1px solid #a9bfc4}
+html body[data-page="genealogie"][data-theme="light"] .people-a-back:hover {background:#fbfdfd;border-color:#558287}
+html body[data-page="genealogie"][data-theme="light"] .people-a-eyebrow {color:#0e4a53}
+html body[data-page="genealogie"][data-theme="light"] .people-a-intro h1 {color:#172b38}
+html body[data-page="genealogie"][data-theme="light"] .people-a-intro h1 span {color:#0e4a53}
+html body[data-page="genealogie"][data-theme="light"] .people-a-intro > p:last-child {color:#2f414d}
+html body[data-page="genealogie"][data-theme="light"] .people-a-nav a {border:1px solid #548186;color:#172b38;background:#fbfdfd}
+html body[data-page="genealogie"][data-theme="light"] .people-a-subnav a {border:1px solid #548186;color:#172b38;background:#fbfdfd}
+html body[data-page="genealogie"][data-theme="light"] .people-a-disabled {border:1px solid #548186;color:#172b38;background:#fbfdfd}
+html body[data-page="genealogie"][data-theme="light"] .people-a-nav a:hover {background:#dae6e7;border-color:#558287}
+html body[data-page="genealogie"][data-theme="light"] .people-a-subnav a:hover {background:#dae6e7;border-color:#558287}
+html body[data-page="genealogie"][data-theme="light"] .people-a-nav a[aria-current="page"] {background:#dae6e7;border-color:#558287}
+html body[data-page="genealogie"][data-theme="light"] .people-a-disabled {background:#f7f2f2;border-color:#649297}
+html body[data-page="genealogie"][data-theme="light"] .people-a-privacy {border:1px solid #a9bfc4;background:#fbfdfd}
+html body[data-page="genealogie"][data-theme="light"] .people-a-info {border:1px solid #558287;color:#0e4a53}
+html body[data-page="genealogie"][data-theme="light"] .people-a-privacy h2 {color:#0e4a53}
+html body[data-page="genealogie"][data-theme="light"] .people-a-about h2 {color:#0e4a53}
+html body[data-page="genealogie"][data-theme="light"] .people-a-privacy p {color:#2f414d}
+html body[data-page="genealogie"][data-theme="light"] .people-a-about p {color:#2f414d}
+html body[data-page="genealogie"][data-theme="light"] .people-a-about {border-bottom:1px solid #a9bfc4}
+html body[data-page="genealogie"][data-theme="light"] .people-a-list .people-a-group {background:#fbfdfd;border:1px solid #a9bfc4}
+html body[data-page="genealogie"][data-theme="light"] .people-a-list .people-a-group strong {color:#172b38}
+html body[data-page="genealogie"][data-theme="light"] .people-a-list .people-a-group a {color:#0e4a53}
+html body[data-page="genealogie"][data-theme="light"] .people-a-footer {border-top:1px solid #a9bfc4}
+html body[data-page="genealogie"][data-theme="light"] .persons-page {--persons-bg:#f1f4f6;--persons-surface:#fbfdfd;--persons-surface-light:#fbfdfd;--persons-border:#a9bfc4;--persons-gold:#0e4a53;--persons-gold-light:#0e4a53;--persons-text:#172b38;--persons-muted:#2f414d}
+html body[data-page="genealogie"][data-theme="light"] .persons-back:hover {background:rgba(97, 165, 173, 0.10)}
+html body[data-page="genealogie"][data-theme="light"] .persons-register {background:radial-gradient( ellipse at 12% 5%, rgba(85, 164, 173, 0.12), transparent 65% ), linear-gradient( 145deg, var(--persons-surface), #fbfdfd )}
+html body[data-page="genealogie"][data-theme="light"] .persons-letter {border:1px solid #587f84;background:rgba(212, 220, 221, 0.19)}
+html body[data-page="genealogie"][data-theme="light"] .persons-letter-start {background:color-mix(in srgb,var(--persons-gold) 18%,#fff)}
+html body[data-page="genealogie"][data-theme="light"] .persons-letter:hover {background:color-mix(in srgb,var(--persons-gold) 18%,#fff)}
+html body[data-page="genealogie"][data-theme="light"] .persons-letter:focus-visible {background:color-mix(in srgb,var(--persons-gold) 18%,#fff)}
+html body[data-page="genealogie"][data-theme="light"] .persons-letter[aria-current="page"] {background:color-mix(in srgb,var(--persons-gold) 18%,#fff)}
+html body[data-page="genealogie"][data-theme="light"] .persons-letter-start:hover {background:color-mix(in srgb,var(--persons-gold-light) 18%,#fff)}
+html body[data-page="genealogie"][data-theme="light"] .persons-letter-start:focus-visible {background:color-mix(in srgb,var(--persons-gold-light) 18%,#fff)}
+html body[data-page="genealogie"][data-theme="light"] .persons-letter-disabled {border-color:#a9bfc4;background:#eef3f4;color:#4a5d66}
+html body[data-page="genealogie"][data-theme="light"] .persons-letter-disabled:hover {background:#eef3f4;border-color:#a9bfc4;color:#4a5d66}
+html body[data-page="genealogie"][data-theme="light"] .persons-name-index {background:linear-gradient( 140deg, #fbfdfd, #fbfdfd )}
+html body[data-page="genealogie"][data-theme="light"] .persons-action:hover {background:rgba(97, 165, 173, 0.14)}
+html body[data-page="genealogie"][data-theme="light"] .persons-info-card {background:linear-gradient( 150deg, #fbfdfd, #fbfdfd )}
+html body[data-page="genealogie"][data-theme="light"] .persons-info-number {color:rgba(42, 90, 95, 0.85)}
+html body[data-page="genealogie"][data-theme="light"] .persons-notice {border:1px solid rgba(90, 129, 134, 0.35);background:rgba(212, 220, 221, 0.19)}
+html body[data-page="genealogie"][data-theme="light"] .family-lines-page { background: none; }
+html body[data-page="genealogie"][data-theme="light"] .gen-icon { color: #0e4a53; }
+
+html body[data-page="genealogie"][data-theme="light"] .people-b-column { border-color: #a9bfc4; background: #fbfdfd; }
+html body[data-page="genealogie"][data-theme="light"] .people-b-column :is(h2, h2 a) { color: #0e4a53; }
+html body[data-page="genealogie"][data-theme="light"] .people-b-column li { color: #172b38; }
+html body[data-page="genealogie"][data-theme="light"] :is(.names-notice, .persons-notice, .family-register-notice) { border-color: #a9bfc4; background: #fbfdfd; }
+html body[data-page="genealogie"][data-theme="light"] :is(.people-a-nav, .register-range-nav, .persons-letters) > a[aria-current="page"] { border-color: #0e4a53; background: #0e4a53; color: #fff; }
+
+/* Einzelheiten */
+.family-line-title span { display: none !important; }
+html body[data-page="genealogie"] .family-line-media { background: none; }
+html body[data-page="genealogie"] main a:is(.register-back, .people-a-back) { color: inherit; }
+body[data-page="genealogie"]:not([data-theme="light"]) :is(.art-quicknav a, .persons-letter, .persons-name-search) { border-color: #23444b; background: #08161a; }
+.art-quicknav a, .family-lines-overview a, .family-line-button, .persons-letter, .names-open { font-size: 15px !important; }
+body[data-page="genealogie"]:not([data-theme="light"]) .persons-letter { color: #f3f6f7; }
+.persons-letter { min-width: 44px !important; min-height: 44px !important; border-radius: 8px !important; }
+
+@media (max-width: 700px) {
+  main:is(.family-lines-page, .family-register-page, .register-detail-page, .persons-page, .names-page, .people-a-page, .art-page) { padding: 30px 20px 72px; }
+  .people-a-list .people-a-group { font-size: 15px; }
+}

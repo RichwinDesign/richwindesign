@@ -1,6 +1,6 @@
 /* RICHWIN DESIGN – GENEALOGIE: SUCHE */
 .gs {
-  --gs-text: #f5efe6; --gs-soft: #cdbeaf; --gs-link: #d8b890; --gs-field: #211a14; --gs-border: #8f7453; --gs-line: #4b3a2c;
+  --gs-text: #f3f6f7; --gs-soft: #c3cfd3; --gs-link: #8fd3d8; --gs-field: #08161a; --gs-border: #558287; --gs-line: #23444b;
   max-width: 760px; margin: 0 0 48px; color: var(--gs-text); }
 .gs label { display: block; margin-bottom: 10px; font-size: 18px; font-weight: 700; }
 .gs input {
@@ -23,10 +23,10 @@
   border: 1px solid var(--gs-border); border-radius: 8px;
   background: transparent; color: var(--gs-text); font: inherit; font-size: 15px; cursor: pointer;
 }
-.gs-more:hover { background: rgba(179, 138, 90, .16); }
+.gs-more:hover { background: rgba(88, 160, 168, .16); }
 .gs [hidden], .gs[hidden] { display: none; }
 .gs input::-webkit-search-cancel-button { filter: grayscale(1) brightness(2); cursor: pointer; }
 [data-theme="light"] .gs {
-  --gs-text: #2e2117; --gs-soft: #4f4031; --gs-link: #6b3f16; --gs-field: #fffdf9; --gs-border: #8a6a4c; --gs-line: #cdbba6;
+  --gs-text: #172b38; --gs-soft: #2f414d; --gs-link: #0e4a53; --gs-field: #ffffff; --gs-border: #4c7c83; --gs-line: #c2d2d6;
 }
 [data-theme="light"] .gs input::-webkit-search-cancel-button { filter: grayscale(1); }

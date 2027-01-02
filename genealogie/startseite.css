@@ -1,15 +1,9 @@
 /* RICHWIN DESIGN – GENEALOGIE: NUR DIE STARTSEITE (genealogie.html)
    Farben wie im Portfolio. Die Unterseiten nutzen diese Datei nicht. */
 
+@import url("navi.css");
+
 body[data-page="genealogie"] {
-  --font-body: var(--font-brand);
-  --header-base: #041013;
-  --header-light-left: rgba(12, 92, 104, .50);
-  --header-light-right: rgba(9, 68, 78, .43);
-  --header-accent: #8fd3d8;
-  --header-border-color: rgba(112, 200, 206, .46);
-  --header-accent-glow: rgba(104, 206, 212, .45);
-  --menu-hint: #8ba9ba;
 
   --gh-text: #f3f6f7;
   --gh-soft: #c3cfd3;
@@ -22,16 +16,6 @@ body[data-page="genealogie"] {
   --gh-bg: #04080b;
 }
 html body[data-page="genealogie"][data-theme="light"] {
-  --header-base: #f4f7f9;
-  --header-light-left: rgba(150, 205, 210, .28);
-  --header-light-right: rgba(190, 220, 222, .24);
-  --header-accent: #0d383e;
-  --header-border-color: rgba(55, 112, 118, .30);
-  --header-accent-glow: rgba(70, 155, 165, .2);
-  --menu-hint: #415767;
-  background: #f1f4f6;
-  color: #202f39;
-
   --gh-text: #172b38;
   --gh-soft: #2f414d;
   --gh-accent: #0e4a53;
@@ -96,7 +80,7 @@ html body[data-page="genealogie"][data-theme="light"] {
 .gh-lead { margin: 4px 0 0; color: var(--gh-soft); font-size: 16px; line-height: 1.6; }
 
 /* Familienlinien auf der Zeitachse */
-.gh-chart { --gh-label: 236px; --gh-pad: 92px; position: relative; margin-top: 28px; }
+.gh-chart { --gh-label: 226px; --gh-pad: 34px; position: relative; margin-top: 28px; }
 .gh-axis { position: absolute; inset: 0 var(--gh-pad) 0 var(--gh-label); pointer-events: none; }
 .gh-axis div { position: relative; height: 100%; }
 .gh-axis span {
@@ -110,7 +94,7 @@ html body[data-page="genealogie"][data-theme="light"] {
   border-top: 1px solid var(--gh-line);
 }
 .gh-line:last-child { border-bottom: 1px solid var(--gh-line); }
-.gh-line-link { display: flex; align-items: center; gap: 14px; min-height: 112px; padding-right: 16px; }
+.gh-line-link { display: flex; align-items: center; gap: 12px; min-height: 112px; padding-right: 4px; }
 .gen-icon { display: block; flex: none; color: var(--gh-accent); }
 .gh-page h2 { display: flex; align-items: center; gap: 14px; }
 .gh-page h2 .gen-icon { width: 34px; height: 34px; }
@@ -129,9 +113,11 @@ html body[data-page="genealogie"][data-theme="light"] {
   content: ""; position: absolute; top: 32px; left: -7px; width: 14px; height: 14px;
   box-sizing: border-box; border: 2px solid var(--gh-accent); border-radius: 50%; background: var(--gh-bg);
 }
-.gh-born, .gh-name { position: absolute; left: -6px; white-space: nowrap; background: var(--gh-bg); }
+.gh-born, .gh-name { position: absolute; left: -6px; white-space: nowrap; text-shadow: 0 0 2px var(--gh-bg), 0 0 3px var(--gh-bg), 0 0 4px var(--gh-bg), 0 0 6px var(--gh-bg); }
 .gh-born { top: 9px; font-size: 14px; font-weight: 700; line-height: 1.2; }
-.gh-name { top: 54px; width: max-content; max-width: clamp(72px, calc(100% - 4px), 116px); white-space: normal; color: var(--gh-soft); font-size: 14px; line-height: 1.3; }
+.gh-name { top: 54px; width: max-content; max-width: clamp(56px, calc(100% - 7px), 116px); white-space: normal; color: var(--gh-soft); font-size: 13px; line-height: 1.35; }
+.gh-track li:last-child .gh-born { left: auto; right: -8px; }
+.is-ds .gh-born { color: var(--gh-soft); font-weight: 500; }
 .gh-legend { display: flex; flex-wrap: wrap; gap: 8px 28px; margin: 16px 0 0; color: var(--gh-soft); font-size: 14px; }
 .gh-key { display: inline-flex; align-items: center; gap: 10px; }
 .gh-key::before { content: ""; width: 32px; border-top: 2px solid var(--gh-accent); }
@@ -172,11 +158,11 @@ html body[data-page="genealogie"][data-theme="light"] {
 .gh-page .gh-art a:focus-visible { outline-offset: 3px; border-radius: 14px; }
 
 /* Tablet und Smartphone: Zeitachse kompakt, Namen stehen auf den Linienseiten */
-@media (max-width: 1099px) {
+@media (max-width: 1179px) {
   .gh-chart { --gh-pad: 12px; }
   .gh-axis { left: 0; }
   .gh-line { grid-template-columns: minmax(0, 1fr); padding: 14px 0 10px; }
-  .gh-line-link { min-height: 48px; padding: 0; width: fit-content; background: var(--gh-bg); }
+  .gh-line-link { min-height: 48px; padding: 0; width: fit-content; text-shadow: 0 0 3px var(--gh-bg), 0 0 5px var(--gh-bg), 0 0 8px var(--gh-bg); }
   .gh-track { height: 54px; margin: 0 var(--gh-pad) 0 7px; }
   .gh-axis { left: 7px; }
   .gh-track li::before { top: 16px; }

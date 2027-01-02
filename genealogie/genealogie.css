@@ -5,17 +5,17 @@
    ========================================= */
 
 :root {
-  --genealogy-bg: #15110d;
-  --genealogy-surface: #211a14;
-  --genealogy-surface-light: #2a2119;
+  --genealogy-bg: #04080b;
+  --genealogy-surface: #08161a;
+  --genealogy-surface-light: #0b1e23;
 
-  --genealogy-border: #4b3a2c;
+  --genealogy-border: #23444b;
 
-  --genealogy-accent: #b38a5a;
-  --genealogy-accent-light: #d8b890;
+  --genealogy-accent: #5fb3ba;
+  --genealogy-accent-light: #8fd3d8;
 
-  --genealogy-text: #f5efe6;
-  --genealogy-text-soft: #cdbeaf;
+  --genealogy-text: #f3f6f7;
+  --genealogy-text-soft: #c3cfd3;
 }
 
 
@@ -30,7 +30,7 @@
   background:
     radial-gradient(
       ellipse at 12% 5%,
-      rgba(104, 71, 45, 0.11),
+      rgba(38, 88, 93, 0.11),
       transparent 45%
     ),
     var(--genealogy-bg);
@@ -85,7 +85,7 @@
 
 .family-lines-back:hover {
   border-color: var(--genealogy-accent);
-  background: rgba(179, 138, 90, 0.09);
+  background: rgba(88, 160, 168, 0.09);
 }
 
 .family-lines-eyebrow {
@@ -184,7 +184,7 @@
 
 .family-lines-overview a:hover,
 .family-lines-overview a:focus-visible {
-  background: rgba(179, 138, 90, 0.12);
+  background: rgba(88, 160, 168, 0.12);
   border-color: var(--genealogy-accent);
   color: var(--genealogy-text);
 }
@@ -214,7 +214,7 @@
     140deg,
     var(--genealogy-surface-light),
     var(--genealogy-surface) 65%,
-    #17120e
+    #061014
   );
 
   scroll-margin-top: 95px;
@@ -229,7 +229,7 @@
 
   box-shadow:
     0 12px 35px rgba(0, 0, 0, 0.25),
-    0 0 20px rgba(179, 138, 90, 0.08);
+    0 0 20px rgba(88, 160, 168, 0.08);
 }
 
 
@@ -250,10 +250,10 @@
   background:
     radial-gradient(
       ellipse at center,
-      rgba(184, 140, 92, 0.12),
+      rgba(89, 163, 172, 0.12),
       transparent 75%
     ),
-    #191510;
+    #101718;
 }
 
 .family-line-media img {
@@ -427,11 +427,11 @@
 .family-line-button:hover,
 .family-line-button:focus-visible {
   border-color: var(--genealogy-accent);
-  background: rgba(179, 138, 90, 0.14);
+  background: rgba(88, 160, 168, 0.14);
   color: var(--genealogy-text);
 
   box-shadow:
-    0 0 16px rgba(179, 138, 90, 0.10);
+    0 0 16px rgba(88, 160, 168, 0.10);
 }
 
 
@@ -468,7 +468,7 @@
   background: linear-gradient(
     150deg,
     var(--genealogy-surface-light),
-    #18130f
+    #0e1617
   );
 
   text-align: center;
@@ -485,7 +485,7 @@
 
   box-shadow:
     0 12px 30px rgba(0, 0, 0, 0.20),
-    0 0 15px rgba(179, 138, 90, 0.07);
+    0 0 15px rgba(88, 160, 168, 0.07);
 }
 
 
@@ -666,22 +666,22 @@
   width: 100%;
   min-height: 36px;
   padding: 9px 12px;
-  border: 1px solid #4b3a2c;
+  border: 1px solid #23444b;
   border-radius: 7px;
-  background: rgba(42, 33, 25, .55);
-  color: #e6d5b5;
+  background: rgba(25, 38, 39, .55);
+  color: #b4e1e6;
   text-decoration: none;
   font-size: 12px;
   line-height: 1.4;
   transition: background .2s ease, border-color .2s ease;
 }
 
-.genealogy-quicklinks a span { color: #d8b890; }
+.genealogy-quicklinks a span { color: #8fd3d8; }
 
 .genealogy-quicklinks a:hover,
 .genealogy-quicklinks a:focus-visible {
-  background: rgba(179, 138, 90, .14);
-  border-color: #b38a5a;
+  background: rgba(88, 160, 168, .14);
+  border-color: #5fb3ba;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -777,6 +777,6 @@
 .gen-icon { display: block; flex: none; width: 48px; height: 48px; color: var(--genealogy-accent-light); }
 .family-line-title .gen-icon { width: 58px; height: 58px; }
 .family-source-card .gen-icon { width: 56px; height: 56px; margin-bottom: 20px; }
-[data-theme="light"] .gen-icon { color: #80552d; }
+[data-theme="light"] .gen-icon { color: #0e4a53; }
 h1 .gen-icon { display: inline-block; width: 1em; height: 1em; margin-right: .32em; vertical-align: -.13em; }
 .gen-icon.gen-hint { width: 34px; height: 34px; }

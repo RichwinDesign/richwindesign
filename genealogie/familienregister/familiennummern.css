@@ -1,19 +1,19 @@
 
 /* =========================================
    RICHWIN DESIGN – FAMILIENNUMMERN 001–200
-   GENEALOGIE / BRAUN-GOLD
+   GENEALOGIE / PETROL
    ========================================= */
 
 body:has(.register-detail-page) {
-  background: #15110d;
+  background: #04080b;
 }
 
 .register-detail-page {
-  --reg-gold: #b38a5a;
-  --reg-light: #d8b890;
-  --reg-text: #f5efe6;
-  --reg-muted: #cdbeaf;
-  --reg-border: #4b3a2c;
+  --reg-gold: #5fb3ba;
+  --reg-light: #8fd3d8;
+  --reg-text: #f3f6f7;
+  --reg-muted: #c3cfd3;
+  --reg-border: #23444b;
 
   max-width: 1200px;
   margin: 0 auto;
@@ -49,7 +49,7 @@ body:has(.register-detail-page) {
 
 .register-back:hover {
   border-color: var(--reg-gold);
-  background: rgba(179, 138, 90, .1);
+  background: rgba(88, 160, 168, .1);
 }
 
 /* =========================================
@@ -116,9 +116,9 @@ body:has(.register-detail-page) {
 
 .register-range-nav a:hover,
 .register-range-nav a[aria-current="page"] {
-  background: #b38a5a;
-  color: #15110d;
-  border-color: #b38a5a;
+  background: #5fb3ba;
+  color: #04080b;
+  border-color: #5fb3ba;
 }
 
 /* =========================================
@@ -133,7 +133,7 @@ body:has(.register-detail-page) {
   padding: 25px 28px;
   margin: 0 0 52px;
 
-  background: #211a14;
+  background: #08161a;
   border: 1px solid var(--reg-border);
   border-radius: 12px;
 }
@@ -183,8 +183,8 @@ body:has(.register-detail-page) {
 
   background: linear-gradient(
     145deg,
-    #281f18,
-    #19130e
+    #162425,
+    #0d1617
   );
 
   scroll-margin-top: 90px;
@@ -226,20 +226,20 @@ body:has(.register-detail-page) {
   place-items: center;
   min-height: 39px;
 
-  border: 1px solid #634b35;
+  border: 1px solid #2f585d;
   border-radius: 5px;
 
   color: var(--reg-text);
   font-size: 12px;
   text-decoration: none;
 
-  background: #1c1611;
+  background: #10191a;
 }
 
 .register-number-grid a:hover,
 .register-number-grid a:focus-visible {
   border-color: var(--reg-light);
-  color: #15110d;
+  color: #04080b;
   background: var(--reg-light);
 }
 
@@ -261,8 +261,8 @@ body:has(.register-detail-page) {
 
   background: linear-gradient(
     145deg,
-    #231b15,
-    #17120f
+    #131f21,
+    #0e1515
   );
 
   scroll-margin-top: 95px;
@@ -270,7 +270,7 @@ body:has(.register-detail-page) {
 
 .register-entry:target {
   border-color: var(--reg-gold);
-  box-shadow: 0 0 0 2px rgba(179, 138, 90, .1);
+  box-shadow: 0 0 0 2px rgba(88, 160, 168, .1);
 }
 
 .register-entry-heading {
@@ -328,7 +328,7 @@ body:has(.register-detail-page) {
 }
 
 .register-entry-body em {
-  color: #bdab97;
+  color: #95b5b9;
 }
 
 .register-entry-body blockquote {
@@ -344,7 +344,7 @@ body:has(.register-detail-page) {
 
 .register-private {
   font-size: 12px;
-  color: #bca78e;
+  color: #8cb3b8;
   font-style: italic;
 }
 
