@@ -37,9 +37,9 @@
       </section>
 
       <form class="gs" data-genealogie-suche data-familien-bis="4322" role="search" hidden>
-      <label for="genealogie-suche">Person oder Familiennummer suchen</label>
+      <label for="genealogie-suche"><svg class="gen-icon" aria-hidden="true"><use href="../images/genealogie/icons/icons.svg#suche"></use></svg>Person oder Familiennummer suchen</label>
       <input type="search" id="genealogie-suche" autocomplete="off" spellcheck="false" aria-describedby="genealogie-suche-hinweis">
-      <p class="gs-hint" id="genealogie-suche-hinweis">Zum Beispiel Name, Geburtsjahr oder Ort. Personen mit [DS] erscheinen hier nicht.</p>
+      <p class="gs-hint" id="genealogie-suche-hinweis">Name, Geburtsjahr oder Ort. Ohne [DS].</p>
       <p role="status"></p>
       <ul class="gs-results"></ul>
       <button type="button" class="gs-more" hidden>Weitere Personen anzeigen</button>
@@ -49,7 +49,7 @@
     <!-- FAMILIENLINIEN -->
     <section class="gh-section" aria-labelledby="gh-linien">
       <div class="gh-head">
-        <h2 id="gh-linien">Familienlinien</h2>
+        <h2 id="gh-linien"><svg class="gen-icon" aria-hidden="true"><use href="../images/genealogie/icons/icons.svg#familienlinien"></use></svg>Familienlinien</h2>
         <a href="familienlinien/familienlinien.html">Alle vier Linien im Überblick <span aria-hidden="true">›</span></a>
       </div>
       <p class="gh-lead">Jeder Punkt ist eine Generation, angeordnet nach dem Geburtsjahr.</p>
@@ -58,7 +58,7 @@
         <ul class="gh-lines">
         <li class="gh-line">
           <a class="gh-line-link" href="familienlinien/richwin.html">
-            <img src="../images/genealogie/familienlinie/icon_familienlinie_richwin.webp" alt="" width="44" height="44">
+            <svg class="gen-icon" aria-hidden="true"><use href="../images/genealogie/icons/icons.svg#linie-richwin"></use></svg>
             <span><strong>Richwin</strong><span>Hengsen bis Barmstedt</span></span>
           </a>
           <ol class="gh-track" aria-label="Generationen der Linie Richwin nach Geburtsjahr">
@@ -74,7 +74,7 @@
         </li>
         <li class="gh-line">
           <a class="gh-line-link" href="familienlinien/schmidt.html">
-            <img src="../images/genealogie/familienlinie/icon_familienlinie_schmidt.webp" alt="" width="44" height="44">
+            <svg class="gen-icon" aria-hidden="true"><use href="../images/genealogie/icons/icons.svg#linie-schmidt"></use></svg>
             <span><strong>Schmidt</strong><span>Fellbach bis Mramorak</span></span>
           </a>
           <ol class="gh-track" aria-label="Generationen der Linie Schmidt nach Geburtsjahr">
@@ -90,7 +90,7 @@
         </li>
         <li class="gh-line">
           <a class="gh-line-link" href="familienlinien/klotz.html">
-            <img src="../images/genealogie/familienlinie/icon_familienlinie_klotz.webp" alt="" width="44" height="44">
+            <svg class="gen-icon" aria-hidden="true"><use href="../images/genealogie/icons/icons.svg#linie-klotz"></use></svg>
             <span><strong>Klotz</strong><span>Klein Panknin bis Gifhorn</span></span>
           </a>
           <ol class="gh-track" aria-label="Generationen der Linie Klotz nach Geburtsjahr">
@@ -102,7 +102,7 @@
         </li>
         <li class="gh-line">
           <a class="gh-line-link" href="familienlinien/nielebock.html">
-            <img src="../images/genealogie/familienlinie/icon_familienlinie_nielebock.webp" alt="" width="44" height="44">
+            <svg class="gen-icon" aria-hidden="true"><use href="../images/genealogie/icons/icons.svg#linie-nielebock"></use></svg>
             <span><strong>Nielebock</strong><span>Rathenow</span></span>
           </a>
           <ol class="gh-track" aria-label="Generationen der Linie Nielebock nach Geburtsjahr">
@@ -120,7 +120,7 @@
     <div class="gh-lookup">
       <section class="gh-panel" aria-labelledby="gh-personen">
         <div class="gh-head">
-          <h2 id="gh-personen">Personenverzeichnis</h2>
+          <h2 id="gh-personen"><svg class="gen-icon" aria-hidden="true"><use href="../images/genealogie/icons/icons.svg#personenverzeichnis"></use></svg>Personenverzeichnis</h2>
           <a href="personenverzeichnis/personenverzeichnis.html">Öffnen <span aria-hidden="true">›</span></a>
         </div>
         <p>Alle erfassten Personen, nach Nachnamen sortiert.</p>
@@ -156,23 +156,24 @@
 
       <section class="gh-panel" aria-labelledby="gh-register">
         <div class="gh-head">
-          <h2 id="gh-register">Familienregister</h2>
+          <h2 id="gh-register"><svg class="gen-icon" aria-hidden="true"><use href="../images/genealogie/icons/icons.svg#familienregister"></use></svg>Familienregister</h2>
           <a href="familienregister/familienregister.html">Öffnen <span aria-hidden="true">›</span></a>
         </div>
-        <p>Eltern und Kinder zusammen, geordnet nach Familiennummern.</p>
-        <nav class="gh-ranges" aria-label="Familienregister nach Nummern">
-          <a href="familienregister/familiennummern-001-200.html"><strong>001–200</strong></a>
-          <a href="familienregister/familiennummern-201-400.html"><strong>201–400</strong></a>
-          <a href="familienregister/familiennummern-401-600.html#fam402"><strong>ab 402</strong><span>Familien Richwin</span></a>
-          <a href="familienregister/familienregister.html"><strong>bis 4322</strong><span>alle Nummern</span></a>
+        <p>Eltern und Kinder zusammen, sortiert nach Familiennamen.</p>
+        <nav class="gh-ranges" aria-label="Familien der vier Linien">
+          <a href="familienregister/familien-r.html#name-richwin"><strong>Richwin</strong><span>102 Familien</span></a>
+          <a href="familienregister/familien-s.html#name-schmidt"><strong>Schmidt</strong><span>98 Familien</span></a>
+          <a href="familienregister/familien-k.html#name-klotz"><strong>Klotz</strong><span>58 Familien</span></a>
+          <a href="familienregister/familien-n.html#name-nielebock"><strong>Nielebock</strong><span>17 Familien</span></a>
         </nav>
+        <p class="gh-more"><a href="familienregister/familienregister.html">Alle Familien von A bis Z <span aria-hidden="true">›</span></a></p>
       </section>
     </div>
 
     <!-- BILDARCHIV -->
     <section class="gh-section" aria-labelledby="gh-bilder">
       <div class="gh-head">
-        <h2 id="gh-bilder">Bildarchiv</h2>
+        <h2 id="gh-bilder"><svg class="gen-icon" aria-hidden="true"><use href="../images/genealogie/icons/icons.svg#bildarchiv"></use></svg>Bildarchiv</h2>
         <a href="bildarchiv/bildarchiv.html">Öffnen <span aria-hidden="true">›</span></a>
       </div>
       <p class="gh-lead">Gemälde und Zeichnungen aus der Familie Klotz.</p>
@@ -189,6 +190,7 @@
     </section>
   </main>
   <script src="../script.js"></script>
+  <script src="familienregister/nummern.js"></script>
   <script src="suche/suche.js"></script>
 </body>
 </html>

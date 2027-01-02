@@ -472,3 +472,23 @@ body:has(.family-register-page) {
 
 }
 
+
+/* =========================================
+   NACH FAMILIENNAMEN
+   ========================================= */
+
+.family-register-own { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; margin-bottom: 56px; }
+.family-register-letters { display: grid; grid-template-columns: repeat(auto-fill, minmax(96px, 1fr)); gap: 10px; }
+.family-register-own a, .family-register-letters a {
+  display: flex; align-items: baseline; justify-content: space-between; gap: 4px 10px; flex-wrap: wrap;
+  padding: 16px 18px; border: 1px solid var(--register-border); border-radius: 10px;
+  background: var(--register-surface); color: var(--register-text); text-decoration: none;
+}
+.family-register-own a:hover, .family-register-letters a:hover,
+.family-register-own a:focus-visible, .family-register-letters a:focus-visible { border-color: var(--register-gold-light); }
+.family-register-own strong { font-size: 20px; }
+.family-register-letters strong { font-size: 22px; }
+.family-register-own span, .family-register-letters span { color: var(--register-muted); font-size: 14px; }
+.family-register-letters .family-register-rest { grid-column: span 2; align-items: center; font-size: 15px; }
+@media (max-width: 800px) { .family-register-own { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 480px) { .family-register-letters { grid-template-columns: repeat(3, minmax(0, 1fr)); } .family-register-own a, .family-register-letters a { padding: 13px 14px; } }

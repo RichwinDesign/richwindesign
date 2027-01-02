@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """Erstellt suche/personen.json aus den Personenlisten A-Z.
 
-Nach jeder Änderung an den Personenlisten einmal ausführen:
+Schreibt außerdem familienregister/nummern.js (Familiennummer -> Registerseite).
+Nach jeder Änderung an den Personenlisten oder am Familienregister einmal ausführen:
     python3 genealogie/suche/index-erstellen.py
 Personen mit [DS], möglicherweise Lebende und Personen innerhalb der Sperrfristen
 (Geburt 110 Jahre, Tod 30 Jahre) werden nicht aufgenommen.
@@ -41,3 +42,16 @@ for pfad in sorted(glob.glob(LISTEN)):
 with open(os.path.join(HIER, 'personen.json'), 'w', encoding='utf-8') as f:
     json.dump({'dateien': dateien, 'personen': personen}, f, ensure_ascii=False, separators=(',', ':'))
 print(len(personen), 'Personen im Suchindex,', ohne, 'ausgelassen')
+
+REGISTER = os.path.join(HIER, '..', 'familienregister')
+seiten = {}
+for pfad in glob.glob(os.path.join(REGISTER, 'familien-*.html')):
+    blatt = os.path.basename(pfad)[len('familien-'):-len('.html')]
+    for n in re.findall(r'id="fam(\d+)"', open(pfad, encoding='utf-8').read()):
+        seiten[int(n)] = '-' if blatt == 'ohne-namen' else blatt
+zeichen = ''.join(seiten.get(n, '?') for n in range(1, max(seiten) + 1))
+js = os.path.join(REGISTER, 'nummern.js')
+text = open(js, encoding='utf-8').read()
+text = re.sub(r'familienSeiten = "[^"]*"', f'familienSeiten = "{zeichen}"', text)
+open(js, 'w', encoding='utf-8').write(text)
+print(len(seiten), 'Familien zugeordnet')

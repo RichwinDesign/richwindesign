@@ -429,3 +429,18 @@ body:has(.register-detail-page) {
 
 }
 
+
+/* =========================================
+   SORTIERUNG NACH FAMILIENNAMEN
+   ========================================= */
+
+.register-letter-nav { gap: 6px; }
+.register-letter-nav a { display: grid; place-items: center; min-width: 44px; min-height: 44px; padding: 6px 12px; font-size: 15px; font-weight: 600; }
+.register-name-list { columns: 4 190px; column-gap: 28px; margin: 0; padding: 0; list-style: none; font-size: 15px; }
+.register-name-list li { break-inside: avoid; }
+.register-name-list a { display: inline-block; padding: 5px 0; text-decoration: none; }
+.register-name-list a:hover { text-decoration: underline; text-underline-offset: 3px; }
+.register-name-list span { color: var(--reg-muted); font-size: 13px; }
+.register-family { display: grid; gap: 14px; min-width: 0; padding-top: 22px; }
+.register-family > h2 { margin: 0; color: var(--reg-text); font-size: 24px; line-height: 1.3; scroll-margin-top: 90px; }
+.register-family > h2 span { margin-left: 12px; color: var(--reg-muted); font-size: 14px; font-weight: 400; }

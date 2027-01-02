@@ -768,3 +768,13 @@
 .genealogy-intro-text p:first-child {
   margin-top: 0;
 }
+
+
+/* =========================================
+   ICONS (images/genealogie/icons/icons.svg)
+   ========================================= */
+
+.gen-icon { display: block; flex: none; width: 48px; height: 48px; color: var(--genealogy-accent-light); }
+.family-line-title .gen-icon { width: 58px; height: 58px; }
+.family-source-card .gen-icon { width: 56px; height: 56px; margin-bottom: 20px; }
+[data-theme="light"] .gen-icon { color: #80552d; }

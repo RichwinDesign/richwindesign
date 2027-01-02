@@ -29,11 +29,7 @@
     })
     .catch((e) => { laden = null; throw e; });
 
-  const familienSeite = (n) => {
-    const a = Math.floor((n - 1) / 200) * 200 + 1;
-    const z = (x) => String(x).padStart(3, "0");
-    return new URL(`familienregister/familiennummern-${z(a)}-${z(a + 199)}.html#fam${n}`, basis).href;
-  };
+  const familienSeite = (n) => new URL(`familienregister/${window.familienDatei(n)}`, basis).href;
   const personenSeite = (p) => {
     const m = p.info.match(/^(?:\*|get\. )\s*(?:(?:um|vor|nach) )?[\d.]+/);
     const text = encodeURIComponent(m ? `${p.name} ${m[0]}` : p.name).replace(/-/g, "%2D");
