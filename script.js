@@ -1650,8 +1650,8 @@ if (activePage === "kontakt") {
     }
 
     #richwin-mega-menu[data-menu="genealogie"] {
-      --dropdown-accent: #d8b890;
-      --dropdown-symbol: #d8b890;
+      --dropdown-accent: var(--genealogie-strich, #8fd3d8);
+      --dropdown-symbol: var(--genealogie-strich, #8fd3d8);
     }
 
 
@@ -1785,7 +1785,7 @@ if (activePage === "kontakt") {
       display: inline-block;
 
       font-size: 13px;
-      color: #d8b890;
+      color: var(--genealogie-strich, #8fd3d8);
     }
 
   #richwin-mega-menu[data-menu="genealogie"]
@@ -1870,8 +1870,13 @@ if (activePage === "kontakt") {
 }
 
 
+/* Helle Ansicht: dunkleres Blau, damit es sichtbar bleibt */
+[data-theme="light"] #richwin-mega-menu {
+  --genealogie-strich: #2b8f99;
+}
+
 /* =========================================
-   PORTFOLIO – GENEALOGIE GOLD
+   PORTFOLIO – GENEALOGIE HELLBLAU
    ========================================= */
 
 /* Kreis vor Genealogie */
@@ -1880,16 +1885,16 @@ if (activePage === "kontakt") {
 .mega-genealogy-section > summary .mega-portfolio-title::before {
   content: "○";
   margin-right: 7px;
-  color: #d8b890;
+  color: var(--genealogie-strich, #8fd3d8);
   font-size: 13px;
   font-weight: 400;
 }
 
-/* Goldene Linien */
+/* Hellblaue Linien */
 
 #richwin-mega-menu[data-menu="portfolio"]
 .mega-genealogy-section .mega-portfolio-title {
-  background-image: linear-gradient(#d8b890, #d8b890);
+  background-image: linear-gradient(var(--genealogie-strich, #8fd3d8), var(--genealogie-strich, #8fd3d8));
 }
 
 /* Kreise vor Genealogie-Untergruppen */
@@ -1900,7 +1905,7 @@ if (activePage === "kontakt") {
 .mega-portfolio-title::before {
   content: "○";
   margin-right: 7px;
-  color: #d8b890;
+  color: var(--genealogie-strich, #8fd3d8);
   font-size: 13px;
   font-weight: 400;
 }

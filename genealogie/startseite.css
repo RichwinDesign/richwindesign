@@ -184,7 +184,6 @@ html body[data-page="genealogie"][data-theme="light"] {
   .gh-art { grid-template-columns: minmax(0, 1fr); }
   .gh-art a { height: 250px; }
   .gh-born { font-size: 13px; }
-  .gh-track li:not(:first-child):not(:last-child) .gh-born { width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 }
 @media (max-width: 360px) {
   .gh-page h2 { font-size: 21px; }
@@ -227,3 +226,39 @@ html body[data-page="genealogie"][data-theme="light"] {
 .gh-pause:focus-visible { outline: 2px solid var(--gh-accent); outline-offset: 3px; }
 @media (pointer: coarse), (max-width: 700px) { .gh-pause { min-height: 40px; } }
 @media (prefers-reduced-motion: reduce) { .gh-art img { transition: none; } }
+
+/* Handy: eine Linie auswählen, Generationen mit Jahr und Namen untereinander */
+.gh-wahl { display: none; }
+@media (max-width: 700px) {
+  .gh-chart { margin-top: 20px; }
+  .gh-axis { display: none; }
+  .gh-wahl { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; }
+  .gh-wahl button {
+    display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 10px 2px 9px;
+    border: 1px solid var(--gh-line); border-radius: 9px; background: none; color: var(--gh-text);
+    font: inherit; font-size: 14px; line-height: 1.2; cursor: pointer;
+  }
+  .gh-wahl .gen-icon { width: 30px; height: 30px; }
+  .gh-wahl button[aria-pressed="true"] { border-color: var(--gh-accent); background: var(--gh-panel); font-weight: 700; box-shadow: inset 0 -2px 0 var(--gh-accent); }
+  .gh-wahl button:focus-visible { outline: 2px solid var(--gh-accent); outline-offset: 2px; }
+  .gh-lines { padding-top: 0; }
+  .gh-wahl + .gh-lines { margin-top: 18px; }
+  .gh-wahl + .gh-lines .gh-line:not(.ist-gewaehlt) { display: none; }
+  .gh-wahl + .gh-lines .gh-line { padding-top: 0; border-top: 0; }
+  .gh-wahl + .gh-lines .gh-line-link .gen-icon { display: none; }
+  .gh-line { padding: 16px 0 14px; }
+  .gh-line, .gh-line:last-child { border-bottom: 1px solid var(--gh-line); }
+  .gh-track { height: auto; margin: 12px 0 0; }
+  .gh-track li {
+    position: relative; left: auto; display: grid; grid-template-columns: 78px minmax(0, 1fr); column-gap: 42px; align-items: center;
+    width: auto; height: auto; min-height: 44px;
+  }
+  .gh-track li.is-ds { min-height: 36px; }
+  .gh-track li::before { top: 50%; bottom: -50%; left: 98px; right: auto; border-top: 0; border-left: 2px solid var(--gh-accent); }
+  .gh-track li.is-open::before { border-left-style: dashed; }
+  .gh-track li:last-child::before { display: none; }
+  .gh-track li::after { top: 50%; left: 92px; margin-top: -7px; }
+  .gh-track li .gh-born, .gh-track li:last-child .gh-born { position: static; grid-column: 1; font-size: 15px; text-align: right; }
+  .gh-track li .gh-name, .gh-track li:first-child .gh-name { position: static; grid-column: 2; width: auto; height: auto; max-width: none; overflow: visible; clip-path: none; color: var(--gh-text); font-size: 16px; }
+  .gh-track li.is-ds .gh-born, .gh-track li.is-ds:last-child .gh-born { grid-column: 2; text-align: left; }
+}
