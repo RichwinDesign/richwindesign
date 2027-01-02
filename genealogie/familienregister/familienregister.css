@@ -5,13 +5,13 @@
    ========================================= */
 
 .family-register-page {
-  --register-bg: #15110d;
-  --register-surface: #211a14;
-  --register-border: #4b3a2c;
-  --register-gold: #b38a5a;
-  --register-gold-light: #d8b890;
-  --register-text: #f5efe6;
-  --register-muted: #cdbeaf;
+  --register-bg: #04080b;
+  --register-surface: #08161a;
+  --register-border: #23444b;
+  --register-gold: #5fb3ba;
+  --register-gold-light: #8fd3d8;
+  --register-text: #f3f6f7;
+  --register-muted: #c3cfd3;
 
   box-sizing: border-box;
   width: 100%;
@@ -27,7 +27,7 @@
 }
 
 body:has(.family-register-page) {
-  background: #15110d;
+  background: #04080b;
 }
 
 
@@ -62,7 +62,7 @@ body:has(.family-register-page) {
 
 .family-register-back:hover {
   border-color: var(--register-gold);
-  background: rgba(179,138,90,.1);
+  background: rgba(88, 160, 168, .1);
 }
 
 .family-register-eyebrow {
@@ -157,13 +157,13 @@ body:has(.family-register-page) {
   background:
     radial-gradient(
       ellipse at 50% 0%,
-      rgba(179,138,90,.15),
+      rgba(88, 160, 168, .15),
       transparent 75%
     ),
     linear-gradient(
       155deg,
-      #2a2018,
-      #17120e
+      #162527,
+      #061014
     );
 
   color: var(--register-text);
@@ -190,7 +190,7 @@ body:has(.family-register-page) {
 .family-register-card-number {
   align-self: flex-start;
 
-  color: rgba(216,184,144,.5);
+  color: rgba(145, 201, 208, .5);
   font-size: 26px;
   font-weight: 800;
   line-height: 1;
@@ -232,7 +232,7 @@ body:has(.family-register-page) {
   margin-top: auto;
   padding: 11px 15px;
 
-  border: 1px solid rgba(179,138,90,.6);
+  border: 1px solid rgba(88, 160, 168, .6);
   border-radius: 7px;
 
   color: var(--register-text);
@@ -249,7 +249,7 @@ body:has(.family-register-page) {
 .family-register-card:hover
 .family-register-card-button {
   border-color: var(--register-gold-light);
-  background: rgba(179,138,90,.12);
+  background: rgba(88, 160, 168, .12);
 }
 
 
@@ -276,8 +276,8 @@ body:has(.family-register-page) {
 
   background: linear-gradient(
     150deg,
-    #291f17,
-    #17120e
+    #0b1e23,
+    #061014
   );
 }
 
@@ -285,7 +285,7 @@ body:has(.family-register-page) {
   display: block;
   margin-bottom: 20px;
 
-  color: rgba(216,184,144,.55);
+  color: rgba(145, 201, 208, .55);
   font-size: 38px;
   font-weight: 800;
   line-height: 1;
@@ -320,10 +320,10 @@ body:has(.family-register-page) {
   margin-top: 35px;
   padding: 27px 30px;
 
-  border: 1px solid rgba(179,138,90,.35);
+  border: 1px solid rgba(88, 160, 168, .35);
   border-radius: 12px;
 
-  background: rgba(42,33,25,.6);
+  background: rgba(25, 38, 39, .6);
 }
 
 .family-register-notice-symbol {

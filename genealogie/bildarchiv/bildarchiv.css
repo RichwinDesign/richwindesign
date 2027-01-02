@@ -1,17 +1,17 @@
 
 /* =========================================
    RICHWIN DESIGN – BILDARCHIV
-   GENEALOGIE / BRAUN-GOLD
+   GENEALOGIE / PETROL
    ========================================= */
 
 .art-page {
-  --art-bg: #15110d;
-  --art-surface: #211a14;
-  --art-border: #4b3a2c;
-  --art-gold: #b38a5a;
-  --art-gold-light: #d8b890;
-  --art-text: #f5efe6;
-  --art-muted: #cdbeaf;
+  --art-bg: #04080b;
+  --art-surface: #08161a;
+  --art-border: #23444b;
+  --art-gold: #5fb3ba;
+  --art-gold-light: #8fd3d8;
+  --art-text: #f3f6f7;
+  --art-muted: #c3cfd3;
 
   max-width: 1200px;
   margin: 0 auto;
@@ -24,7 +24,7 @@
 }
 
 body:has(.art-page) {
-  background: #15110d;
+  background: #04080b;
 }
 
 
@@ -64,7 +64,7 @@ body:has(.art-page) {
 }
 
 .art-back:hover {
-  background: rgba(179,138,90,.1);
+  background: rgba(88, 160, 168, .1);
   border-color: var(--art-gold);
 }
 
@@ -135,10 +135,10 @@ body:has(.art-page) {
 
   padding: 13px 18px;
 
-  border: 1px solid rgba(179,138,90,.4);
+  border: 1px solid rgba(88, 160, 168, .4);
   border-radius: 8px;
 
-  background: rgba(42,33,25,.75);
+  background: rgba(25, 38, 39, .75);
   color: var(--art-text);
 
   font-size: 13px;
@@ -156,7 +156,7 @@ body:has(.art-page) {
 }
 
 .art-quicknav a:hover {
-  background: rgba(179,138,90,.14);
+  background: rgba(88, 160, 168, .14);
   border-color: var(--art-gold-light);
   transform: translateY(-2px);
 }
@@ -185,8 +185,8 @@ body:has(.art-page) {
 
   background: linear-gradient(
     145deg,
-    #291f17,
-    #17120e
+    #0b1e23,
+    #061014
   );
 }
 
@@ -265,7 +265,7 @@ body:has(.art-page) {
 .art-artist-number {
   flex: 0 0 auto;
 
-  color: rgba(179,138,90,.3);
+  color: rgba(88, 160, 168, .3);
 
   font-size: clamp(65px, 8vw, 100px);
   font-weight: 800;
@@ -333,7 +333,7 @@ body:has(.art-page) {
   border: 1px solid var(--art-border);
   border-radius: 5px;
 
-  background: #1c1611;
+  background: #10191a;
 
   transition:
     border-color .3s ease,
@@ -353,7 +353,7 @@ body:has(.art-page) {
   object-fit: contain;
   object-position: center;
 
-  background: #1c1611;
+  background: #10191a;
 
   user-select: none;
   -webkit-user-select: none;
@@ -366,7 +366,7 @@ body:has(.art-page) {
 
   border-top: 1px solid var(--art-border);
 
-  background: #19130e;
+  background: #0d1617;
   color: var(--art-muted);
 
   font-size: 10px;
@@ -379,7 +379,7 @@ body:has(.art-page) {
 
   box-shadow:
     0 12px 30px rgba(0,0,0,.3),
-    0 0 16px rgba(179,138,90,.08);
+    0 0 16px rgba(88, 160, 168, .08);
 
   transform: translateY(-3px);
 }
@@ -442,10 +442,10 @@ body:has(.art-page) {
   width: 36px;
   height: 58px;
 
-  border: 1px solid rgba(179,138,90,.55);
+  border: 1px solid rgba(88, 160, 168, .55);
   border-radius: 8px;
 
-  background: rgba(33,26,20,.96);
+  background: rgba(20, 30, 31, .96);
   color: var(--art-gold-light);
 
   font-family: inherit;
@@ -470,7 +470,7 @@ body:has(.art-page) {
 }
 
 .art-carousel-arrow:hover:not(:disabled) {
-  background: #3c2c1f;
+  background: #1b3538;
   border-color: var(--art-gold-light);
 }
 
@@ -524,7 +524,7 @@ body:has(.art-page) {
   background: var(--art-gold);
 
   box-shadow:
-    0 0 9px rgba(179,138,90,.35);
+    0 0 9px rgba(88, 160, 168, .35);
 }
 
 .art-ending p {
@@ -543,7 +543,7 @@ body:has(.art-page) {
 
   padding: 12px 18px;
 
-  border: 1px solid rgba(179,138,90,.55);
+  border: 1px solid rgba(88, 160, 168, .55);
   border-radius: 8px;
 
   color: var(--art-text);
@@ -562,7 +562,7 @@ body:has(.art-page) {
 }
 
 .art-ending a:hover {
-  background: rgba(179,138,90,.12);
+  background: rgba(88, 160, 168, .12);
   border-color: var(--art-gold-light);
 }
 
