@@ -200,3 +200,4 @@ html body[data-page="genealogie"][data-theme="light"] {
 .gh-page .about-back-link { min-height: 34px; padding: 6px 13px; border-radius: 7px; }
 @media (pointer: coarse), (max-width: 700px) { .gh-letters a { min-height: 40px; } }
 @media (min-width: 701px) { .gh-letters { grid-template-columns: repeat(auto-fill, 36px); } }
+.gh-track li:first-child .gh-name { max-width: clamp(56px, 100%, 116px); }
