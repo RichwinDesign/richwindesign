@@ -595,41 +595,6 @@ if (activePage === "kontakt") {
 
 
   /* =========================================
-     GENEALOGIE-EINTRÄGE
-     ========================================= */
-
-  const genealogyItems = `
-    <div class="mega-genealogy-group">
-      <div class="mega-group-title">Familienlinie</div>
-      ${item("Linie Richwin", "genealogie/familienlinien/richwin.html")}
-      ${item("Linie Schmidt", "genealogie/familienlinien/schmidt.html")}
-      ${item("Linie Klotz", "genealogie/familienlinien/klotz.html")}
-      ${item("Linie Nielebock", "genealogie/familienlinien/nielebock.html")}
-    </div>
-
-    <div class="mega-genealogy-group">
-      <div class="mega-group-title">Personenverzeichnis</div>
-      ${item("Namensverzeichnis", "genealogie/personenverzeichnis/namensverzeichnis.html")}
-    </div>
-
-    <div class="mega-genealogy-group">
-      <div class="mega-group-title">Familienregister</div>
-      ${item("Familiennummern 1 bis 200", "genealogie/familienregister/familiennummern-001-200.html")}
-      ${item("Familiennummern 201 bis 400", "genealogie/familienregister/familiennummern-201-400.html")}
-    </div>
-
-    <div class="mega-genealogy-group">
-      <div class="mega-group-title">
-        <a
-          href="${url("genealogie/bildarchiv/bildarchiv.html")}"
-          style="color: inherit; text-decoration: none;"
-        >Bildarchiv</a>
-      </div>
-    </div>
-  `;
-
-
-  /* =========================================
      PORTFOLIO-DROPDOWN
      ========================================= */
 
@@ -697,7 +662,7 @@ if (activePage === "kontakt") {
 
           <span class="mega-portfolio-hint">
             <span>Familienlinien</span>
-            <span>Personenverzeichnis</span>
+            <span>Personen · Familien</span>
           </span>
         </summary>
 
@@ -723,43 +688,10 @@ if (activePage === "kontakt") {
             </div>
           </details>
 
-          <details class="mega-portfolio-group mega-portfolio-subgroup mega-genealogy-subgroup">
-            <summary>
-              <a class="mega-portfolio-title"
-                 href="${url("genealogie/personenverzeichnis/personenverzeichnis.html")}"
-                 onclick="event.stopPropagation()">Personenverzeichnis</a>
-
-              <span class="mega-portfolio-hint">
-                <span>Namensverzeichnis</span>
-                <span>Personenlisten A–Z</span>
-              </span>
-            </summary>
-
-            <div class="mega-portfolio-children">
-              ${item("Namensverzeichnis", "genealogie/personenverzeichnis/namensverzeichnis.html")}
-              ${item("Personenlisten A–Z", "genealogie/personenverzeichnis/personenverzeichnis.html")}
-            </div>
-          </details>
-
-          <details class="mega-portfolio-group mega-portfolio-subgroup mega-genealogy-subgroup">
-            <summary>
-              <a class="mega-portfolio-title"
-                 href="${url("genealogie/familienregister/familienregister.html")}"
-                 onclick="event.stopPropagation()">Familienregister</a>
-
-              <span class="mega-portfolio-hint">
-                <span>Familiennummern 1 bis 200</span>
-                <span>201 bis 400</span>
-              </span>
-            </summary>
-
-            <div class="mega-portfolio-children">
-              ${item("Familiennummern 1 bis 200", "genealogie/familienregister/familiennummern-001-200.html")}
-              ${item("Familiennummern 201 bis 400", "genealogie/familienregister/familiennummern-201-400.html")}
-            </div>
-          </details>
-
+          ${item("Personen", "genealogie/personenverzeichnis/personenverzeichnis.html", "▣")}
+          ${item("Familien", "genealogie/familienregister/familienregister.html", "▣")}
           ${item("Bildarchiv", "genealogie/bildarchiv/bildarchiv.html", "▣")}
+          ${item("Quellen", "genealogie/quellen/quellen.html", "▣")}
 
         </div>
       </details>
