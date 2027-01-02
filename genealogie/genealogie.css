@@ -778,3 +778,5 @@
 .family-line-title .gen-icon { width: 58px; height: 58px; }
 .family-source-card .gen-icon { width: 56px; height: 56px; margin-bottom: 20px; }
 [data-theme="light"] .gen-icon { color: #80552d; }
+h1 .gen-icon { display: inline-block; width: 1em; height: 1em; margin-right: .32em; vertical-align: -.13em; }
+.gen-icon.gen-hint { width: 34px; height: 34px; }
