@@ -3,10 +3,12 @@
 
 Nach jeder Änderung an den Personenlisten einmal ausführen:
     python3 genealogie/suche/index-erstellen.py
-Personen mit [DS] und möglicherweise Lebende werden nicht aufgenommen.
+Personen mit [DS], möglicherweise Lebende und Personen innerhalb der Sperrfristen
+(Geburt 110 Jahre, Tod 30 Jahre) werden nicht aufgenommen.
 """
-import glob, html, json, os, re
+import datetime, glob, html, json, os, re
 
+JAHR = datetime.date.today().year
 HIER = os.path.dirname(os.path.abspath(__file__))
 LISTEN = os.path.join(HIER, '..', 'personenverzeichnis', 'personen', '*.html')
 dateien, personen, ohne = [], [], 0
@@ -28,7 +30,10 @@ for pfad in sorted(glob.glob(LISTEN)):
         name, daten = m[1].strip(' ,'), m[2].strip()
         tod = re.search(r'\+\s*\S', daten)
         geburt = re.search(r'(?:\*|get\.)[^+]*?(\d{4})', daten)
-        if re.search(r'\bDS\b', text) or not (tod or geburt) or (not tod and int(geburt[1]) >= 1917):
+        todesjahr = re.search(r'\+.*?(\d{4})', daten)
+        gesperrt = ((geburt and int(geburt[1]) >= JAHR - 110)
+                    or (todesjahr and int(todesjahr[1]) >= JAHR - 30))
+        if re.search(r'\bDS\b', text) or not (tod or geburt) or gesperrt:
             ohne += 1
             continue
         personen.append([name, daten, nr] + familien)
