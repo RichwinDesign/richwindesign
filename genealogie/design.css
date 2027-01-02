@@ -180,3 +180,22 @@ body[data-page="genealogie"]:not([data-theme="light"]) .persons-letter { color: 
   main:is(.family-lines-page, .family-register-page, .register-detail-page, .persons-page, .names-page, .people-a-page, .art-page) { padding: 30px 20px 72px; }
   .people-a-list .people-a-group { font-size: 15px; }
 }
+
+/* Kompakte Knöpfe: am Rechner 34 px, auf Touch-Geräten 40 px zum sicheren Tippen */
+html body[data-page="genealogie"] { --knopf: 34px; }
+@media (pointer: coarse), (max-width: 700px) { html body[data-page="genealogie"] { --knopf: 40px; } }
+html body[data-page="genealogie"] main :is(.people-a-nav, .people-a-subnav, .register-range-nav, .names-alphabet, .persons-letters) { gap: 6px; }
+html body[data-page="genealogie"] main :is(.people-a-nav, .people-a-subnav, .register-range-nav, .names-alphabet, .persons-letters) > :is(a, span),
+html body[data-page="genealogie"] main .persons-letter {
+  width: auto; height: auto; min-width: var(--knopf) !important; min-height: var(--knopf) !important; padding: 3px 9px;
+  border-radius: 7px !important; font-size: 14px !important; font-weight: 500;
+}
+html body[data-page="genealogie"] main a:is(.family-lines-back, .family-register-back, .register-back, .persons-back, .names-back, .people-a-back, .art-back),
+html body[data-page="genealogie"] main :is(.art-quicknav a, .family-lines-overview a, .family-line-button, .names-open) {
+  min-height: var(--knopf); padding: 5px 13px; border-radius: 7px; font-size: 14px !important;
+}
+html body[data-page="genealogie"] main .family-register-letters { grid-template-columns: repeat(auto-fill, minmax(82px, 1fr)); gap: 8px; }
+html body[data-page="genealogie"] main :is(.family-register-letters, .family-register-own) a { padding: 8px 13px; border-radius: 8px; }
+html body[data-page="genealogie"] main .family-register-letters strong { font-size: 17px; }
+html body[data-page="genealogie"] main .family-register-own strong { font-size: 17px; }
+html body[data-page="genealogie"] main :is(.family-register-letters, .family-register-own) span { font-size: 13px; }
