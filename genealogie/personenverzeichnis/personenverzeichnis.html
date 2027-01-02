@@ -16,6 +16,7 @@
   <link rel="stylesheet" href="../../style.css">
   <link rel="stylesheet" href="../genealogie.css">
   <link rel="stylesheet" href="personenverzeichnis.css">
+  <link rel="stylesheet" href="../suche/suche.css">
 
 </head>
 
@@ -58,6 +59,16 @@
       </p>
 
     </section>
+
+    <!-- SUCHE -->
+    <form class="gs" data-genealogie-suche data-familien-bis="4322" role="search" hidden>
+      <label for="genealogie-suche">Person oder Familiennummer suchen</label>
+      <input type="search" id="genealogie-suche" autocomplete="off" spellcheck="false" aria-describedby="genealogie-suche-hinweis">
+      <p class="gs-hint" id="genealogie-suche-hinweis">Zum Beispiel Name, Geburtsjahr oder Ort. Personen mit [DS] erscheinen hier nicht.</p>
+      <p role="status"></p>
+      <ul class="gs-results"></ul>
+      <button type="button" class="gs-more" hidden>Weitere Personen anzeigen</button>
+    </form>
 
 
     <!-- ALPHABETISCHES REGISTER -->
@@ -334,6 +345,7 @@
   <!-- ZENTRALES JAVASCRIPT -->
 
   <script src="../../script.js"></script>
+  <script src="../suche/suche.js"></script>
 
 </body>
 </html>

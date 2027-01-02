@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <link rel="stylesheet" href="../style.css">
   <link rel="stylesheet" href="genealogie.css">
+  <link rel="stylesheet" href="suche/suche.css">
   <title>Genealogie | Richwin Design</title>
 </head>
 <body>
@@ -34,6 +35,16 @@
         </p>
       </div>
     </section>
+
+    <!-- SUCHE -->
+    <form class="gs" data-genealogie-suche data-familien-bis="4322" role="search" hidden>
+      <label for="genealogie-suche">Person oder Familiennummer suchen</label>
+      <input type="search" id="genealogie-suche" autocomplete="off" spellcheck="false" aria-describedby="genealogie-suche-hinweis">
+      <p class="gs-hint" id="genealogie-suche-hinweis">Zum Beispiel Name, Geburtsjahr oder Ort. Personen mit [DS] erscheinen hier nicht.</p>
+      <p role="status"></p>
+      <ul class="gs-results"></ul>
+      <button type="button" class="gs-more" hidden>Weitere Personen anzeigen</button>
+    </form>
 
     <!-- HAUPTBEREICHE: KACHEL + SCHNELLZUGRIFFE JE SPALTE -->
     <section class="genealogy-section">
@@ -127,5 +138,6 @@
     </section>
   </main>
   <script src="../script.js"></script>
+  <script src="suche/suche.js"></script>
 </body>
 </html>
